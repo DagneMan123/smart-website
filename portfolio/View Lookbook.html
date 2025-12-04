@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Lookbook | Summer Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Lookbook Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: #e74c3c;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2c3e50;
+            transition: all 0.3s;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+        
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .lookbook-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .lookbook-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .lookbook-item:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lookbook-item:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .view-product {
+            background-color: #fff;
+            color: #e74c3c;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-product:hover {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .product-info .price {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .product-info .description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #95a5a6;
+        }
+        
+        .product-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            animation: modalOpen 0.5s;
+        }
+        
+        @keyframes modalOpen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #fff;
+            background-color: #e74c3c;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .product-details {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .product-gallery img {
+            width: 100%;
+            display: block;
+        }
+        
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            overflow-x: auto;
+        }
+        
+        .gallery-thumbs img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 5px;
+        }
+        
+        .gallery-thumbs img.active {
+            border-color: #e74c3c;
+        }
+        
+        .product-info-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .product-info-details h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .product-info-details .price {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .product-info-details p {
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .product-specs {
+            margin-bottom: 20px;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .spec-label {
+            width: 120px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #7f8c8d;
+        }
+        
+        .size-selector {
+            margin-bottom: 20px;
+        }
+        
+        .size-selector h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .sizes {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .sizes span {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sizes span.active, .sizes span:hover {
+            background-color: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .quantity-selector h4 {
+            margin-right: 15px;
+            color: #2c3e50;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background: #f1f1f1;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 35px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .add-to-cart {
+            background-color: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #1a252f;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-details {
+                flex-direction: column;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .lookbook-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                margin: 5px 0;
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lookbook Section -->
+    <section class="lookbook">
+        <div class="container">
+            <div class="section-title">
+                <h2>Summer Lookbook 2023</h2>
+                <p>Discover our latest collection of summer essentials. From beachwear to casual outfits, we have everything you need for the perfect summer style.</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="women">Women's Fashion</button>
+                <button class="filter-btn" data-filter="men">Men's Fashion</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+                <button class="filter-btn" data-filter="footwear">Footwear</button>
+                <button class="filter-btn" data-filter="new">New Arrivals</button>
+                <button class="filter-btn" data-filter="sale">Sale</button>
+            </div>
+
+            <div class="lookbook-grid">
+                <!-- Product 1 -->
+                <div class="lookbook-item" data-category="women new">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1525299374597-911581e1bdef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Summer Dress">
+                        <div class="product-tag">New</div>
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="1">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Floral Summer Dress</h3>
+                        <div class="price">$59.99</div>
+                        <div class="description">Lightweight floral dress with ruffled sleeves</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 5 Colors</span>
+                            <span><i class="fas fa-tshirt"></i> S-XL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="lookbook-item" data-category="men">
+                    <div class="product-image">
+                        <img src="https://images.jdmagicbox.com/quickquotes/images_main/navy-solid-premium-linen-shirt-2217304066-5wr761pm.jpg" alt="Men's Shirt">
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="2">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Linen Shirt</h3>
+                        <div class="price">$49.99</div>
+                        <div class="description">Breathable linen shirt for summer</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 3 Colors</span>
+                            <span><i class="fas fa-tshirt"></i> S-XXL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="lookbook-item" data-category="accessories">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sunglasses">
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="3">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Designer Sunglasses</h3>
+                        <div class="price">$89.99</div>
+                        <div class="description">Polarized lenses with UV protection</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 4 Styles</span>
+                            <span><i class="fas fa-certificate"></i> 2 Year Warranty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="lookbook-item" data-category="women new">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Beach Outfit">
+                        <div class="product-tag">New</div>
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="4">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Beachwear Set</h3>
+                        <div class="price">$79.99</div>
+                        <div class="description">Matching bikini and cover-up set</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 6 Patterns</span>
+                            <span><i class="fas fa-tshirt"></i> XS-L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="lookbook-item" data-category="men sale">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Men's shorts">
+                        <div class="product-tag">Sale</div>
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="5">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Casual Shorts</h3>
+                        <div class="price">$45.99 <span style="text-decoration: line-through; color: #95a5a6; font-size: 16px;">$59.99</span></div>
+                        <div class="description">Comfortable cotton shorts with pockets</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 7 Colors</span>
+                            <span><i class="fas fa-tshirt"></i> Waist 28-40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="lookbook-item" data-category="accessories">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Handbag">
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="6">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Straw Handbag</h3>
+                        <div class="price">$65.99</div>
+                        <div class="description">Eco-friendly straw bag with leather accents</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-ruler"></i> 12" x 10" x 5"</span>
+                            <span><i class="fas fa-weight-hanging"></i> 1.2 lbs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="lookbook-item" data-category="footwear new">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sneakers">
+                        <div class="product-tag">New</div>
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="7">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Summer Sneakers</h3>
+                        <div class="price">$89.99</div>
+                        <div class="description">Breathable mesh sneakers with comfort sole</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 8 Colors</span>
+                            <span><i class="fas fa-shoe-prints"></i> US 5-13</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="lookbook-item" data-category="women sale">
+                    <div class="product-image">
+                        <img src="https://gobygosilk.com/cdn/shop/products/T1528_bestinshowblouse_spray_1_1024x1024@2x.jpg" alt="Blouse">
+                        <div class="product-tag">Sale</div>
+                        <div class="product-overlay">
+                            <button class="view-product" data-id="8">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Silk Blouse</h3>
+                        <div class="price">$68.99 <span style="text-decoration: line-through; color: #95a5a6; font-size: 16px;">$89.99</span></div>
+                        <div class="description">Luxury silk blouse with button details</div>
+                        <div class="product-meta">
+                            <span><i class="fas fa-swatchbook"></i> 4 Colors</span>
+                            <span><i class="fas fa-tshirt"></i> XS-XL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="product-details">
+                <div class="product-gallery">
+                    <img src="" alt="" id="modal-image">
+                    <div class="gallery-thumbs">
+                        <img src="" alt="Thumb 1" class="active">
+                        <img src="" alt="Thumb 2">
+                        <img src="" alt="Thumb 3">
+                    </div>
+                </div>
+                <div class="product-info-details">
+                    <h2 id="modal-title"></h2>
+                    <div class="price" id="modal-price"></div>
+                    <p id="modal-description"></p>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Material:</div>
+                            <div class="spec-value" id="modal-material"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Care:</div>
+                            <div class="spec-value" id="modal-care"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Origin:</div>
+                            <div class="spec-value" id="modal-origin"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Availability:</div>
+                            <div class="spec-value" id="modal-availability"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="size-selector">
+                        <h4>Select Size</h4>
+                        <div class="sizes">
+                            <span class="active">S</span>
+                            <span>M</span>
+                            <span>L</span>
+                            <span>XL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <h4>Quantity:</h4>
+                        <button class="quantity-btn" id="quantity-minus">-</button>
+                        <input type="text" class="quantity-input" value="1" id="quantity">
+                        <button class="quantity-btn" id="quantity-plus">+</button>
+                    </div>
+                    
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = {
+            1: {
+                title: "Floral Summer Dress",
+                price: "$59.99",
+                image: "https://images.unsplash.com/photo-1525299374597-911581e1bdef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "A beautiful floral summer dress made from lightweight and breathable fabric. Perfect for warm days and special occasions. Features a flattering fit and comfortable design with ruffled sleeves and a flowing skirt.",
+                material: "100% Organic Cotton",
+                care: "Machine wash cold, tumble dry low",
+                origin: "Made in Portugal",
+                availability: "In stock (25+ units)",
+                images: [
+                    "https://images.unsplash.com/photo-1525299374597-911581e1bdef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            2: {
+                title: "Premium Linen Shirt",
+                price: "$49.99",
+                image: "https://www.illanificio.com/cdn/shop/files/2_1d28c375-35fb-4b40-b75d-46fa9efc8022.jpg?v=1748012589&width=2560",
+                description: "A premium linen shirt for men, perfect for summer. Made from high-quality linen that keeps you cool and comfortable. Features a classic design that pairs well with any outfit, from casual to business casual.",
+                material: "100% Linen",
+                care: "Machine wash cold, lay flat to dry",
+                origin: "Made in Italy",
+                availability: "In stock (15 units)",
+                images: [
+                    "https://www.thoughtco.com/thmb/ctxxtfGGeK5f_-S3f8J-jbY-Gp8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/close-up-of-clothes-hanging-in-row-739240657-5a78b11f8e1b6e003715c0ec.jpg",
+                    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            3: {
+                title: "Designer Sunglasses",
+                price: "$89.99",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Luxury designer sunglasses with UV400 protection. These stylish shades feature polarized lenses and a durable frame. Perfect for sunny days and adding a touch of glamour to any outfit.",
+                material: "Acetate frame, Polycarbonate lenses",
+                care: "Clean with microfiber cloth only",
+                origin: "Designed in France, Made in Italy",
+                availability: "In stock (40+ units)",
+                images: [
+                    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            4: {
+                title: "Beachwear Set",
+                price: "$79.99",
+                image: "https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "A stylish beachwear set including a top and bottom. Made from quick-dry fabric that's perfect for the beach or pool. Features a trendy pattern and comfortable fit with adjustable ties for a custom fit.",
+                material: "82% Nylon, 18% Spandex",
+                care: "Hand wash cold, line dry",
+                origin: "Made in Brazil",
+                availability: "In stock (12 units)",
+                images: [
+                    "https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            5: {
+                title: "Casual Shorts",
+                price: "$45.99",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Comfortable casual shorts for men, made from high-quality cotton blend. Features multiple pockets and a relaxed fit. Perfect for everyday wear during the summer months.",
+                material: "98% Cotton, 2% Elastane",
+                care: "Machine wash warm, tumble dry low",
+                origin: "Made in USA",
+                availability: "Low stock (5 units)",
+                images: [
+                    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://www.shutterstock.com/image-photo/young-happy-man-buying-clothes-600nw-2400843247.jpg",
+                    "https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            6: {
+                title: "Straw Handbag",
+                price: "$65.99",
+                image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "A fashionable straw handbag perfect for summer outings. Features a spacious interior, secure closure, and adjustable strap. This eco-friendly accessory complements any summer outfit.",
+                material: "Natural straw, Leather accents",
+                care: "Wipe clean with damp cloth",
+                origin: "Handmade in Ecuador",
+                availability: "In stock (18 units)",
+                images: [
+                    "https://images.unsplash.com/photo-1591561954557-26941169b49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            7: {
+                title: "Summer Sneakers",
+                price: "$89.99",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Breathable mesh sneakers with comfort sole technology. Perfect for summer activities, these shoes provide support and style with their modern design and vibrant color options.",
+                material: "Recycled mesh upper, Rubber sole",
+                care: "Spot clean with mild detergent",
+                origin: "Designed in Germany, Made in Vietnam",
+                availability: "In stock (32 units)",
+                images: [
+                    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1605030753481-bb38b08c384a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            },
+            8: {
+                title: "Silk Blouse",
+                price: "$68.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZeSKYBSNzx2lGWHHQst7Dxe1b5GmMNxeJJqCTnEc_CWjFopihmBUXx-WJcVac--18rG0&usqp=CAU",
+                description: "Luxury silk blouse with delicate button details and a flattering cut. This versatile piece can be dressed up for evening events or worn casually with jeans for a sophisticated look.",
+                material: "100% Mulberry Silk",
+                care: "Dry clean only",
+                origin: "Made in Thailand",
+                availability: "In stock (8 units)",
+                images: [
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZeSKYBSNzx2lGWHHQst7Dxe1b5GmMNxeJJqCTnEc_CWjFopihmBUXx-WJcVac--18rG0&usqp=CAU",
+                    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                ]
+            }
+        };
+
+        // DOM Elements
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const lookbookItems = document.querySelectorAll('.lookbook-item');
+        const modal = document.getElementById('product-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const viewProductButtons = document.querySelectorAll('.view-product');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDescription = document.getElementById('modal-description');
+        const modalMaterial = document.getElementById('modal-material');
+        const modalCare = document.getElementById('modal-care');
+        const modalOrigin = document.getElementById('modal-origin');
+        const modalAvailability = document.getElementById('modal-availability');
+        const sizeOptions = document.querySelectorAll('.sizes span');
+        const addToCartButton = document.querySelector('.add-to-cart');
+        const quantityInput = document.getElementById('quantity');
+        const quantityMinus = document.getElementById('quantity-minus');
+        const quantityPlus = document.getElementById('quantity-plus');
+        const thumbImages = document.querySelectorAll('.gallery-thumbs img');
+
+        // Filter functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                lookbookItems.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                    } else {
+                        const categories = item.getAttribute('data-category').split(' ');
+                        if (categories.includes(filter)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Modal functionality
+        viewProductButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productId = button.getAttribute('data-id');
+                const product = products[productId];
+                
+                // Set main product image
+                modalImage.src = product.images[0];
+                modalImage.alt = product.title;
+                
+                // Set thumbnails
+                thumbImages.forEach((thumb, index) => {
+                    if (product.images[index]) {
+                        thumb.src = product.images[index];
+                        thumb.style.display = 'block';
+                    } else {
+                        thumb.style.display = 'none';
+                    }
+                });
+                
+                // Reset first thumbnail as active
+                thumbImages.forEach(thumb => thumb.classList.remove('active'));
+                thumbImages[0].classList.add('active');
+                
+                // Set product info
+                modalTitle.textContent = product.title;
+                modalPrice.textContent = product.price;
+                modalDescription.textContent = product.description;
+                modalMaterial.textContent = product.material;
+                modalCare.textContent = product.care;
+                modalOrigin.textContent = product.origin;
+                modalAvailability.textContent = product.availability;
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Thumbnail click functionality
+        thumbImages.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbs
+                thumbImages.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked thumb
+                this.classList.add('active');
+                
+                // Update main image
+                modalImage.src = this.src;
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Size selection
+        sizeOptions.forEach(size => {
+            size.addEventListener('click', () => {
+                sizeOptions.forEach(s => s.classList.remove('active'));
+                size.classList.add('active');
+            });
+        });
+
+        // Quantity adjustment
+        quantityMinus.addEventListener('click', () => {
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        quantityPlus.addEventListener('click', () => {
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        // Add to cart functionality
+        addToCartButton.addEventListener('click', () => {
+            const selectedSize = document.querySelector('.sizes span.active').textContent;
+            const quantity = quantityInput.value;
+            const productName = modalTitle.textContent;
+            
+            alert(`Added to cart: ${productName} (Size: ${selectedSize}, Quantity: ${quantity})`);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    </script>
+</body>
+</html>

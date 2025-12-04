@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Preloader</title>
+    <style>
+        :root {
+            --primary: #6e45e2;
+            --secondary: #88d3ce;
+            --accent: #ff7e5f;
+            --text: #ffffff;
+            --bg-dark: #0f0c29;
+            --bg-mid: #302b63;
+            --bg-light: #24243e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
+            overflow: hidden;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            perspective: 1000px;
+            color: var(--text);
+        }
+        
+        .preloader {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        /* 3D Cube Container */
+        .cube-container {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 12s infinite linear;
+            margin-bottom: 40px;
+        }
+        
+        /* 3D Cube */
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Cube Faces */
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            backface-visibility: visible;
+            text-align: center;
+            padding: 10px;
+            word-break: break-word;
+            transition: all 0.3s ease;
+        }
+        
+        /* Cube Face Colors */
+        .front {
+            transform: translateZ(90px);
+            background: rgba(110, 69, 226, 0.85);
+        }
+        
+        .back {
+            transform: rotateY(180deg) translateZ(90px);
+            background: rgba(136, 211, 206, 0.85);
+        }
+        
+        .right {
+            transform: rotateY(90deg) translateZ(90px);
+            background: rgba(255, 126, 95, 0.85);
+        }
+        
+        .left {
+            transform: rotateY(-90deg) translateZ(90px);
+            background: rgba(156, 39, 176, 0.85);
+        }
+        
+        .top {
+            transform: rotateX(90deg) translateZ(90px);
+            background: rgba(33, 150, 243, 0.85);
+        }
+        
+        .bottom {
+            transform: rotateX(-90deg) translateZ(90px);
+            background: rgba(233, 30, 99, 0.85);
+        }
+        
+        /* Loading Text */
+        .loading-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .loading-text {
+            color: var(--text);
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Animated Dots */
+        .dots {
+            display: inline-block;
+            width: 30px;
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--text);
+            border-radius: 50%;
+            margin: 0 3px;
+            opacity: 0;
+        }
+        
+        .dot:nth-child(1) {
+            animation: dotAnimation 1.5s infinite;
+        }
+        
+        .dot:nth-child(2) {
+            animation: dotAnimation 1.5s infinite 0.5s;
+        }
+        
+        .dot:nth-child(3) {
+            animation: dotAnimation 1.5s infinite 1s;
+        }
+        
+        /* Background Decorations */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+        
+        .decoration-1 {
+            width: 300px;
+            height: 300px;
+            border: 2px solid var(--secondary);
+            animation: rotate 25s linear infinite;
+            top: 50%;
+            left: 20%;
+        }
+        
+        .decoration-2 {
+            width: 500px;
+            height: 500px;
+            border: 2px solid var(--accent);
+            animation: rotate 40s linear infinite reverse;
+            bottom: -50%;
+            right: -20%;
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+        
+        /* Connection Lines */
+        .connection-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            transform-origin: left center;
+            height: 1px;
+            z-index: 1;
+        }
+        
+        /* Animations */
+        @keyframes rotateCube {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(720deg); }
+        }
+        
+        @keyframes dotAnimation {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-8px); }
+            100% { opacity: 0; transform: translateY(0); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .cube-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .face {
+                font-size: 14px;
+            }
+            
+            .decoration-1, .decoration-2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader">
+        <!-- Background Decorations -->
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <!-- 3D Cube -->
+        <div class="cube-container">
+            <div class="cube">
+                <div class="face front">CSS3</div>
+                <div class="face back">HTML5</div>
+                <div class="face right">JavaScript</div>
+                <div class="face left">Java</div>
+                <div class="face top">Python</div>
+                <div class="face bottom">Node.js</div>
+            </div>
+        </div>
+        
+        <!-- Loading Content -->
+        <div class="loading-container">
+            <div class="loading-text">
+                Building Portfolio<span class="dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Particle System
+        function createParticles() {
+            const colors = [
+                'rgba(110, 69, 226, 0.7)', 
+                'rgba(136, 211, 206, 0.7)', 
+                'rgba(255, 126, 95, 0.7)',
+                'rgba(156, 39, 176, 0.7)',
+                'rgba(33, 150, 243, 0.7)',
+                'rgba(233, 30, 99, 0.7)'
+            ];
+            
+            const particleCount = 50;
+            const particles = [];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 15 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Initial position
+                const posX = Math.random() * window.innerWidth;
+                const posY = Math.random() * window.innerHeight;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                particle.style.left = `${posX}px`;
+                particle.style.top = `${posY}px`;
+                
+                // Animation properties
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                const distanceX = (Math.random() - 0.5) * 400;
+                const distanceY = (Math.random() - 0.5) * 400;
+                
+                particle.style.animation = `
+                    floatX ${duration}s ease-in-out ${delay}s infinite,
+                    floatY ${duration * 1.3}s ease-in-out ${delay * 1.2}s infinite,
+                    pulse ${duration * 0.7}s ease-in-out infinite
+                `;
+                
+                document.body.appendChild(particle);
+                particles.push({
+                    element: particle,
+                    x: posX,
+                    y: posY,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    vy: (Math.random() - 0.5) * 0.2
+                });
+            }
+            
+            return particles;
+        }
+        
+        // Create connection lines between particles
+        function createConnections(particles) {
+            const connections = [];
+            const maxDistance = 150;
+            
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < maxDistance) {
+                        const line = document.createElement('div');
+                        line.classList.add('connection-line');
+                        
+                        const angle = Math.atan2(dy, dx);
+                        const width = distance;
+                        
+                        line.style.width = `${width}px`;
+                        line.style.transform = `rotate(${angle}rad)`;
+                        line.style.left = `${particles[j].x}px`;
+                        line.style.top = `${particles[j].y}px`;
+                        line.style.opacity = `${1 - distance/maxDistance}`;
+                        
+                        document.body.appendChild(line);
+                        connections.push(line);
+                    }
+                }
+            }
+            
+            return connections;
+        }
+        
+        // Animate progress bar
+        function animateProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                } else {
+                    width += 1;
+                    progressBar.style.width = `${width}%`;
+                    
+                    // Change gradient based on progress
+                    const hue = (width / 100) * 120; // 0 (red) to 120 (green)
+                    progressBar.style.background = `linear-gradient(90deg, 
+                        hsl(${hue}, 100%, 50%), 
+                        hsl(${hue + 20}, 100%, 50%))`;
+                }
+            }, 50); // Adjust timing to match your desired duration
+        }
+        
+        // Add animations to stylesheet
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatX {
+                0%, 100% { transform: translateX(0); }
+                50% { transform: translateX(${Math.random() * 200 - 100}px); }
+            }
+            
+            @keyframes floatY {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(${Math.random() * 200 - 100}px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize animations
+        const particles = createParticles();
+        const connections = createConnections(particles);
+        animateProgressBar();
+        
+        // Update connections on resize
+        window.addEventListener('resize', () => {
+            connections.forEach(conn => conn.remove());
+            createConnections(particles);
+        });
+        
+        // Redirect after 5 seconds (adjust as needed)
+        setTimeout(() => {
+            window.location.href = "dagne.portfolio.html";
+        }, 5000);
+        
+        // Interactive cube rotation on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const cube = document.querySelector('.cube');
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            cube.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        // Reset cube rotation when mouse leaves
+        document.addEventListener('mouseleave', () => {
+            const cube = document.querySelector('.cube');
+            cube.style.transform = 'rotateY(0) rotateX(0)';
+        });
+    </script>
+</body>
+</html>

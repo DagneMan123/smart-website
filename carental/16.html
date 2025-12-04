@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width,initial-scale=1">
+       <title>my best webisite</title>
+       <style>
+        body{
+         margin:0; 
+         background-image: url(images/banner.png);
+         background-position: center; 
+         background-repeat: no-repeat; 
+         background-size: cover;
+         background-attachment: fixed;
+        }
+        #clock-contener{
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            height:100vh;
+
+        }#clock{
+            font-family:  monospace;
+            font-size: 7rem;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(5px);
+            width:100%;
+            background-color: hsla(0, 0%, 100%, 0.1);
+
+        }
+
+       </style>
+    </head>
+    <body>
+      <div id="clock-contener">
+        <div id="clock">00:00:00</div>
+        <script src="man.js"></script>
+      </div>  
+    </body>
+</html>

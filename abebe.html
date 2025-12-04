@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Conversion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: hsl(0, 0%, 95%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            color: rgb(0, 183, 255);
+            text-align: center;
+        }
+        form {
+            background-color: hsl(0, 0%, 100%);
+            text-align: center;
+            max-width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 15px hsla(0, 0%, 0%, 0.3);
+        }
+        #textBox {
+            width: 50%;
+            text-align: center;
+            font-size: 2em;
+            border: 2px solid hsla(0, 0%, 0%, 0.8);
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        label {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        button {
+            margin-top: 15px;
+            background-color: red;
+            font-size: 1.5em;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: aqua;
+        }
+        #result {
+            font-size: 1.75em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <h1>Temperature Conversion</h1>
+        <input type="number" id="textBox" value="0"><br>
+        <input type="radio" id="toFahrenheit" name="unit" checked>
+        <label for="toFahrenheit">Celsius to Fahrenheit</label><br>
+        <input type="radio" id="toCelsius" name="unit">
+        <label for="toCelsius">Fahrenheit to Celsius</label><br>
+        <button type="button" onclick="convert()">Convert</button>
+        <p id="result"></p>
+    </form>
+
+    <script>
+        function convert() {
+            const temperature = parseFloat(document.getElementById('textBox').value);
+            let result;
+
+            if (document.getElementById('toFahrenheit').checked) {
+                // Convert Celsius to Fahrenheit
+                result = (temperature * 9/5) + 32;
+                document.getElementById('result').textContent = `${temperature}°C is ${result.toFixed(2)}°F`;
+            } else {
+                // Convert Fahrenheit to Celsius
+                result = (temperature - 32) * 5/9;
+                document.getElementById('result').textContent = `${temperature}°F is ${result.toFixed(2)}°C`;
+            }
+        }
+    </script>
+</body>
+</html>

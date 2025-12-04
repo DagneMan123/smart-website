@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHaven | Home & Garden Essentials</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --secondary: #ffa000;
+            --light: #f1f8e9;
+            --dark: #1b5e20;
+            --accent: #7cb342;
+            --gray: #e8f5e9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-main {
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .header-icons a {
+            color: var(--primary);
+            margin-left: 15px;
+            font-size: 18px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* Section Header Styles */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px;
+            padding: 0 20px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Info Section Styles */
+        .info-section {
+            padding: 60px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-section:nth-child(even) {
+            background-color: var(--gray);
+        }
+
+        .info-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .info-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .info-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 20px 0 60px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 60px 0;
+            background-color: var(--gray);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 18px;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Special Offers */
+        .special-offers {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .offer-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .offer-banner h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .offer-banner p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .timer-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-item span {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .testimonial-text:before {
+            content: "";
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            top: -10px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                margin: 15px 0;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+            
+            .info-content {
+                flex-direction: column;
+            }
+            
+            .info-text, .info-image {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div>Free shipping on orders over $50</div>
+                <div>
+                    <a href="#" style="color: white; text-decoration: none; margin-right: 15px;">Contact Us</a>
+                    <a href="#" style="color: white; text-decoration: none;">Track Order</a>
+                </div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-leaf"></i>
+                    GreenHaven
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for products...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-icons">
+                    
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#garden">Garden</a></li>
+                    <li><a href="#outdoor">Outdoor</a></li>
+                    <li><a href="#decor">Home Decor</a></li>
+                    <li><a href="#furniture">Furniture</a></li>
+                    <li><a href="#plants">Plants</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transform Your Space With Nature's Beauty</h1>
+            <p>Discover the perfect home and garden essentials to create your personal oasis</p>
+            <a href="#featured" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose GreenHaven?</h2>
+                <p>We're committed to helping you create beautiful, sustainable living spaces</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>About GreenHaven</h3>
+                    <p>GreenHaven was founded in 2012 with a mission to bring nature's beauty into every home. We believe that everyone deserves to live in a space that promotes well-being, sustainability, and connection with nature.</p>
+                    <p>Our team of gardening and home design experts carefully selects each product in our collection, ensuring that everything we offer meets our strict standards for quality, sustainability, and aesthetic appeal. We're passionate about helping you create the home and garden of your dreams.</p>
+                    <a href="#featured" class="btn">Explore Our Products</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://www.anokaminnesota.com/ImageRepository/Document?documentId=5716" alt="About GreenHaven">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h4>Fast Shipping</h4>
+                    <p>Free shipping on orders over $50</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Sustainable Products</h4>
+                    <p>Eco-friendly and sustainable options</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h4>Expert Support</h4>
+                    <p>Gardening and design advice available</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-medal"></i>
+                    <h4>Quality Guarantee</h4>
+                    <p>30-day plant health guarantee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garden Section -->
+    <section id="garden" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Garden Essentials</h2>
+                <p>Everything you need to create your dream garden</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Garden">
+                </div>
+                <div class="info-text">
+                    <h3>Create Your Garden Oasis</h3>
+                    <p>Your garden is an extension of your home - a place for relaxation, growth, and connection with nature. Our collection features quality gardening tools, beautiful plants, functional furniture, and decorative elements that work together to create your personal outdoor sanctuary.</p>
+                    <p>We offer products for gardens of all sizes, from spacious backyards to compact balconies. Whether you're an experienced gardener or just starting out, we have everything you need to cultivate beauty right outside your door.</p>
+                    <a href="#" class="btn">Shop Garden</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-tools"></i>
+                    <h4>Gardening Tools</h4>
+                    <p>Quality tools for every gardening task</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-spa"></i>
+                    <h4>Plants & Seeds</h4>
+                    <p>Healthy plants for your garden</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tint"></i>
+                    <h4>Watering Solutions</h4>
+                    <p>Efficient irrigation systems</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mountain"></i>
+                    <h4>Soil & Fertilizers</h4>
+                    <p>Nutrient-rich growing mediums</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outdoor Section -->
+    <section id="outdoor" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Outdoor Living</h2>
+                <p>Create comfortable and stylish outdoor spaces</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Enjoy the Great Outdoors</h3>
+                    <p>Transform your outdoor space into a comfortable extension of your home with our collection of patio furniture, decor, and accessories. Whether you're hosting gatherings or enjoying quiet moments alone, our products are designed to enhance your outdoor experience.</p>
+                    <p>From durable dining sets to comfortable loungers, we offer furniture that withstands the elements while maintaining style and comfort. Our decor items add the perfect finishing touches to create an inviting atmosphere.</p>
+                    <a href="#" class="btn">Shop Outdoor</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1499728603263-13726abce5fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Outdoor Living">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h4>Patio Furniture</h4>
+                    <p>Durable and stylish outdoor seating</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-fire"></i>
+                    <h4>Fire Pits & Heaters</h4>
+                    <p>Extend outdoor enjoyment into cooler evenings</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Outdoor Lighting</h4>
+                    <p>Create ambiance in your outdoor space</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Outdoor Dining</h4>
+                    <p>Everything for al fresco meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Decor Section -->
+    <section id="decor" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Home Decor</h2>
+                <p>Bring nature's beauty indoors with our decor collection</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Home Decor">
+                </div>
+                <div class="info-text">
+                    <h3>Style Your Sanctuary</h3>
+                    <p>Your home should be a reflection of your personality and a sanctuary for your well-being. Our home decor collection features natural materials, botanical themes, and sustainable products that bring the calming influence of nature indoors.</p>
+                    <p>From wall art inspired by nature to functional decor items made from sustainable materials, we offer pieces that enhance your space while aligning with eco-conscious values. Create a home that not only looks beautiful but feels harmonious and balanced.</p>
+                    <a href="#" class="btn">Shop Home Decor</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-paint-roller"></i>
+                    <h4>Wall Decor</h4>
+                    <p>Nature-inspired art and wall treatments</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-couch"></i>
+                    <h4>Textiles & Pillows</h4>
+                    <p>Eco-friendly fabrics and comfortable accents</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-archive"></i>
+                    <h4>Storage Solutions</h4>
+                    <p>Beautiful organization for your space</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gem"></i>
+                    <h4>Decorative Accents</h4>
+                    <p>Finishing touches for your home</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Furniture Section -->
+    <section id="furniture" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Furniture Collection</h2>
+                <p>Stylish and sustainable furniture for every room</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Furnish Your Home With Nature</h3>
+                    <p>Our furniture collection combines style, functionality, and sustainability. Each piece is carefully crafted from eco-friendly materials like reclaimed wood, bamboo, and rattan, bringing natural warmth and beauty into your home.</p>
+                    <p>From living room sets that invite relaxation to dining tables that bring people together, our furniture is designed to last while minimizing environmental impact. We believe that beautiful furniture should also be responsible furniture.</p>
+                    <a href="#" class="btn">Shop Furniture</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Furniture">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-chair"></i>
+                    <h4>Living Room</h4>
+                    <p>Sofas, chairs, and coffee tables</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Dining Room</h4>
+                    <p>Tables, chairs, and storage solutions</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bed"></i>
+                    <h4>Bedroom</h4>
+                    <p>Beds, dressers, and nightstands</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tree"></i>
+                    <h4>Outdoor Furniture</h4>
+                    <p>Weather-resistant patio sets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plants Section -->
+    <section id="plants" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Plants & Greenery</h2>
+                <p>Bring life and freshness to your space with our plant collection</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Plants">
+                </div>
+                <div class="info-text">
+                    <h3>Grow Your Indoor Jungle</h3>
+                    <p>Plants do more than just beautify your space - they purify air, reduce stress, and create a calming atmosphere. Our plant collection includes everything from low-maintenance succulents to statement fiddle leaf figs, with options for every skill level and lighting condition.</p>
+                    <p>Each plant is carefully selected and nurtured by our expert horticulturists before arriving at your door. We provide detailed care instructions and are always available to help with any plant-related questions you might have.</p>
+                    <a href="#" class="btn">Shop Plants</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Indoor Plants</h4>
+                    <p>Perfect for home or office spaces</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Outdoor Plants</h4>
+                    <p>For gardens, patios, and balconies</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tint"></i>
+                    <h4>Plant Care</h4>
+                    <p>Soil, fertilizers, and watering tools</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-spa"></i>
+                    <h4>Plant Accessories</h4>
+                    <p>Pots, planters, and decorative elements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories container">
+        <div class="section-header">
+            <h2>Shop By Category</h2>
+            <p>Browse our carefully curated categories to find exactly what you need for your home and garden</p>
+        </div>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Garden">
+                </div>
+                <div class="category-info">
+                    <h3>Garden</h3>
+                    <a href="#garden" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1499728603263-13726abce5fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Outdoor">
+                </div>
+                <div class="category-info">
+                    <h3>Outdoor</h3>
+                    <a href="#outdoor" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Home Decor">
+                </div>
+                <div class="category-info">
+                    <h3>Home Decor</h3>
+                    <a href="#decor" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Furniture">
+                </div>
+                <div class="category-info">
+                    <h3>Furniture</h3>
+                    <a href="#furniture" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Indoor Plants">
+                </div>
+                <div class="category-info">
+                    <h3>Plants</h3>
+                    <a href="#plants" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured" class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Discover our most popular home and garden essentials</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1491147334573-44cbb4602074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Ceramic Planters">
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ceramic Planters Set</h3>
+                        <p>Handcrafted ceramic planters with drainage</p>
+                        <div class="product-price">
+                            <span class="price">$49.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://static0.backyardbossimages.com/wordpress/wp-content/uploads/2023/07/shutterstock_380327803.jpg" alt="Garden Tools">
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Garden Tool Set</h3>
+                        <p>Ergonomic tools for comfortable gardening</p>
+                        <div class="product-price">
+                            <span class="price">$79.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Patio Set">
+                        <span class="product-tag">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Teak Patio Dining Set</h3>
+                        <p>Weather-resistant teak outdoor furniture</p>
+                        <div class="product-price">
+                            <span class="price">$899.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Indoor Plant">
+                    </div>
+                    <div class="product-info">
+                        <h3>Fiddle Leaf Fig Tree</h3>
+                        <p>Large indoor plant with decorative pot</p>
+                        <div class="product-price">
+                            <span class="price">$89.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Rattan Chair">
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Rattan Accent Chair</h3>
+                        <p>Handwoven rattan chair with cushion</p>
+                        <div class="product-price">
+                            <span class="price">$249.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1533779283484-8ad4940aa3a8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Plant Stand">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mid-Century Plant Stand</h3>
+                        <p>Wooden stand for displaying plants</p>
+                        <div class="product-price">
+                            <span class="price">$59.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="special-offers container">
+        <div class="section-header">
+            <h2>Special Offers</h2>
+            <p>Take advantage of our limited-time deals and discounts</p>
+        </div>
+        <div class="offer-banner">
+            <h2>Summer Garden Sale: Up to 40% Off</h2>
+            <p>Hurry up! Limited time offer on selected items. Don't miss out on these amazing deals.</p>
+            <div class="timer">
+                <div class="timer-item">
+                    <span id="days">02</span>
+                    Days
+                </div>
+                <div class="timer-item">
+                    <span id="hours">12</span>
+                    Hours
+                </div>
+                <div class="timer-item">
+                    <span id="minutes">45</span>
+                    Minutes
+                </div>
+                <div class="timer-item">
+                    <span id="seconds">30</span>
+                    Seconds
+                </div>
+            </div>
+            <a href="#" class="btn">Shop Sale Items</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Hear from our satisfied customers who have transformed their homes and gardens with our products</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The quality of the gardening tools exceeded my expectations. The delivery was fast and the customer service was excellent. Will definitely shop here again!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Portland, OR</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I absolutely love my new patio set! The website made it easy to find exactly what I was looking for, and the price was unbeatable."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Austin, TX</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "From browsing to delivery, the entire experience was seamless. The plants arrived healthy and have been thriving. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Rodriguez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Miami, FL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-header">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay updated with our latest products, gardening tips, and exclusive offers</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GreenHaven</h3>
+                    <p>Bringing nature's beauty to your home and garden with quality, sustainable products.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#garden">Garden</a></li>
+                        <li><a href="#outdoor">Outdoor</a></li>
+                        <li><a href="#decor">Home Decor</a></li>
+                        <li><a href="#furniture">Furniture</a></li>
+                        <li><a href="#plants">Plants</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Plant Care Guides</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Garden Street, Bloomington</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@greenhaven.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GreenHaven. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple countdown timer
+        function updateTimer() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            let sec = parseInt(seconds.innerText);
+            let min = parseInt(minutes.innerText);
+            let hr = parseInt(hours.innerText);
+            let d = parseInt(days.innerText);
+            
+            sec--;
+            
+            if (sec < 0) {
+                sec = 59;
+                min--;
+                
+                if (min < 0) {
+                    min = 59;
+                    hr--;
+                    
+                    if (hr < 0) {
+                        hr = 23;
+                        d--;
+                        
+                        if (d < 0) {
+                            d = 0;
+                            hr = 0;
+                            min = 0;
+                            sec = 0;
+                        }
+                    }
+                }
+            }
+            
+            seconds.innerText = sec.toString().padStart(2, '0');
+            minutes.innerText = min.toString().padStart(2, '0');
+            hours.innerText = hr.toString().padStart(2, '0');
+            days.innerText = d.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.innerText);
+                count++;
+                cartCount.innerText = count;
+                
+                // Animation effect
+                this.style.backgroundColor = '#4CAF50';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#2e7d32';
+                }, 500);
+                
+                alert('Item added to cart!');
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+        
+        // Search functionality
+        const searchForm = document.querySelector('.search-bar');
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchInput = this.querySelector('input');
+            if (searchInput.value.trim() !== '') {
+                alert(`Searching for: ${searchInput.value}`);
+                searchInput.value = '';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-links a, .btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                
+                if (targetId.startsWith('#')) {
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        // Calculate the position to scroll to
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        // Smooth scroll to the section
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    // For non-section links, show alert
+                    alert(`Navigating to: ${this.textContent}`);
+                }
+            });
+        });
+        
+        // Make category cards clickable
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const link = this.querySelector('a');
+                if (link) {
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        // Search functionality for header navigation
+document.addEventListener('DOMContentLoaded', function() {
+    // Get DOM elements
+    const searchInput = document.querySelector('.search-bar input');
+    const searchButton = document.querySelector('.search-bar button');
+    const navItems = document.querySelectorAll('nav ul li a');
+    
+    // Create search results container
+    const searchResults = document.createElement('div');
+    searchResults.className = 'search-results';
+    document.querySelector('.search-bar').appendChild(searchResults);
+    
+    // Style the search results
+    const style = document.createElement('style');
+    style.textContent = `
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f1f8e9;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-category {
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        .search-result-text {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Search function
+    function performSearch() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        searchResults.innerHTML = '';
+        
+        if (searchTerm === '') {
+            searchResults.classList.remove('active');
+            return;
+        }
+        
+        // Filter navigation items based on search term
+        const matchedItems = Array.from(navItems).filter(item => {
+            const text = item.textContent.toLowerCase();
+            const href = item.getAttribute('href');
+            return text.includes(searchTerm) || href.includes(searchTerm);
+        });
+        
+        // Display results
+        if (matchedItems.length > 0) {
+            matchedItems.forEach(item => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result-item';
+                
+                const category = document.createElement('div');
+                category.className = 'search-result-category';
+                category.textContent = item.textContent;
+                
+                const text = document.createElement('div');
+                text.className = 'search-result-text';
+                text.textContent = `Navigate to ${item.textContent} section`;
+                
+                resultItem.appendChild(category);
+                resultItem.appendChild(text);
+                
+                resultItem.addEventListener('click', function() {
+                    // Smooth scroll to section
+                    const targetId = item.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            const targetPosition = targetSection.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Close search results
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        }
+                    }
+                });
+                
+                searchResults.appendChild(resultItem);
+            });
+            
+            searchResults.classList.add('active');
+        } else {
+            // No results found
+            const noResults = document.createElement('div');
+            noResults.className = 'no-results';
+            noResults.textContent = 'No matching sections found';
+            searchResults.appendChild(noResults);
+            searchResults.classList.add('active');
+        }
+    }
+    
+    // Event listeners
+    searchInput.addEventListener('input', performSearch);
+    
+    searchButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        performSearch();
+    });
+    
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+        }
+    });
+    
+    // Close search results when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-bar')) {
+            searchResults.classList.remove('active');
+        }
+    });
+    
+    // Prevent search results from closing when clicking inside them
+    searchResults.addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all social icon links
+    const socialLinks = document.querySelectorAll('.social-icons a');
+    
+    // Add click event to each link
+    socialLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get the platform name from the class
+            const iconClass = this.querySelector('i').className;
+            let platform;
+            
+            if (iconClass.includes('facebook')) {
+                platform = 'facebook';
+                window.open('https://facebook.com', '_blank');
+            } else if (iconClass.includes('instagram')) {
+                platform = 'instagram';
+                window.open('https://instagram.com', '_blank');
+            } else if (iconClass.includes('pinterest')) {
+                platform = 'pinterest';
+                window.open('https://pinterest.com', '_blank');
+            } else if (iconClass.includes('twitter')) {
+                platform = 'twitter';
+                window.open('https://twitter.com', '_blank');
+            }
+            
+            // Optional: Log which platform was clicked
+            console.log(`${platform} icon clicked`);
+        });
+    });
+});
+
+    </script>
+</body>
+</html>

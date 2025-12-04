@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteEstates | Premium Real Estate Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #c29d63;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --transition: all 0.5s ease;
+        }
+        
+        html, body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background: #a88552;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        /* Section Styles */
+        .main-section {
+            min-height: 100vh;
+            padding: 100px 0;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .main-section.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        
+        .dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            margin: 15px 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dot.active {
+            background: transparent;
+            border-color: var(--secondary);
+            transform: scale(1.4);
+        }
+        
+        .dot:hover {
+            transform: scale(1.4);
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .header-cta {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-cta i {
+            margin-right: 8px;
+        }
+        
+        /* Home/Hero Section */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-bar input, .search-bar select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-bar button {
+            padding: 12px 25px;
+        }
+        
+        /* Property Categories */
+        .categories {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .category-card {
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+        }
+        
+        .category-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .property-count {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Properties Section */
+        #properties {
+            background: #f9f9f9;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .property-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .property-card:hover .property-img img {
+            transform: scale(1.05);
+        }
+        
+        .property-content {
+            padding: 20px;
+        }
+        
+        .property-price {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .property-address {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .property-features span {
+            display: flex;
+            align-items: center;
+            color: var(--dark);
+        }
+        
+        .property-features i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        #about {
+            background: #f9f9f9;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            position: relative;
+        }
+        
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 5px solid var(--secondary);
+            border-radius: 8px;
+            z-index: -1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Agents Section */
+        #agents {
+            background: white;
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .agent-card {
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .agent-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .agent-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .agent-card:hover .agent-img img {
+            transform: scale(1.05);
+        }
+        
+        .agent-info {
+            padding: 20px;
+        }
+        
+        .agent-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .agent-role {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .agent-contact {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .agent-contact a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .agent-contact a:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Testimonials Section */
+        #testimonials {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+        }
+        
+        #testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 8px;
+            margin: 0 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.5;
+            position: absolute;
+        }
+        
+        .testimonial-text::before {
+            top: -20px;
+            left: -20px;
+        }
+        
+        .testimonial-text::after {
+            bottom: -40px;
+            right: -20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .testimonial-role {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Blog Section */
+        #blog {
+            background: white;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blog-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-img img {
+            transform: scale(1.05);
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-date {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-excerpt {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .blog-read-more {
+            color: var(--secondary);
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .blog-read-more:hover {
+            color: var(--primary);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background: #f9f9f9;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 5px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 0;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+        
+        .footer-newsletter p {
+            margin-bottom: 20px;
+        }
+        
+        .footer-newsletter form {
+            display: flex;
+        }
+        
+        .footer-newsletter input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .footer-newsletter button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img::before {
+                display: none;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .categories-grid,
+            .properties-grid,
+            .services-grid,
+            .agents-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.5s;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            nav ul li a {
+                color: white;
+                font-size: 1.5rem;
+            }
+            
+            .mobile-menu-btn.active {
+                color: white;
+                z-index: 1000;
+            }
+        }
+        /* Header Container Protection */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Professional Header Styles - Never Cut */
+header {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 30px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+/* Ensure header container never overflows */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Logo Protection */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.1rem); /* Responsive font size */
+    font-weight: 700;
+    color: var(--primary);
+    position: relative;
+    z-index: 1002;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 120px;
+}
+
+.logo span {
+    color: var(--secondary);
+    position: relative;
+}
+
+.logo span::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--secondary);
+    opacity: 0.3;
+}
+
+/* Desktop Navigation - Protected */
+nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 8px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+nav ul li a {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+/* Header CTA Button - Protected */
+.header-cta {
+    flex-shrink: 0;
+    min-width: 140px;
+}
+
+.header-cta .btn {
+    background: linear-gradient(135deg, var(--secondary), #d4af65);
+    color: white;
+    border: none;
+    padding: clamp(10px, 2vw, 12px) clamp(16px, 3vw, 28px);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(194, 157, 99, 0.3);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+}
+
+.header-cta .btn i {
+    margin-right: 6px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Mobile Menu Button - Protected */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+    transition: all 0.3s ease;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS - NO CUTTING ========== */
+
+/* Large Tablets and Small Laptops */
+@media (max-width: 1200px) {
+    .header-container {
+        padding: 15px 20px;
+        width: 100%;
+    }
+    
+    nav ul li {
+        margin: 0 6px;
+    }
+    
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .header-container {
+        padding: 12px 15px;
+    }
+    
+    /* Hide desktop nav, show mobile button */
+    nav ul {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    /* Mobile menu styles - Full screen protection */
+    nav ul {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding-top: 100px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+        display: flex;
+        overflow-y: auto;
+    }
+    
+    nav ul.active {
+        left: 0;
+    }
+    
+    nav ul li {
+        margin: 0;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.3s ease;
+    }
+    
+    nav ul.active li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    nav ul li a {
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 18px 30px;
+        display: block;
+        width: 100%;
+        transition: all 0.3s ease;
+        border-radius: 0;
+        border-left: 3px solid transparent;
+        box-sizing: border-box;
+    }
+    
+    /* Mobile menu backdrop */
+    .mobile-menu-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-menu-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Adjust header elements for tablet */
+    .logo {
+        font-size: 1.6rem;
+    }
+    
+    .header-cta .btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Small Tablets and Large Phones */
+@media (max-width: 768px) {
+    .header-container {
+        padding: 10px 12px;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+        min-width: 110px;
+    }
+    
+    .mobile-menu-btn {
+        font-size: 1.3rem;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .header-cta .btn {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        min-width: auto;
+    }
+    
+    .header-cta .btn i {
+        margin-right: 4px;
+    }
+    
+    nav ul li a {
+        font-size: 1rem;
+        padding: 16px 25px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 576px) {
+    .header-container {
+        padding: 8px 10px;
+        gap: 10px;
+    }
+    
+    .logo {
+        font-size: 1.4rem;
+        min-width: 100px;
+    }
+    
+    .mobile-menu-btn {
+        font-size: 1.2rem;
+        width: 38px;
+        height: 38px;
+        padding: 6px;
+    }
+    
+    .header-cta {
+        min-width: auto;
+    }
+    
+    .header-cta .btn {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .header-cta .btn span {
+        display: none; /* Hide text on very small screens */
+    }
+    
+    .header-cta .btn i {
+        margin-right: 0;
+        font-size: 0.9rem;
+    }
+    
+    nav ul li a {
+        font-size: 0.95rem;
+        padding: 14px 20px;
+    }
+}
+
+/* Very Small Phones */
+@media (max-width: 400px) {
+    .header-container {
+        padding: 6px 8px;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+        min-width: 90px;
+    }
+    
+    .mobile-menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+    
+    .header-cta .btn {
+        padding: 6px 10px;
+    }
+    
+    .header-cta .btn i {
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 320px) {
+    .header-container {
+        padding: 5px 6px;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+        min-width: 80px;
+    }
+    
+    .mobile-menu-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+    
+    .header-cta .btn {
+        padding: 5px 8px;
+    }
+}
+
+/* ========== CONTENT PROTECTION ========== */
+
+/* Ensure content doesn't hide behind header */
+.main-section {
+    padding-top: 100px;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 992px) {
+    .main-section {
+        padding-top: 90px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-section {
+        padding-top: 80px;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-section {
+        padding-top: 70px;
+    }
+}
+
+@media (max-width: 400px) {
+    .main-section {
+        padding-top: 65px;
+    }
+}
+
+/* ========== SCROLL PROTECTION ========== */
+
+.header-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.12);
+}
+
+.header-scrolled .header-container {
+    padding: 12px 0;
+}
+
+@media (max-width: 992px) {
+    .header-scrolled .header-container {
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-scrolled .header-container {
+        padding: 8px 12px;
+    }
+}
+
+/* ========== SAFE AREAS FOR NOTCHED DEVICES ========== */
+
+@supports(padding: max(0px)) {
+    .header-container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    header {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    animation: fadeInDown 0.6s ease-out;
+}
+
+/* ========== FALLBACK PROTECTION ========== */
+
+/* Ensure header is always visible */
+header {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: flex !important;
+}
+
+/* Prevent any external CSS from hiding header */
+header[style*="display: none"],
+header[style*="visibility: hidden"],
+header[style*="opacity: 0"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Emergency overflow protection */
+.header-container > * {
+    max-width: 100%;
+    overflow: visible !important;
+}
+
+/* Force header to stay on top */
+header {
+    z-index: 1000 !important;
+}
+
+/* Print styles - ensure header shows in print */
+@media print {
+    header {
+        position: relative !important;
+        display: flex !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <a href="#home" class="dot active" data-section="home"></a>
+        <a href="#properties" class="dot" data-section="properties"></a>
+        <a href="#services" class="dot" data-section="services"></a>
+        <a href="#about" class="dot" data-section="about"></a>
+        <a href="#agents" class="dot" data-section="agents"></a>
+        <a href="#testimonials" class="dot" data-section="testimonials"></a>
+        <a href="#blog" class="dot" data-section="blog"></a>
+        <a href="#contact" class="dot" data-section="contact"></a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo" data-section="home">Elite<span>Estates</span></a>
+            
+            <nav>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul>
+                    <li><a href="#home" data-section="home">Home</a></li>
+                    <li><a href="#properties" data-section="properties">Properties</a></li>
+                    <li><a href="#services" data-section="services">Services</a></li>
+                    <li><a href="#about" data-section="about">About</a></li>
+                    <li><a href="#agents" data-section="agents">Agents</a></li>
+                    <li><a href="#testimonials" data-section="testimonials">Testimonials</a></li>
+                    <li><a href="#blog" data-section="blog">Blog</a></li>
+                    <li><a href="#contact" data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-cta">
+                <a href="#contact" class="btn" data-section="contact"><i class="fas fa-phone"></i> (123) 456-7890</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home/Hero Section -->
+    <section id="home" class="main-section active">
+        <div class="hero-content">
+            <h1>Find Your Dream Home With Us</h1>
+            <p>Discover the perfect property that matches your lifestyle and preferences. We offer the best real estate services with thousands of premium listings.</p>
+            <div class="hero-btns">
+                <a href="#properties" class="btn" data-section="properties">Browse Properties</a>
+                <a href="#contact" class="btn btn-outline" data-section="contact">Contact Us</a>
+            </div>
+            
+            <div class="search-bar">
+                <select>
+                    <option>Property Type</option>
+                    <option>House</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Commercial</option>
+                </select>
+                <select>
+                    <option>Location</option>
+                    <option>New York</option>
+                    <option>Los Angeles</option>
+                    <option>Chicago</option>
+                    <option>Miami</option>
+                </select>
+                <select>
+                    <option>Price Range</option>
+                    <option>$100,000 - $200,000</option>
+                    <option>$200,000 - $500,000</option>
+                    <option>$500,000 - $1,000,000</option>
+                    <option>$1,000,000+</option>
+                </select>
+                <button class="btn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Find Your Property</h2>
+                <p>Browse properties by category</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Apartments" class="category-img">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Apartments</h3>
+                        <p class="property-count">124 Properties</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Houses" class="category-img">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Houses</h3>
+                        <p class="property-count">89 Properties</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Villas" class="category-img">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Villas</h3>
+                        <p class="property-count">67 Properties</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Commercial" class="category-img">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Commercial</h3>
+                        <p class="property-count">42 Properties</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="properties" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Properties</h2>
+                <p>Explore our handpicked selection of premium properties</p>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Luxury Villa">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$1,250,000</div>
+                        <h3>Luxury Villa with Pool</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 123 Park Avenue, New York</p>
+                        <p>Beautiful modern villa with panoramic views, spacious rooms and luxury amenities.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3,200 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://img.freepik.com/premium-photo/modern-residential-apartment-house-complex-outdoor-facilities-concept_250132-17230.jpg" alt="Modern Apartment">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$750,000</div>
+                        <h3>Modern Downtown Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 456 Downtown, Chicago</p>
+                        <p>Stylish apartment in the heart of the city with amazing cityscape views and modern finishes.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 1,800 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Suburban House">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$950,000</div>
+                        <h3>Suburban Family House</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Suburbia, Boston</p>
+                        <p>Spacious family home in a quiet neighborhood with large backyard and excellent schools nearby.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 5 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3,500 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 4 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Beach House">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$2,350,000</div>
+                        <h3>Beachfront Property</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 101 Beachfront, Miami</p>
+                        <p>Stunning beachfront property with private access, modern design and breathtaking ocean views.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3,800 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 5 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Penthouse">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$3,500,000</div>
+                        <h3>Luxury Penthouse</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 202 Skyline, Los Angeles</p>
+                        <p>Exclusive penthouse with panoramic city views, rooftop terrace and premium finishes throughout.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3,000 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 6 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Country House">
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$1,750,000</div>
+                        <h3>Countryside Estate</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 303 Countryside, Austin</p>
+                        <p>Beautiful countryside estate with large land plot, traditional architecture and modern comforts.</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 5 Beds</span>
+                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 4,200 sq.ft.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" class="btn" data-section="contact">View All Properties</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive real estate services for all your needs</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Buy a Home</h3>
+                    <p>Find your dream home with our extensive listing database and expert guidance throughout the buying process.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Sell a Home</h3>
+                    <p>Get the best value for your property with our marketing expertise and negotiation skills.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Property Management</h3>
+                    <p>Maximize your investment returns with our comprehensive property management services.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real Estate Investment</h3>
+                    <p>Grow your wealth with our expert advice on real estate investment opportunities.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Legal Assistance</h3>
+                    <p>Navigate the legal complexities of real estate transactions with our expert legal team.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Mortgage Services</h3>
+                    <p>Get the best financing options with our network of trusted mortgage providers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn about our company and values</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=c crop&w=600&q=80" alt="About Us">
+                </div>
+                <div class="about-text">
+                    <h2>Why Choose Us</h2>
+                    <p>With over 15 years of experience in the real estate industry, we have established ourselves as a trusted partner for all your property needs. Our team of dedicated professionals is committed to delivering exceptional service and results.</p>
+                    <p>We leverage cutting-edge technology and market insights to provide our clients with the best opportunities and advice. Our client-centric approach ensures that your goals are our top priority.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">2,500+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">$4.2B</div>
+                            <div class="stat-label">Property Sales</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn" style="margin-top: 30px;" data-section="contact">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section id="agents" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Agents</h2>
+                <p>Meet our team of professional real estate agents</p>
+            </div>
+            
+            <div class="agents-grid">
+                <!-- Agent 1 -->
+                <div class="agent-card">
+                    <div class="agent-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Agent 1">
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">Michael Johnson</h3>
+                        <p class="agent-role">Senior Real Estate Agent</p>
+                        <p>Specializing in luxury properties and commercial real estate with over 10 years of experience.</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agent 2 -->
+                <div class="agent-card">
+                    <div class="agent-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Agent 2">
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">Sarah Williams</h3>
+                        <p class="agent-role">Residential Property Specialist</p>
+                        <p>Expert in family homes and first-time buyer assistance with a focus on client education.</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agent 3 -->
+                <div class="agent-card">
+                    <div class="agent-img">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Agent 3">
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">Robert Chen</h3>
+                        <p class="agent-role">Investment Property Consultant</p>
+                        <p>Focuses on helping clients build wealth through strategic real estate investments.</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 4 -->
+                <div class="agent-card">
+                    <div class="agent-img">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Agent 4">
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">Emily Rodriguez</h3>
+                        <p class="agent-role">Luxury Home Specialist</p>
+                        <p>Expert in high-end properties with extensive knowledge of the luxury market.</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+                <p>What our clients say about us</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <p class="testimonial-text">EliteEstates helped us find our dream home in record time. Their professionalism and attention to detail made the entire process smooth and stress-free. Highly recommended!</p>
+                    <div class="testimonial-author">John & Sarah Johnson</div>
+                    <div class="testimonial-role">Home Buyers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest Blog Posts</h2>
+                <p>Stay updated with the latest real estate trends and insights</p>
+            </div>
+            
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Market Trends">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">June 15, 2023</div>
+                        <h3 class="blog-title">2023 Real Estate Market Trends</h3>
+                        <p class="blog-excerpt">Discover the latest trends shaping the real estate market this year and what they mean for buyers and sellers.</p>
+                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 2 -->
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=c crop&w=600&q=80" alt="Home Staging">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">May 28, 2023</div>
+                        <h3 class="blog-title">Home Staging Tips for Quick Sale</h3>
+                        <p class="blog-excerpt">Learn how to stage your home effectively to attract potential buyers and secure a quick sale at the best price.</p>
+                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 3 -->
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Investment Guide">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">April 12, 2023</div>
+                        <h3 class="blog-title">Beginner's Guide to Real Estate Investment</h3>
+                        <p class="blog-excerpt">Everything you need to know to get started with real estate investment and build a profitable portfolio.</p>
+                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn">View All Posts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="main-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Address</h3>
+                            <p>123 Real Estate Avenue, New York, NY 10001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>(123) 456-7890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@eliteestates.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Working Hours</h3>
+                            <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3 onclick="showSection('home')" style="cursor: pointer;">EliteEstates</h3>
+                <p>Your trusted partner in real estate. We provide exceptional service and results for buyers, sellers, and investors.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3 onclick="showSection('home')" style="cursor: pointer;">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" data-section="home">Home</a></li>
+                    <li><a href="#properties" data-section="properties">Properties</a></li>
+                    <li><a href="#services" data-section="services">Services</a></li>
+                    <li><a href="#about" data-section="about">About Us</a></li>
+                    <li><a href="#blog" data-section="blog">Blog</a></li>
+                    <li><a href="#contact" data-section="contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3 onclick="showSection('home')" style="cursor: pointer;">Contact Us</h3>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Real Estate Avenue, New York, NY</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@eliteestates.com</li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3 onclick="showSection('home')" style="cursor: pointer;">Newsletter</h3>
+                <p>Subscribe to our newsletter for market updates and property insights.</p>
+                <form class="footer-newsletter">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2023 EliteEstates. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Section Navigation
+        const sections = document.querySelectorAll('.main-section');
+        const dots = document.querySelectorAll('.dot');
+        const navLinks = document.querySelectorAll('nav a, .footer-links a');
+        
+        // Function to show a specific section
+        function showSection(sectionId) {
+            // Hide all sections
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all dots and nav links
+            dots.forEach(dot => dot.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activate the corresponding dot and nav links
+            document.querySelector(`.dot[data-section="${sectionId}"]`).classList.add('active');
+            document.querySelectorAll(`a[data-section="${sectionId}"]`).forEach(link => {
+                link.classList.add('active');
+            });
+            
+            // Update URL hash
+            window.location.hash = sectionId;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Set up event listeners for dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = dot.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+        
+        // Set up event listeners for nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+        
+        // Show the section based on URL hash on page load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        const header = document.querySelector('header');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            header.classList.toggle('menu-open');
+            
+            // Change icon
+            const icon = menuBtn.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                menuBtn.classList.add('active');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                menuBtn.classList.remove('active');
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                menuBtn.classList.remove('active');
+            });
+        });
+        
+        // Testimonial Carousel
+        const testimonials = [
+            {
+                text: "EliteEstates helped us find our dream home in record time. Their professionalism and attention to detail made the entire process smooth and stress-free. Highly recommended!",
+                author: "John & Sarah Johnson",
+                role: "Home Buyers"
+            },
+            {
+                text: "As a first-time home buyer, I was nervous about the process. The team at EliteEstates guided me through every step and found me the perfect condo within my budget.",
+                author: "Michael Chen",
+                role: "First-time Buyer"
+            },
+            {
+                text: "We got 15% above asking price for our property thanks to EliteEstates' marketing strategy and negotiation skills. They truly deliver on their promises.",
+                author: "Robert Williams",
+                role: "Property Seller"
+            }
+        ];
+        
+        let currentTestimonial = 0;
+        const testimonialElement = document.querySelector('.testimonial');
+        
+        function changeTestimonial() {
+            testimonialElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                testimonialElement.innerHTML = `
+                    <p class="testimonial-text">${testimonials[currentTestimonial].text}</p>
+                    <div class="testimonial-author">${testimonials[currentTestimonial].author}</div>
+                    <div class="testimonial-role">${testimonials[currentTestimonial].role}</div>
+                `;
+                
+                testimonialElement.style.opacity = 1;
+                
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            }, 500);
+        }
+        
+        // Change testimonial every 5 seconds
+        setInterval(changeTestimonial, 5000);
+        
+        // Make footer headers clickable to return to home
+        document.querySelectorAll('.footer-col h3').forEach(header => {
+            header.addEventListener('click', () => {
+                showSection('home');
+            });
+        });
+        // Add click event listener to the phone button
+document.addEventListener('DOMContentLoaded', function() {
+    const phoneBtn = document.querySelector('.header-cta .btn');
+    
+    if (phoneBtn) {
+        phoneBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Create call dialog
+            const callDialog = document.createElement('div');
+            callDialog.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                text-align: center;
+                min-width: 300px;
+                font-family: 'Montserrat', sans-serif;
+            `;
+            
+            callDialog.innerHTML = `
+                <h3 style="margin-bottom: 15px; color: #2c3e50; font-family: 'Playfair Display', serif;">
+                    <i class="fas fa-phone" style="color: #c29d63;"></i> Call EliteEstates
+                </h3>
+                <p style="margin-bottom: 20px; font-size: 18px;">(123) 456-7890</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <button id="confirmCall" style="padding: 10px 20px; background: #c29d63; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        Call Now
+                    </button>
+                    <button id="cancelCall" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                z-index: 9999;
+            `;
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(callDialog);
+            
+            // Add event listeners to buttons
+            document.getElementById('confirmCall').addEventListener('click', function() {
+                // Simulate phone call (in a real implementation, this would use tel: link)
+                window.location.href = 'tel:+11234567890';
+                document.body.removeChild(overlay);
+                document.body.removeChild(callDialog);
+            });
+            
+            document.getElementById('cancelCall').addEventListener('click', function() {
+                document.body.removeChild(overlay);
+                document.body.removeChild(callDialog);
+            });
+            
+            // Close dialog when clicking outside
+            overlay.addEventListener('click', function() {
+                document.body.removeChild(overlay);
+                document.body.removeChild(callDialog);
+            });
+        });
+    }
+});
+// Home section functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all elements
+    const searchButton = document.querySelector('#home .search-bar .btn');
+    const propertyTypeSelect = document.querySelector('#home .search-bar select:nth-child(1)');
+    const locationSelect = document.querySelector('#home .search-bar select:nth-child(2)');
+    const priceRangeSelect = document.querySelector('#home .search-bar select:nth-child(3)');
+    const browsePropertiesBtn = document.querySelector('#home .hero-btns a[data-section="properties"]');
+    const contactUsBtn = document.querySelector('#home .hero-btns a[data-section="contact"]');
+    
+    // Search button functionality
+    if (searchButton) {
+        searchButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get selected values
+            const propertyType = propertyTypeSelect.value;
+            const location = locationSelect.value;
+            const priceRange = priceRangeSelect.value;
+            
+            // Validate selections
+            if (propertyType === 'Property Type' || location === 'Location' || priceRange === 'Price Range') {
+                showNotification('Please select all search criteria', 'warning');
+                return;
+            }
+            
+            // Show loading state
+            const originalText = searchButton.textContent;
+            searchButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+            searchButton.disabled = true;
+            
+            // Simulate search process
+            setTimeout(function() {
+                // Show success message
+                showNotification(`Found properties matching: ${propertyType} in ${location}, ${priceRange}`, 'success');
+                
+                // Show properties section
+                if (typeof showSection === 'function') {
+                    showSection('properties');
+                }
+                
+                // Restore button state
+                searchButton.textContent = originalText;
+                searchButton.disabled = false;
+            }, 1500);
+        });
+    }
+    
+    // Browse Properties button functionality
+    if (browsePropertiesBtn) {
+        browsePropertiesBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show properties section
+            if (typeof showSection === 'function') {
+                showSection('properties');
+            }
+        });
+    }
+    
+    // Contact Us button functionality
+    if (contactUsBtn) {
+        contactUsBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show contact section
+            if (typeof showSection === 'function') {
+                showSection('contact');
+            }
+        });
+    }
+    
+    // Notification function
+    function showNotification(message, type) {
+        // Remove existing notification if any
+        const existingNotification = document.querySelector('.search-notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+        
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `search-notification ${type}`;
+        notification.innerHTML = `
+            <span>${message}</span>
+            <button class="close-notification"><i class="fas fa-times"></i></button>
+        `;
+        
+        // Add styles
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: ${type === 'success' ? '#4CAF50' : '#FF9800'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        `;
+        
+        // Add close button styles
+        const closeBtn = notification.querySelector('.close-notification');
+        closeBtn.style.cssText = `
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 16px;
+        `;
+        
+        // Add keyframes animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add to document
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }
+        }, 5000);
+        
+        // Close button functionality
+        closeBtn.addEventListener('click', () => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        });
+        
+        // Add slideOut animation
+        const slideOutStyle = document.createElement('style');
+        slideOutStyle.textContent = `
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(slideOutStyle);
+    }
+    
+    // Add search bar focus effects
+    const searchInputs = document.querySelectorAll('#home .search-bar select, #home .search-bar button');
+    searchInputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            input.parentElement.style.boxShadow = '0 5px 20px rgba(194, 157, 99, 0.3)';
+        });
+        
+        input.addEventListener('blur', () => {
+            input.parentElement.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+        });
+    });
+});
+// Footer functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Contact information functionality
+    const contactItems = document.querySelectorAll('.footer-contact li');
+    
+    contactItems.forEach(item => {
+        // Add click effects
+        item.style.cursor = 'pointer';
+        item.style.transition = 'all 0.3s ease';
+        
+        item.addEventListener('mouseenter', function() {
+            this.style.color = '#c29d63';
+            this.style.transform = 'translateX(5px)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.color = '';
+            this.style.transform = '';
+        });
+        
+        // Add click functionality
+        item.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            
+            if (icon.classList.contains('fa-map-marker-alt')) {
+                // Address clicked - open in Google Maps
+                window.open('https://www.google.com/maps/search/?api=1&query=123+Real+Estate+Avenue,New+York,NY', '_blank');
+            } else if (icon.classList.contains('fa-phone')) {
+                // Phone number clicked - initiate call
+                window.location.href = 'tel:+11234567890';
+            } else if (icon.classList.contains('fa-envelope')) {
+                // Email clicked - open email client
+                window.location.href = 'mailto:info@eliteestates.com';
+            }
+        });
+    });
+    
+    // Newsletter form functionality
+    const newsletterForm = document.querySelector('.footer-newsletter');
+    
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = this.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            
+            // Validate email
+            if (!email) {
+                showNewsletterNotification('Please enter your email address', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNewsletterNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitButton = this.querySelector('button');
+            const originalHtml = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            submitButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success case
+                showNewsletterNotification('Thank you for subscribing to our newsletter!', 'success');
+                emailInput.value = '';
+                
+                // Restore button
+                submitButton.innerHTML = originalHtml;
+                submitButton.disabled = false;
+                
+                // You would typically send the data to your server here
+                console.log('Subscribed email:', email);
+                
+            }, 1500);
+        });
+    }
+    
+    // Email validation function
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    // Newsletter notification function
+    function showNewsletterNotification(message, type) {
+        // Remove existing notification if any
+        const existingNotification = document.querySelector('.newsletter-notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+        
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `newsletter-notification ${type}`;
+        notification.innerHTML = `
+            <span>${message}</span>
+            <button class="close-newsletter-notification"><i class="fas fa-times"></i></button>
+        `;
+        
+        // Add styles
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: ${type === 'success' ? '#4CAF50' : '#FF9800'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            z-index: 10000;
+            animation: slideInUp 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        `;
+        
+        // Add close button styles
+        const closeBtn = notification.querySelector('.close-newsletter-notification');
+        closeBtn.style.cssText = `
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 16px;
+        `;
+        
+        // Add keyframes animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from { transform: translateY(100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            @keyframes slideOutDown {
+                from { transform: translateY(0); opacity: 1; }
+                to { transform: translateY(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add to document
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.style.animation = 'slideOutDown 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }
+        }, 5000);
+        
+        // Close button functionality
+        closeBtn.addEventListener('click', () => {
+            notification.style.animation = 'slideOutDown 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        });
+    }
+    
+    // Add focus effect to newsletter input
+    const newsletterInput = document.querySelector('.footer-newsletter input');
+    if (newsletterInput) {
+        newsletterInput.addEventListener('focus', function() {
+            this.parentElement.style.boxShadow = '0 0 0 2px rgba(194, 157, 99, 0.5)';
+            this.parentElement.style.borderRadius = '4px';
+        });
+        
+        newsletterInput.addEventListener('blur', function() {
+            this.parentElement.style.boxShadow = '';
+        });
+    }
+});
+// Social media icons functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const socialIcons = document.querySelectorAll('.social-icons a');
+    
+    // Add hover effects and click functionality
+    socialIcons.forEach(icon => {
+        // Add hover animation
+        icon.style.transition = 'all 0.3s ease';
+        
+        icon.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            
+            // Change color based on platform
+            const iconClass = this.querySelector('i').classList;
+            if (iconClass.contains('fa-facebook-f')) {
+                this.style.backgroundColor = '#3b5998';
+            } else if (iconClass.contains('fa-twitter')) {
+                this.style.backgroundColor = '#1da1f2';
+            } else if (iconClass.contains('fa-instagram')) {
+                this.style.backgroundColor = '#e4405f';
+            } else if (iconClass.contains('fa-linkedin-in')) {
+                this.style.backgroundColor = '#0077b5';
+            }
+        });
+        
+        icon.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+            this.style.boxShadow = '';
+            this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+        });
+        
+        // Add click functionality
+        icon.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const iconElement = this.querySelector('i');
+            let url;
+            
+            // Determine which platform was clicked
+            if (iconElement.classList.contains('fa-facebook-f')) {
+                url = 'https://www.facebook.com/EliteEstates';
+            } else if (iconElement.classList.contains('fa-twitter')) {
+                url = 'https://www.twitter.com/EliteEstates';
+            } else if (iconElement.classList.contains('fa-instagram')) {
+                url = 'https://www.instagram.com/EliteEstates';
+            } else if (iconElement.classList.contains('fa-linkedin-in')) {
+                url = 'https://www.linkedin.com/company/EliteEstates';
+            }
+            
+            // Open social media page in new tab
+            if (url) {
+                window.open(url, '_blank');
+                
+                // Track social media click (optional)
+                trackSocialClick(iconElement.classList[1]);
+            }
+        });
+    });
+    
+    // Function to track social media clicks (optional analytics)
+    function trackSocialClick(platform) {
+        // This is where you would integrate with analytics services
+        console.log(`Social media click tracked: ${platform}`);
+        
+        // Example: Send to Google Analytics (if implemented)
+        // if (typeof gtag !== 'undefined') {
+        //     gtag('event', 'social_click', {
+        //         'event_category': 'Social Media',
+        //         'event_label': platform
+        //     });
+        // }
+    }
+    
+    // Add tooltip functionality
+    socialIcons.forEach(icon => {
+        const tooltip = document.createElement('span');
+        tooltip.className = 'social-tooltip';
+        
+        const iconClass = icon.querySelector('i').classList;
+        if (iconClass.contains('fa-facebook-f')) {
+            tooltip.textContent = 'Follow us on Facebook';
+        } else if (iconClass.contains('fa-twitter')) {
+            tooltip.textContent = 'Follow us on Twitter';
+        } else if (iconClass.contains('fa-instagram')) {
+            tooltip.textContent = 'Follow us on Instagram';
+        } else if (iconClass.contains('fa-linkedin-in')) {
+            tooltip.textContent = 'Connect on LinkedIn';
+        }
+        
+        // Style the tooltip
+        tooltip.style.cssText = `
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        `;
+        
+        // Add tooltip to icon
+        icon.style.position = 'relative';
+        icon.appendChild(tooltip);
+        
+        // Show tooltip on hover
+        icon.addEventListener('mouseenter', function() {
+            tooltip.style.opacity = '1';
+            tooltip.style.visibility = 'visible';
+            tooltip.style.bottom = '-35px';
+        });
+        
+        icon.addEventListener('mouseleave', function() {
+            tooltip.style.opacity = '0';
+            tooltip.style.visibility = 'hidden';
+            tooltip.style.bottom = '-30px';
+        });
+    });
+    
+    // Add keyboard navigation support
+    socialIcons.forEach(icon => {
+        icon.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+        
+        // Improve accessibility
+        icon.setAttribute('role', 'button');
+        icon.setAttribute('aria-label', getPlatformName(icon));
+    });
+    
+    function getPlatformName(icon) {
+        const iconClass = icon.querySelector('i').classList;
+        if (iconClass.contains('fa-facebook-f')) return 'Facebook';
+        if (iconClass.contains('fa-twitter')) return 'Twitter';
+        if (iconClass.contains('fa-instagram')) return 'Instagram';
+        if (iconClass.contains('fa-linkedin-in')) return 'LinkedIn';
+        return 'Social Media';
+    }
+    
+    // Add animation on page load
+    setTimeout(() => {
+        socialIcons.forEach((icon, index) => {
+            icon.style.opacity = '0';
+            icon.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                icon.style.transition = 'all 0.5s ease';
+                icon.style.opacity = '1';
+                icon.style.transform = 'scale(1)';
+            }, 100 * index);
+        });
+    }, 1000);
+});
+// Contact section functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Contact form functionality
+    const contactForm = document.querySelector('#contact form');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Validate required fields
+            if (!name || !email || !message) {
+                showContactNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Validate email format
+            if (!isValidEmail(email)) {
+                showContactNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitButton.disabled = true;
+            
+            // Simulate form submission (replace with actual API call)
+            setTimeout(() => {
+                // Success case
+                showContactNotification('Your message has been sent successfully! We will get back to you soon.', 'success');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Restore button
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+                // Log form data (in real app, send to server)
+                console.log('Contact form submission:', {
+                    name,
+                    email,
+                    phone,
+                    subject,
+                    message,
+                    timestamp: new Date().toISOString()
+                });
+                
+            }, 2000);
+        });
+    }
+    
+    // Contact info interaction
+    const contactItems = document.querySelectorAll('.contact-item');
+    
+    contactItems.forEach(item => {
+        // Add click functionality to contact items
+        item.style.cursor = 'pointer';
+        item.style.transition = 'all 0.3s ease';
+        
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(5px)';
+            const icon = this.querySelector('.contact-icon i');
+            icon.style.color = '#c29d63';
+            icon.style.transform = 'scale(1.2)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+            const icon = this.querySelector('.contact-icon i');
+            icon.style.color = '';
+            icon.style.transform = '';
+        });
+        
+        item.addEventListener('click', function() {
+            const icon = this.querySelector('.contact-icon i');
+            
+            if (icon.classList.contains('fa-map-marker-alt')) {
+                // Address clicked - open in Google Maps
+                window.open('https://www.google.com/maps/search/?api=1&query=123+Real+Estate+Avenue,New+York,NY+10001', '_blank');
+            } else if (icon.classList.contains('fa-phone')) {
+                // Phone number clicked - initiate call
+                window.location.href = 'tel:+11234567890';
+            } else if (icon.classList.contains('fa-envelope')) {
+                // Email clicked - open email client
+                window.location.href = 'mailto:info@eliteestates.com?subject=Inquiry%20from%20Website';
+            } else if (icon.classList.contains('fa-clock')) {
+                // Working hours - show notification
+                showContactNotification('Our working hours: Mon-Fri 9am-6pm, Sat 10am-4pm, Sun Closed', 'info');
+            }
+        });
+    });
+    
+    // Form input validation and styling
+    const formInputs = contactForm ? contactForm.querySelectorAll('input, textarea') : [];
+    
+    formInputs.forEach(input => {
+        // Add focus effects
+        input.addEventListener('focus', function() {
+            this.style.borderColor = '#c29d63';
+            this.style.boxShadow = '0 0 0 2px rgba(194, 157, 99, 0.2)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.style.borderColor = '';
+            this.style.boxShadow = '';
+            
+            // Validate on blur
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                this.style.borderColor = '#e74c3c';
+            } else if (this.type === 'email' && this.value && !isValidEmail(this.value)) {
+                this.style.borderColor = '#e74c3c';
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+        
+        // Real-time validation for email
+        if (input.type === 'email') {
+            input.addEventListener('input', function() {
+                if (this.value && !isValidEmail(this.value)) {
+                    this.style.borderColor = '#e74c3c';
+                } else {
+                    this.style.borderColor = '#ddd';
+                }
+            });
+        }
+    });
+    
+    // Email validation function
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    // Contact notification function
+    function showContactNotification(message, type) {
+        // Remove existing notification if any
+        const existingNotification = document.querySelector('.contact-notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+        
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `contact-notification ${type}`;
+        
+        // Set icon based on type
+        let icon = 'fa-info-circle';
+        if (type === 'success') icon = 'fa-check-circle';
+        if (type === 'error') icon = 'fa-exclamation-circle';
+        if (type === 'info') icon = 'fa-info-circle';
+        
+        notification.innerHTML = `
+            <i class="fas ${icon}"></i>
+            <span>${message}</span>
+            <button class="close-contact-notification"><i class="fas fa-times"></i></button>
+        `;
+        
+        // Add styles
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: ${type === 'success' ? '#4CAF50' : 
+                        type === 'error' ? '#e74c3c' : '#3498db'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            max-width: 500px;
+            z-index: 10000;
+            animation: slideInRight 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        `;
+        
+        // Add icon styles
+        notification.querySelector('i').style.marginRight = '10px';
+        
+        // Add close button styles
+        const closeBtn = notification.querySelector('.close-contact-notification');
+        closeBtn.style.cssText = `
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 16px;
+        `;
+        
+        // Add keyframes animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add to document
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }
+        }, 5000);
+        
+        // Close button functionality
+        closeBtn.addEventListener('click', () => {
+            notification.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        });
+    }
+    
+    // Add character counter for message textarea
+    const messageTextarea = document.getElementById('message');
+    if (messageTextarea) {
+        const charCounter = document.createElement('div');
+        charCounter.className = 'char-counter';
+        charCounter.style.cssText = `
+            text-align: right;
+            font-size: 12px;
+            color: #95a5a6;
+            margin-top: 5px;
+        `;
+        charCounter.textContent = '0/1000 characters';
+        
+        messageTextarea.parentNode.appendChild(charCounter);
+        
+        messageTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            charCounter.textContent = `${length}/1000 characters`;
+            
+            if (length > 1000) {
+                charCounter.style.color = '#e74c3c';
+            } else if (length > 800) {
+                charCounter.style.color = '#f39c12';
+            } else {
+                charCounter.style.color = '#95a5a6';
+            }
+        });
+    }
+});
+// Agent contact functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const agentContactLinks = document.querySelectorAll('.agent-contact a');
+    
+    agentContactLinks.forEach(link => {
+        // Add hover effects
+        link.style.transition = 'all 0.3s ease';
+        
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.2)';
+            this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.2)';
+            
+            // Change color based on icon type
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-phone')) {
+                this.style.backgroundColor = '#25D366'; // WhatsApp green
+            } else if (icon.classList.contains('fa-envelope')) {
+                this.style.backgroundColor = '#D44638'; // Gmail red
+            } else if (icon.classList.contains('fa-linkedin-in')) {
+                this.style.backgroundColor = '#0077B5'; // LinkedIn blue
+            }
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+            this.style.boxShadow = '';
+            this.style.backgroundColor = '#ecf0f1';
+        });
+        
+        // Add click functionality
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get agent info
+            const agentCard = this.closest('.agent-card');
+            const agentName = agentCard.querySelector('.agent-name').textContent;
+            const agentRole = agentCard.querySelector('.agent-role').textContent;
+            
+            const icon = this.querySelector('i');
+            
+            if (icon.classList.contains('fa-phone')) {
+                // Phone icon clicked
+                showContactDialog('phone', agentName, agentRole);
+            } else if (icon.classList.contains('fa-envelope')) {
+                // Email icon clicked
+                showContactDialog('email', agentName, agentRole);
+            } else if (icon.classList.contains('fa-linkedin-in')) {
+                // LinkedIn icon clicked
+                const linkedinUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(agentName)}`;
+                window.open(linkedinUrl, '_blank');
+                
+                // Track LinkedIn click
+                trackAgentContact('linkedin', agentName);
+            }
+        });
+    });
+    
+    // Show contact dialog function
+    function showContactDialog(type, agentName, agentRole) {
+        // Remove existing dialog if any
+        const existingDialog = document.querySelector('.agent-contact-dialog');
+        if (existingDialog) {
+            existingDialog.remove();
+        }
+        
+        const existingOverlay = document.querySelector('.agent-contact-overlay');
+        if (existingOverlay) {
+            existingOverlay.remove();
+        }
+        
+        // Create overlay
+        const overlay = document.createElement('div');
+        overlay.className = 'agent-contact-overlay';
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        `;
+        
+        // Create dialog
+        const dialog = document.createElement('div');
+        dialog.className = 'agent-contact-dialog';
+        dialog.style.cssText = `
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            min-width: 350px;
+            max-width: 90%;
+            z-index: 10001;
+            font-family: 'Montserrat', sans-serif;
+        `;
+        
+        let dialogContent = '';
+        
+        if (type === 'phone') {
+            dialogContent = `
+                <h3 style="margin-bottom: 15px; color: #2c3e50; font-family: 'Playfair Display', serif;">
+                    <i class="fas fa-phone" style="color: #25D366;"></i> Call ${agentName}
+                </h3>
+                <p style="margin-bottom: 5px; color: #7f8c8d;">${agentRole}</p>
+                <p style="margin-bottom: 20px; font-size: 18px; font-weight: 600;">(123) 456-7890</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <button class="dialog-btn confirm-btn" style="background: #25D366;">
+                        <i class="fas fa-phone"></i> Call Now
+                    </button>
+                    <button class="dialog-btn cancel-btn" style="background: #e74c3c;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            `;
+        } else if (type === 'email') {
+            dialogContent = `
+                <h3 style="margin-bottom: 15px; color: #2c3e50; font-family: 'Playfair Display', serif;">
+                    <i class="fas fa-envelope" style="color: #D44638;"></i> Email ${agentName}
+                </h3>
+                <p style="margin-bottom: 5px; color: #7f8c8d;">${agentRole}</p>
+                <p style="margin-bottom: 20px; font-size: 18px; font-weight: 600;">${agentName.toLowerCase().replace(/\s+/g, '.')}@eliteestates.com</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <button class="dialog-btn confirm-btn" style="background: #D44638;">
+                        <i class="fas fa-envelope"></i> Send Email
+                    </button>
+                    <button class="dialog-btn cancel-btn" style="background: #e74c3c;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            `;
+        }
+        
+        dialog.innerHTML = dialogContent;
+        
+        // Style dialog buttons
+        const style = document.createElement('style');
+        style.textContent = `
+            .dialog-btn {
+                padding: 10px 20px;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .dialog-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add to document
+        document.body.appendChild(overlay);
+        document.body.appendChild(dialog);
+        
+        // Add event listeners to buttons
+        const confirmBtn = dialog.querySelector('.confirm-btn');
+        const cancelBtn = dialog.querySelector('.cancel-btn');
+        
+        confirmBtn.addEventListener('click', function() {
+            if (type === 'phone') {
+                // Initiate phone call
+                window.location.href = 'tel:+11234567890';
+                trackAgentContact('phone', agentName);
+            } else if (type === 'email') {
+                // Open email client
+                const email = `${agentName.toLowerCase().replace(/\s+/g, '.')}@eliteestates.com`;
+                const subject = `Inquiry from EliteEstates Website`;
+                window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+                trackAgentContact('email', agentName);
+            }
+            
+            // Close dialog
+            document.body.removeChild(overlay);
+            document.body.removeChild(dialog);
+        });
+        
+        cancelBtn.addEventListener('click', function() {
+            document.body.removeChild(overlay);
+            document.body.removeChild(dialog);
+        });
+        
+        // Close dialog when clicking outside
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                document.body.removeChild(overlay);
+                document.body.removeChild(dialog);
+            }
+        });
+        
+        // Close dialog with Escape key
+        document.addEventListener('keydown', function closeOnEscape(e) {
+            if (e.key === 'Escape') {
+                document.body.removeChild(overlay);
+                document.body.removeChild(dialog);
+                document.removeEventListener('keydown', closeOnEscape);
+            }
+        });
+    }
+    
+    // Track agent contact interactions
+    function trackAgentContact(type, agentName) {
+        // This is where you would integrate with analytics services
+        console.log(`Agent contact: ${type} - ${agentName}`);
+        
+        // Example: Send to Google Analytics
+        // if (typeof gtag !== 'undefined') {
+        //     gtag('event', 'agent_contact', {
+        //         'event_category': 'Agent Interaction',
+        //         'event_label': `${type} - ${agentName}`
+        //     });
+        // }
+    }
+    
+    // Add tooltip functionality
+    agentContactLinks.forEach(link => {
+        const tooltip = document.createElement('span');
+        tooltip.className = 'agent-tooltip';
+        
+        const icon = link.querySelector('i');
+        if (icon.classList.contains('fa-phone')) {
+            tooltip.textContent = 'Call Agent';
+        } else if (icon.classList.contains('fa-envelope')) {
+            tooltip.textContent = 'Email Agent';
+        } else if (icon.classList.contains('fa-linkedin-in')) {
+            tooltip.textContent = 'View LinkedIn';
+        }
+        
+        // Style the tooltip
+        tooltip.style.cssText = `
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        `;
+        
+        // Add tooltip to link
+        link.style.position = 'relative';
+        link.appendChild(tooltip);
+        
+        // Show tooltip on hover
+        link.addEventListener('mouseenter', function() {
+            tooltip.style.opacity = '1';
+            tooltip.style.visibility = 'visible';
+            tooltip.style.bottom = '-30px';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            tooltip.style.opacity = '0';
+            tooltip.style.visibility = 'hidden';
+            tooltip.style.bottom = '-25px';
+        });
+    });
+});
+    </script>
+</body>
+</html>

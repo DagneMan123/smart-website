@@ -1,0 +1,4526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHub - Premium Electronics Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #10b981;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gray-color: #94a3b8;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --border-radius: 0.5rem;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-color);
+            background-color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left span {
+            margin-right: 1.5rem;
+        }
+
+        .top-bar-left i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .top-bar-right a {
+            color: white;
+            margin-left: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .top-bar-right a:hover {
+            color: var(--primary-color);
+        }
+
+        .currency-selector select {
+            background-color: transparent;
+            color: white;
+            border: none;
+            margin-left: 1.5rem;
+            cursor: pointer;
+        }
+
+        .currency-selector select:focus {
+            outline: none;
+        }
+
+        /* Header */
+        .main-header {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-search {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            max-width: 600px;
+        }
+
+        .search-bar .category-select {
+            border: 1px solid var(--gray-color);
+            border-right: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            padding: 0.75rem;
+            background-color: white;
+            cursor: pointer;
+            max-width: 160px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-color);
+            border-left: none;
+            border-right: none;
+        }
+
+        .search-bar button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-icons a {
+            position: relative;
+            font-size: 1.25rem;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+
+        .header-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-icons a span {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-links > li {
+            position: relative;
+        }
+
+        .nav-links > li > a {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links > li > a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links > li > a i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-links > li > a .fa-chevron-down {
+            margin-left: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        /* Mega Menu */
+        .mega-menu-content {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            color: var(--dark-color);
+            padding: 2rem;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            box-shadow: var(--box-shadow);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            z-index: 999;
+        }
+
+        .mega-menu:hover .mega-menu-content {
+            display: grid;
+        }
+
+        .mega-menu-column h4 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-color);
+        }
+
+        .mega-menu-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .mega-menu-column ul li a {
+            transition: var(--transition);
+        }
+
+        .mega-menu-column ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+
+        .featured-product {
+            grid-column: span 1;
+        }
+
+        .mega-menu-product {
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .mega-menu-product img {
+            max-height: 150px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .mega-menu-product h5 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mega-menu-product .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .mega-menu-product button {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mega-menu-product button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            background-color: #f1f5f9;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide img {
+            position: absolute;
+            right: 10%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            margin-left: 10%;
+            color: var(--dark-color);
+        }
+
+        .slide-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .slide-content p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: #64748b;
+        }
+
+        .slide-content .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .slide-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 10;
+            transform: translateY(-50%);
+        }
+
+        .slider-controls button {
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-controls button:hover {
+            background-color: white;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .slider-dots .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dots .dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-info {
+            padding: 1.5rem;
+        }
+
+        .category-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-info p {
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .category-info a {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .category-info a:hover {
+            gap: 1rem;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: transparent;
+            border: 1px solid var(--gray-color);
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--danger-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            background-color: #f8fafc;
+        }
+
+        .product-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .product-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--dark-color);
+            border: none;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-action-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--gray-color);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-rating .stars {
+            color: var(--warning-color);
+        }
+
+        .product-rating .reviews {
+            color: var(--gray-color);
+            font-size: 0.875rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: var(--gray-color);
+            text-decoration: line-through;
+        }
+
+        .product-card .btn {
+            width: 100%;
+        }
+
+        .section-footer {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-view-all {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-view-all:hover {
+            background-color: var(--primary-color);
+            color: white;
+            gap: 1rem;
+        }
+
+        /* Deal of the Day */
+        .daily-deal {
+            padding: 4rem 0;
+            background-color: #f1f5f9;
+        }
+
+        .deal-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .deal-image {
+            position: relative;
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--danger-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .deal-timer {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .deal-timer div {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .deal-timer span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .deal-timer small {
+            font-size: 0.75rem;
+            display: block;
+        }
+
+        .deal-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+        }
+
+        .deal-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .deal-save {
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .deal-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .deal-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .deal-rating .stars {
+            color: var(--warning-color);
+        }
+
+        .deal-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: var(--gray-color);
+            text-decoration: line-through;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .deal-description {
+            margin-bottom: 1.5rem;
+            color: #64748b;
+        }
+
+        .deal-stock {
+            margin-bottom: 2rem;
+        }
+
+        .stock-progress {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success-color);
+            border-radius: 4px;
+        }
+
+        .deal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--gray-color);
+            border-radius: var(--border-radius);
+        }
+
+        .quantity-selector button {
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-selector input {
+            width: 50px;
+            height: 40px;
+            border: none;
+            text-align: center;
+    
+        }
+
+        .quantity-selector input::-webkit-outer-spin-button,
+        .quantity-selector input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .btn-wishlist {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-color);
+            background-color: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-wishlist:hover {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+
+        .deal-shipping {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-color);
+        }
+
+        .deal-shipping i {
+            color: var(--primary-color);
+        }
+
+        /* Brands */
+        .brands {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .brands-carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 0;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .brands-carousel::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .brand-slide {
+            flex: 0 0 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background-color: #f8fafc;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .brand-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .brand-slide img {
+            max-width: 100%;
+            max-height: 50px;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .brand-slide:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Product Tabs */
+        .product-tabs {
+            padding: 4rem 0;
+            background-color: #f1f5f9;
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tabs-header .tab-btn {
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+
+        .tabs-header .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tabs-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 4rem 0;
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .newsletter-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .newsletter-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            color: white;
+        }
+
+        .newsletter-info h2::after {
+            display: none;
+        }
+
+        .newsletter-info p {
+            color: #94a3b8;
+            max-width: 400px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+        }
+
+        .form-group input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+        }
+
+        .form-group button {
+            padding: 0 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-group button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-check input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .form-check label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 4rem 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .footer-logo h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .footer-about {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: #94a3b8;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-top: 0.25rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .payment-methods img {
+            height: 25px;
+            width: auto;
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger-color);
+            transform: rotate(90deg);
+        }
+
+        .quick-view-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .quick-view-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-color: #f8fafc;
+            border-radius: var(--border-radius);
+        }
+
+        .quick-view-image img {
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .quick-view-info h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-view-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray-color);
+            font-size: 0.875rem;
+        }
+
+        .quick-view-rating .stars {
+            color: var(--warning-color);
+        }
+
+        .quick-view-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-view-price .current-price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .quick-view-price .old-price {
+            font-size: 1.25rem;
+            color: var(--gray-color);
+            text-decoration: line-through;
+        }
+
+        .quick-view-description {
+            margin-bottom: 2rem;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .quick-view-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-view-meta {
+            display: grid;
+            gap: 0.75rem;
+            color: #64748b;
+        }
+
+        .quick-view-meta div {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .quick-view-meta strong {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100%;
+            background-color: white;
+            z-index: 10000;
+            transition: var(--transition);
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .mobile-menu-content {
+            padding: 2rem;
+        }
+
+        .mobile-menu-content .nav-links {
+            flex-direction: column;
+        }
+
+        .mobile-menu-content .nav-links > li > a {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .newsletter-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .newsletter-info p {
+                max-width: 100%;
+            }
+            
+            .form-group {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .top-bar-left, .top-bar-right {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+            
+            .logo-search {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .mega-menu-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .slide-content {
+                margin-left: 5%;
+            }
+            
+            .deal-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-view-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .section-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+        /* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #10b981;
+    --dark-color: #1e293b;
+    --light-color: #f8fafc;
+    --gray-color: #94a3b8;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --success-color: #10b981;
+    --border-radius: 0.5rem;
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-color);
+    background-color: #f1f5f9;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ===== MOBILE MENU TOGGLE ===== */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-color);
+    padding: 0.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+}
+
+.mobile-menu-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ===== MOBILE MENU STYLES ===== */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    z-index: 10000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+    border-left: 1px solid #e2e8f0;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0.75rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.mobile-menu-close:hover {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    color: #1e293b;
+    transform: rotate(90deg);
+}
+
+.mobile-menu-content {
+    padding: 4rem 2rem 2rem;
+}
+
+.mobile-menu-content .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-menu-content .nav-links > li {
+    position: relative;
+}
+
+.mobile-menu-content .nav-links > li > a {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    justify-content: flex-start;
+    text-align: left;
+    color: #1e293b;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    min-height: 60px;
+}
+
+.mobile-menu-content .nav-links > li > a:hover {
+    background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.mobile-menu-content .nav-links > li > a i {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Mobile Mega Menu */
+.mobile-menu-content .mega-menu-content {
+    display: none;
+    background: rgba(248, 250, 252, 0.8);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem 0 1rem 0;
+    border-left: 3px solid var(--primary-color);
+}
+
+.mobile-menu-content .mega-menu.active .mega-menu-content {
+    display: block;
+}
+
+.mobile-menu-content .mega-menu-column {
+    margin-bottom: 1.5rem;
+}
+
+.mobile-menu-content .mega-menu-column:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-menu-content .mega-menu-column h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.mobile-menu-content .mega-menu-column ul li {
+    margin-bottom: 0.5rem;
+}
+
+.mobile-menu-content .mega-menu-column ul li a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-content .mega-menu-column ul li a:hover {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-color);
+    padding-left: 1rem;
+}
+
+/* Backdrop for mobile menu */
+.mobile-menu-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.mobile-menu-backdrop.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== RESPONSIVE BREAKPOINTS WITH MOBILE MENU ===== */
+
+/* Tablets and below (768px and below) */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+    
+    /* Hide desktop navigation on mobile */
+    .main-nav .nav-links {
+        display: none !important;
+    }
+    
+    /* Adjust header layout for mobile menu button */
+    .logo-search {
+        position: relative;
+        padding-left: 60px; /* Space for menu button */
+    }
+    
+    .logo {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .header-icons {
+        position: static;
+        transform: none;
+        margin-left: auto;
+    }
+    
+    /* Adjust top bar for mobile */
+    .top-bar .container {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .top-bar-left,
+    .top-bar-right {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Adjust hero section for mobile */
+    .hero-slider {
+        height: 400px;
+    }
+    
+    .slide-content {
+        margin-left: 5%;
+        max-width: 90%;
+        text-align: center;
+    }
+    
+    .slide-content h2 {
+        font-size: 2rem;
+    }
+    
+    .slide img {
+        display: none;
+    }
+    
+    .slide-buttons {
+        justify-content: center;
+    }
+    
+    /* Adjust categories grid */
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Adjust featured products */
+    .section-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Adjust deal section */
+    .deal-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .deal-info h2 {
+        text-align: center;
+    }
+    
+    .deal-rating {
+        justify-content: center;
+    }
+    
+    .deal-price {
+        justify-content: center;
+    }
+    
+    .deal-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    /* Adjust newsletter */
+    .newsletter-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .form-group {
+        flex-direction: column;
+    }
+    
+    .form-group input,
+    .form-group button {
+        width: 100%;
+        border-radius: var(--border-radius);
+    }
+    
+    /* Adjust footer */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+/* Mobile Landscape (576px - 768px) */
+@media (max-width: 768px) {
+    .mobile-menu {
+        width: 300px;
+    }
+    
+    .mobile-menu-content {
+        padding: 3.5rem 1.5rem 1.5rem;
+    }
+    
+    .mobile-menu-content .nav-links > li > a {
+        padding: 1rem 1.25rem;
+        font-size: 1rem;
+    }
+    
+    .search-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .search-bar .category-select,
+    .search-bar input,
+    .search-bar button {
+        width: 100%;
+        border-radius: var(--border-radius);
+    }
+}
+
+/* Mobile Portrait (480px - 576px) */
+@media (max-width: 576px) {
+    .mobile-menu-toggle {
+        left: 0.5rem;
+        font-size: 1.3rem;
+        padding: 0.6rem;
+    }
+    
+    .logo-search {
+        padding-left: 50px;
+    }
+    
+    .mobile-menu {
+        width: 280px;
+    }
+    
+    .mobile-menu-content {
+        padding: 3rem 1.25rem 1.25rem;
+    }
+    
+    .mobile-menu-content .nav-links > li > a {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+        min-height: 55px;
+    }
+    
+    /* Single column layouts for very small screens */
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-slider {
+        height: 350px;
+    }
+    
+    .slide-content h2 {
+        font-size: 1.75rem;
+    }
+    
+    .slide-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Small Mobile (320px - 480px) */
+@media (max-width: 480px) {
+    .mobile-menu {
+        width: 100%;
+    }
+    
+    .mobile-menu-content {
+        padding: 2.5rem 1rem 1rem;
+    }
+    
+    .mobile-menu-content .nav-links > li > a {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        min-height: 50px;
+    }
+    
+    .mobile-menu-close {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.6rem;
+    }
+    
+    .container {
+        padding: 0 0.75rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+    }
+    
+    .header-icons {
+        gap: 0.75rem;
+    }
+    
+    .header-icons a {
+        font-size: 1.1rem;
+        padding: 0.5rem;
+    }
+    
+    .hero-slider {
+        height: 300px;
+    }
+    
+    .slide-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .slide-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ===== TOUCH FRIENDLY ENHANCEMENTS ===== */
+@media (max-width: 768px) {
+    .mobile-menu-toggle,
+    .mobile-menu-close,
+    .mobile-menu-content .nav-links > li > a,
+    .mobile-menu-content .mega-menu-column ul li a,
+    .btn,
+    .header-icons a,
+    .search-bar button,
+    .tab-btn,
+    .product-action-btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .mobile-menu-content .nav-links > li > a {
+        min-height: 60px;
+    }
+    
+    .search-bar input {
+        min-height: 44px;
+    }
+}
+
+/* ===== SMOOTH ANIMATIONS ===== */
+.mobile-menu,
+.mobile-menu-backdrop {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-content .mega-menu-content {
+    transition: all 0.3s ease;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+.mobile-menu-toggle:focus,
+.mobile-menu-close:focus,
+.mobile-menu-content .nav-links > li > a:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+    .mobile-menu-content .nav-links > li > a {
+        border: 2px solid transparent;
+    }
+    
+    .mobile-menu-content .nav-links > li > a:hover {
+        border-color: currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu-backdrop,
+    .mobile-menu-content .mega-menu-content,
+    .mobile-menu-toggle,
+    .mobile-menu-close {
+        transition: none;
+        animation: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                <span><i class="fas fa-envelope"></i> support@electrohub.com</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fas fa-truck"></i> Track Order</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                <div class="currency-selector">
+                    <select id="currency">
+                        <option value="usd">USD $</option>
+                        <option value="eur">EUR €</option>
+                        <option value="gbp">GBP £</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-search">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>Electro<span>Hub</span></h1>
+                </div>
+                <div class="search-bar">
+                    <select class="category-select">
+                        <option>All Categories</option>
+                        <option>Smartphones</option>
+                        <option>Laptops</option>
+                        <option>TVs</option>
+                        <option>Audio</option>
+                        <option>Cameras</option>
+                        <option>Gaming</option>
+                        <option>Smart Home</option>
+                    </select>
+                    <input type="text" placeholder="Search for products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-icons">
+                    <a href="wishlist.html" class="wishlist"><i class="far fa-heart"></i><span>0</span></a>
+                    <a href="account.html" class="account"><i class="far fa-user"></i></a>
+                    <a href="#" class="cart"><i class="fas fa-shopping-cart"></i><span>0</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-mobile-alt"></i> Smartphones <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>By Brand</h4>
+                            <ul>
+                                <li><a href="#">Apple iPhone</a></li>
+                                <li><a href="#">Samsung Galaxy</a></li>
+                                <li><a href="#">Google Pixel</a></li>
+                                <li><a href="#">OnePlus</a></li>
+                                <li><a href="#">Xiaomi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Price</h4>
+                            <ul>
+                                <li><a href="#">Under $300</a></li>
+                                <li><a href="#">$300 - $600</a></li>
+                                <li><a href="#">$600 - $900</a></li>
+                                <li><a href="#">Over $900</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Accessories</h4>
+                            <ul>
+                                <li><a href="#">Cases & Covers</a></li>
+                                <li><a href="#">Screen Protectors</a></li>
+                                <li><a href="#">Chargers</a></li>
+                                <li><a href="#">Power Banks</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Phone">
+                                <h5>Galaxy S23 Ultra</h5>
+                                <p class="price">$1,199.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-laptop"></i> Computers <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>By Brand</h4>
+                            <ul>
+                                <li><a href="#">Apple MacBook</a></li>
+                                <li><a href="#">Dell</a></li>
+                                <li><a href="#">HP</a></li>
+                                <li><a href="#">Lenovo</a></li>
+                                <li><a href="#">Asus</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Type</h4>
+                            <ul>
+                                <li><a href="#">Ultrabooks</a></li>
+                                <li><a href="#">Gaming Laptops</a></li>
+                                <li><a href="#">2-in-1 Convertibles</a></li>
+                                <li><a href="#">Workstations</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Accessories</h4>
+                            <ul>
+                                <li><a href="#">Laptop Bags</a></li>
+                                <li><a href="#">Docking Stations</a></li>
+                                <li><a href="#">External Monitors</a></li>
+                                <li><a href="#">Keyboards & Mice</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Laptop">
+                                <h5>MacBook Pro 14"</h5>
+                                <p class="price">$1,999.00</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-tv"></i> TVs <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>By Brand</h4>
+                            <ul>
+                                <li><a href="#">Sony</a></li>
+                                <li><a href="#">LG</a></li>
+                                <li><a href="#">Samsung</a></li>
+                                <li><a href="#">TCL</a></li>
+                                <li><a href="#">Hisense</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Type</h4>
+                            <ul>
+                                <li><a href="#">OLED TVs</a></li>
+                                <li><a href="#">QLED TVs</a></li>
+                                <li><a href="#">4K UHD TVs</a></li>
+                                <li><a href="#">8K TVs</a></li>
+                                <li><a href="#">Smart TVs</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Size</h4>
+                            <ul>
+                                <li><a href="#">Under 43"</a></li>
+                                <li><a href="#">43" - 55"</a></li>
+                                <li><a href="#">55" - 65"</a></li>
+                                <li><a href="#">65" - 75"</a></li>
+                                <li><a href="#">Over 75"</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1571415060716-baff5f717c37?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured TV">
+                                <h5>Sony A95K QD-OLED</h5>
+                                <p class="price">$3,499.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-headphones"></i> Audio <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>Headphones</h4>
+                            <ul>
+                                <li><a href="#">Wireless Headphones</a></li>
+                                <li><a href="#">Noise Cancelling</a></li>
+                                <li><a href="#">Over-Ear</a></li>
+                                <li><a href="#">On-Ear</a></li>
+                                <li><a href="#">In-Ear</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Speakers</h4>
+                            <ul>
+                                <li><a href="#">Bluetooth Speakers</a></li>
+                                <li><a href="#">Smart Speakers</a></li>
+                                <li><a href="#">Soundbars</a></li>
+                                <li><a href="#">Home Theater</a></li>
+                                <li><a href="#">Portable Speakers</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Brand</h4>
+                            <ul>
+                                <li><a href="#">Sony</a></li>
+                                <li><a href="#">Bose</a></li>
+                                <li><a href="#">JBL</a></li>
+                                <li><a href="#">Sennheiser</a></li>
+                                <li><a href="#">Apple</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Audio">
+                                <h5>Sony WH-1000XM5</h5>
+                                <p class="price">$399.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-camera"></i> Cameras <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>DSLR Cameras</h4>
+                            <ul>
+                                <li><a href="#">Entry-Level DSLR</a></li>
+                                <li><a href="#">Professional DSLR</a></li>
+                                <li><a href="#">DSLR Lenses</a></li>
+                                <li><a href="#">DSLR Bundles</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Mirrorless Cameras</h4>
+                            <ul>
+                                <li><a href="#">Full Frame</a></li>
+                                <li><a href="#">APS-C</a></li>
+                                <li><a href="#">Micro Four Thirds</a></li>
+                                <li><a href="#">Mirrorless Lenses</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>By Brand</h4>
+                            <ul>
+                                <li><a href="#">Canon</a></li>
+                                <li><a href="#">Nikon</a></li>
+                                <li><a href="#">Sony</a></li>
+                                <li><a href="#">Fujifilm</a></li>
+                                <li><a href="#">Panasonic</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Camera">
+                                <h5>Sony A7 IV</h5>
+                                <p class="price">$2,499.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-gamepad"></i> Gaming <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>Gaming Consoles</h4>
+                            <ul>
+                                <li><a href="#">PlayStation 5</a></li>
+                                <li><a href="#">Xbox Series X</a></li>
+                                <li><a href="#">Nintendo Switch</a></li>
+                                <li><a href="#">Handheld Consoles</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Gaming PCs</h4>
+                            <ul>
+                                <li><a href="#">Prebuilt Gaming PCs</a></li>
+                                <li><a href="#">Gaming Laptops</a></li>
+                                <li><a href="#">Gaming Components</a></li>
+                                <li><a href="#">Gaming Peripherals</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Accessories</h4>
+                            <ul>
+                                <li><a href="#">Controllers</a></li>
+                                <li><a href="#">Headsets</a></li>
+                                <li><a href="#">VR Headsets</a></li>
+                                <li><a href="#">Gaming Chairs</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Gaming">
+                                <h5>PlayStation 5</h5>
+                                <p class="price">$499.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-plug"></i> Smart Home <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>Smart Speakers</h4>
+                            <ul>
+                                <li><a href="#">Google Nest</a></li>
+                                <li><a href="#">Amazon Echo</a></li>
+                                <li><a href="#">Apple HomePod</a></li>
+                                <li><a href="#">Smart Displays</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Smart Lighting</h4>
+                            <ul>
+                                <li><a href="#">Smart Bulbs</a></li>
+                                <li><a href="#">Light Strips</a></li>
+                                <li><a href="#">Smart Switches</a></li>
+                                <li><a href="#">Outdoor Lighting</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Security</h4>
+                            <ul>
+                                <li><a href="#">Security Cameras</a></li>
+                                <li><a href="#">Video Doorbells</a></li>
+                                <li><a href="#">Smart Locks</a></li>
+                                <li><a href="#">Alarm Systems</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Smart Home">
+                                <h5>Google Nest Hub</h5>
+                                <p class="price">$99.99</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="mega-menu">
+                    <a href="#"><i class="fas fa-bolt"></i> Deals <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu-content">
+                        <div class="mega-menu-column">
+                            <h4>Current Deals</h4>
+                            <ul>
+                                <li><a href="#">Daily Deals</a></li>
+                                <li><a href="#">Flash Sales</a></li>
+                                <li><a href="#">Clearance</a></li>
+                                <li><a href="#">Open Box</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Upcoming Deals</h4>
+                            <ul>
+                                <li><a href="#">Black Friday</a></li>
+                                <li><a href="#">Cyber Monday</a></li>
+                                <li><a href="#">Holiday Sales</a></li>
+                                <li><a href="#">Seasonal Promos</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Members Only</h4>
+                            <ul>
+                                <li><a href="#">VIP Discounts</a></li>
+                                <li><a href="#">Early Access</a></li>
+                                <li><a href="#">Exclusive Bundles</a></li>
+                                <li><a href="#">Reward Points</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column featured-product">
+                            <div class="mega-menu-product">
+                                <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Featured Deal">
+                                <h5>Deal of the Day</h5>
+                                <p class="price">Save up to 50%</p>
+                                <button>Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active">
+                <div class="slide-content">
+                    <h2>New iPhone 15 Pro</h2>
+                    <p>Titanium. So strong. So light. So Pro.</p>
+                    <p class="price">From $999</p>
+                    <div class="slide-buttons">
+                        <button class="btn-primary">Buy Now</button>
+                        <button class="btn-outline">Learn More</button>
+                    </div>
+                </div>
+                <img src="https://fdn.gsmarena.com/imgroot/news/23/09/apple-iphone-15-pro-what-to-expect/-822/gsmarena_001.jpg" alt="iPhone 15 Pro">
+            </div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h2>Samsung Galaxy Z Fold 5</h2>
+                    <p>Unfold your world with the most advanced foldable phone</p>
+                    <p class="price">From $1,799</p>
+                    <div class="slide-buttons">
+                        <button class="btn-primary">Buy Now</button>
+                        <button class="btn-outline">Learn More</button>
+                    </div>
+                </div>
+                <img src="https://images.samsung.com/bd/smartphones/galaxy-z-fold5/images/galaxy-z-fold5-highlights-multitasking-mo.jpg?imbypass=true" alt="Samsung Galaxy Z Fold 5">
+            </div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h2>Sony 85" 4K OLED TV</h2>
+                    <p>Experience cinema-quality visuals in your living room</p>
+                    <p class="price">$4,999.99</p>
+                    <div class="slide-buttons">
+                        <button class="btn-primary">Buy Now</button>
+                        <button class="btn-outline">Learn More</button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1571415060716-baff5f717c37?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sony OLED TV">
+            </div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h2>Bose QuietComfort Ultra</h2>
+                    <p>Immersive audio with world-class noise cancellation</p>
+                    <p class="price">$429.00</p>
+                    <div class="slide-buttons">
+                        <button class="btn-primary">Buy Now</button>
+                        <button class="btn-outline">Learn More</button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1639754390580-2e7437267698?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bose Headphones">
+            </div>
+            <div class="slider-controls">
+                <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="slider-dots"></div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Smartphones">
+                    <div class="category-info">
+                        <h3>Smartphones</h3>
+                        <p>200+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Laptops">
+                    <div class="category-info">
+                        <h3>Laptops</h3>
+                        <p>150+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1571415060716-baff5f717c37?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="TVs">
+                    <div class="category-info">
+                        <h3>TVs</h3>
+                        <p>80+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Audio">
+                    <div class="category-info">
+                        <h3>Audio</h3>
+                        <p>120+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Cameras">
+                    <div class="category-info">
+                        <h3>Cameras</h3>
+                        <p>90+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Gaming">
+                    <div class="category-info">
+                        <h3>Gaming</h3>
+                        <p>110+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Smart Home">
+                    <div class="category-info">
+                        <h3>Smart Home</h3>
+                        <p>75+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60" alt="Accessories">
+                    <div class="category-info">
+                        <h3>Accessories</h3>
+                        <p>300+ Products</p>
+                        <a href="#">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-category="all">All</button>
+                    <button class="tab-btn" data-category="smartphones">Smartphones</button>
+                    <button class="tab-btn" data-category="laptops">Laptops</button>
+                    <button class="tab-btn" data-category="audio">Audio</button>
+                    <button class="tab-btn" data-category="tvs">TVs</button>
+                    <button class="tab-btn" data-category="gaming">Gaming</button>
+                </div>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Products loaded via JavaScript -->
+            </div>
+            <div class="section-footer">
+                <button class="btn-view-all">View All Products <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deal of the Day -->
+    <section class="daily-deal">
+        <div class="container">
+            <div class="deal-container">
+                <div class="deal-image">
+                    <div class="deal-badge">
+                        <span>Deal of the Day</span>
+                        <div class="deal-timer" id="deal-timer">
+                            <div><span id="deal-hours">12</span><small>Hours</small></div>
+                            <div><span id="deal-minutes">45</span><small>Minutes</small></div>
+                            <div><span id="deal-seconds">30</span><small>Seconds</small></div>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=60" alt="MacBook Pro">
+                </div>
+                <div class="deal-info">
+                    <span class="deal-save">Save 35%</span>
+                    <h2>MacBook Pro 14" M2 Pro</h2>
+                    <div class="deal-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>(42 Reviews)</span>
+                    </div>
+                    <div class="deal-price">
+                        <span class="old-price">$1,999.00</span>
+                        <span class="current-price">$1,299.00</span>
+                    </div>
+                    <p class="deal-description">Supercharged by M2 Pro or M2 Max, MacBook Pro takes its power and efficiency further than ever. It delivers exceptional performance whether it's plugged in or not, and now has even longer battery life.</p>
+                    <div class="deal-stock">
+                        <div class="stock-progress">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                        <span>Available: <strong>12</strong> left</span>
+                    </div>
+                    <div class="deal-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" value="1" min="1">
+                            <button class="quantity-plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="btn-primary">Add to Cart</button>
+                        <button class="btn-wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="deal-shipping">
+                        <i class="fas fa-truck"></i>
+                        <span>Free shipping on orders over $50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Carousel -->
+    <section class="brands">
+        <div class="container">
+            <h2 class="section-title">Shop by Brand</h2>
+            <div class="brands-carousel">
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg" alt="Samsung"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg" alt="Dell"></div>
+                <div class="brand-slide"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ44a4YvQnU7F-JDZczkFJpOpxoqmQz4MbRaw&s" alt="Lenovo"></div>
+                <div class="brand-slide"><img src="https://i.blogs.es/juegos/6909/psp_2/fotos/noticias/psp_2-1748509.jpg" alt="Sony"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/UCLA_Bruins_logo.svg/1200px-UCLA_Bruins_logo.svg.png" alt="LG"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Bose_logo.svg" alt="Bose"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Canon_logo.svg/1200px-Canon_logo.svg.png" alt="Canon"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Nintendo_switch_logo.svg/2560px-Nintendo_switch_logo.svg.png" alt="Nintendo"></div>
+                <div class="brand-slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/1200px-Google_%22G%22_Logo.svg.png" alt="Google"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="new-arrivals">New Arrivals</button>
+                <button class="tab-btn" data-tab="best-sellers">Best Sellers</button>
+                <button class="tab-btn" data-tab="top-rated">Top Rated</button>
+                <button class="tab-btn" data-tab="deals">Hot Deals</button>
+            </div>
+            <div class="tabs-content">
+                <div class="tab-pane active" id="new-arrivals">
+                    <div class="products-grid">
+                        <!-- New arrivals products loaded via JavaScript -->
+                    </div>
+                </div>
+                <div class="tab-pane" id="best-sellers">
+                    <div class="products-grid">
+                        <!-- Best sellers products loaded via JavaScript -->
+                    </div>
+                </div>
+                <div class="tab-pane" id="top-rated">
+                    <div class="products-grid">
+                        <!-- Top rated products loaded via JavaScript -->
+                    </div>
+                </div>
+                <div class="tab-pane" id="deals">
+                    <div class="products-grid">
+                        <!-- Deals products loaded via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-container">
+                <div class="newsletter-info">
+                    <h2>Subscribe to Our Newsletter</h2>
+                    <p>Get the latest updates on new products and upcoming sales</p>
+                </div>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="newsletter-privacy" required>
+                        <label for="newsletter-privacy">I agree to the privacy policy</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Electro<span>Hub</span></h3>
+                    </div>
+                    <p class="footer-about">ElectroHub is your one-stop shop for all electronics needs. We offer the latest gadgets at competitive prices with excellent customer service.</p>
+                    <div class="footer-social">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Laptops & Tablets</a></li>
+                        <li><a href="#">Televisions</a></li>
+                        <li><a href="#">Audio & Headphones</a></li>
+                        <li><a href="#">Cameras</a></li>
+                        <li><a href="#">Gaming</a></li>
+                        <li><a href="#">Smart Home</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Financing Options</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Affiliates</a></li>
+                        <li><a href="#">Corporate</a></li>
+                        <li><a href="#">Store Locations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA 94025</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@electrohub.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</li>
+                        <li><i class="fas fa-store"></i> Find a Store</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/PayPal_Logo_Icon_2014.svg" alt="PayPal">
+                    <img src="https://www.shutterstock.com/image-photo/alanya-turkey-march-12-2024-600nw-2460616757.jpg" alt="Apple Pay">
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 ElectroHub. All Rights Reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal quick-view-modal" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="quick-view-content">
+                <!-- Loaded via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="mobile-menu-close">&times;</button>
+        <div class="mobile-menu-content">
+            <!-- Mobile menu content loaded via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample product data with expanded categories
+            const products = [
+                // Smartphones
+                {
+                    id: 1,
+                    name: "iPhone 15 Pro Max",
+                    category: "smartphones",
+                    price: 1199.99,
+                    oldPrice: 1299.99,
+                    rating: 4.8,
+                    reviews: 125,
+                    image: "https://www.notebookcheck.net/fileadmin/_processed_/4/d/csm_Bild_Apple_iPhone_15_Pro_Max-Intro_b632e0fbb1.jpg",
+                    description: "The iPhone 15 Pro Max features a titanium design, A17 Pro chip, and an advanced camera system with 48MP main sensor, 12MP ultra-wide, and 12MP telephoto with 5x optical zoom. The 6.7-inch Super Retina XDR display with ProMotion technology offers an immersive viewing experience.",
+                    stock: 15,
+                    badge: "New",
+                    releaseDate: "2023-09-15"
+                },
+                {
+                    id: 2,
+                    name: "Samsung Galaxy S23 Ultra",
+                    category: "smartphones",
+                    price: 1199.99,
+                    oldPrice: 1399.99,
+                    rating: 4.7,
+                    reviews: 98,
+                    image: "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/Samsung_Galaxy_S23_Ultra_concept_7.jpg",
+                    description: "The Galaxy S23 Ultra features a 6.8-inch Dynamic AMOLED 2X display, Snapdragon 8 Gen 2 chipset, and a 200MP main camera with advanced night photography capabilities. The built-in S Pen makes it perfect for productivity and creativity.",
+                    stock: 22,
+                    badge: "Popular",
+                    releaseDate: "2023-02-01"
+                },
+                // Laptops
+                {
+                    id: 3,
+                    name: "MacBook Pro 14\" M2 Pro",
+                    category: "laptops",
+                    price: 1999.00,
+                    oldPrice: 2499.00,
+                    rating: 4.9,
+                    reviews: 87,
+                    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The MacBook Pro 14\" with M2 Pro chip delivers exceptional performance with up to 12-core CPU and 19-core GPU. The Liquid Retina XDR display offers stunning visuals, while the all-day battery life keeps you productive.",
+                    stock: 10,
+                    badge: "Deal",
+                    releaseDate: "2023-01-24"
+                },
+                {
+                    id: 4,
+                    name: "Dell XPS 15",
+                    category: "laptops",
+                    price: 1799.99,
+                    oldPrice: 1999.99,
+                    rating: 4.6,
+                    reviews: 64,
+                    image: "https://images.unsplash.com/photo-1593642634402-b0eb5e2eebc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Dell XPS 15 features a 15.6-inch 4K OLED display, Intel Core i9 processor, and NVIDIA RTX graphics. With its premium aluminum and carbon fiber design, it's both powerful and portable.",
+                    stock: 8,
+                    badge: null,
+                    releaseDate: "2023-04-15"
+                },
+                // Audio
+                {
+                    id: 5,
+                    name: "Sony WH-1000XM5",
+                    category: "audio",
+                    price: 399.99,
+                    oldPrice: 449.99,
+                    rating: 4.8,
+                    reviews: 142,
+                    image: "https://cdn.shopify.com/s/files/1/0791/9344/0574/files/WH-1000XM5-001.jpg",
+                    description: "Sony's WH-1000XM5 headphones feature industry-leading noise cancellation, 30-hour battery life, and exceptional sound quality with LDAC technology for high-resolution audio streaming.",
+                    stock: 35,
+                    badge: "Best Seller",
+                    releaseDate: "2022-05-12"
+                },
+                {
+                    id: 6,
+                    name: "Bose QuietComfort 45",
+                    category: "audio",
+                    price: 329.00,
+                    oldPrice: 379.00,
+                    rating: 4.7,
+                    reviews: 93,
+                    image: "https://images.unsplash.com/photo-1639754390580-2e7437267698?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "Bose QuietComfort 45 headphones offer world-class noise cancellation, clear audio performance, and up to 24 hours of battery life. The comfortable over-ear design is perfect for long listening sessions.",
+                    stock: 28,
+                    badge: null,
+                    releaseDate: "2021-09-23"
+                },
+                // Cameras
+                {
+                    id: 7,
+                    name: "Sony A7 IV",
+                    category: "cameras",
+                    price: 2499.99,
+                    oldPrice: 2799.99,
+                    rating: 4.9,
+                    reviews: 56,
+                    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Sony A7 IV mirrorless camera features a 33MP full-frame sensor, 4K 60p video recording, and advanced autofocus with real-time tracking. Perfect for both photography and videography professionals.",
+                    stock: 5,
+                    badge: "New",
+                    releaseDate: "2021-10-21"
+                },
+                {
+                    id: 8,
+                    name: "Canon EOS R5",
+                    category: "cameras",
+                    price: 3899.00,
+                    oldPrice: 4299.00,
+                    rating: 4.8,
+                    reviews: 47,
+                    image: "https://cdn.shoplightspeed.com/shops/644412/files/48694969/canon-eos-r5-full-frame-cameras-top-5-features.jpg",
+                    description: "The Canon EOS R5 features a 45MP full-frame sensor, 8K video recording, and in-body image stabilization. With fast autofocus and dual pixel CMOS AF II, it's a powerhouse for creators.",
+                    stock: 7,
+                    badge: null,
+                    releaseDate: "2020-07-09"
+                },
+                // Gaming
+                {
+                    id: 9,
+                    name: "PlayStation 5",
+                    category: "gaming",
+                    price: 499.99,
+                    oldPrice: null,
+                    rating: 4.9,
+                    reviews: 215,
+                    image: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The PlayStation 5 console unleashes new gaming possibilities with an ultra-high speed SSD, immersive 3D audio, and the revolutionary DualSense wireless controller.",
+                    stock: 15,
+                    badge: "Hot",
+                    releaseDate: "2020-11-12"
+                },
+                {
+                    id: 10,
+                    name: "Xbox Series X",
+                    category: "gaming",
+                    price: 499.99,
+                    oldPrice: null,
+                    rating: 4.8,
+                    reviews: 178,
+                    image: "https://images.hometheaterreview.com/htr-stateless/2024/03/7b38f58a-image11.jpg",
+                    description: "Xbox Series X is the fastest, most powerful Xbox ever, with 12 teraflops of processing power, 4K gaming at 120 FPS, and compatibility with thousands of games across four generations.",
+                    stock: 12,
+                    badge: null,
+                    releaseDate: "2020-11-10"
+                },
+                // TVs
+                {
+                    id: 11,
+                    name: "Sony 65\" A95K QD-OLED TV",
+                    category: "tvs",
+                    price: 3499.99,
+                    oldPrice: 3999.99,
+                    rating: 4.9,
+                    reviews: 42,
+                    image: "https://images.unsplash.com/photo-1571415060716-baff5f717c37?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Sony A95K QD-OLED TV combines Quantum Dot and OLED technologies for unparalleled picture quality with perfect blacks, vibrant colors, and incredible brightness.",
+                    stock: 6,
+                    badge: "Premium",
+                    releaseDate: "2022-04-18"
+                },
+                {
+                    id: 12,
+                    name: "LG 77\" C2 OLED TV",
+                    category: "tvs",
+                    price: 2999.99,
+                    oldPrice: 3499.99,
+                    rating: 4.8,
+                    reviews: 76,
+                    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The LG C2 OLED TV features self-lit pixels for perfect blacks, infinite contrast, and over a billion colors. With α9 Gen 5 AI Processor 4K, it delivers stunning picture and sound quality.",
+                    stock: 9,
+                    badge: null,
+                    releaseDate: "2022-03-15"
+                },
+                // Wearables
+                {
+                    id: 13,
+                    name: "Apple Watch Ultra",
+                    category: "wearables",
+                    price: 799.00,
+                    oldPrice: 899.00,
+                    rating: 4.7,
+                    reviews: 112,
+                    image: "https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "Apple Watch Ultra is built for adventure with a rugged titanium case, advanced fitness features, precision GPS, and up to 36 hours of battery life. The brightest Apple display yet remains visible in sunlight.",
+                    stock: 18,
+                    badge: "New",
+                    releaseDate: "2022-09-07"
+                },
+                {
+                    id: 14,
+                    name: "Samsung Galaxy Watch 5 Pro",
+                    category: "wearables",
+                    price: 449.99,
+                    oldPrice: 499.99,
+                    rating: 4.6,
+                    reviews: 87,
+                    image: "https://images.unsplash.com/photo-1664474614089-269c0b8a65e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Galaxy Watch5 Pro features a durable titanium case, advanced sleep coaching, body composition analysis, and GPS route tracking. With sapphire crystal glass, it's built to withstand adventures.",
+                    stock: 14,
+                    badge: null,
+                    releaseDate: "2022-08-10"
+                },
+                // Tablets
+                {
+                    id: 15,
+                    name: "iPad Pro 12.9\" M2",
+                    category: "tablets",
+                    price: 1099.00,
+                    oldPrice: 1299.00,
+                    rating: 4.8,
+                    reviews: 94,
+                    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The iPad Pro 12.9\" features the powerful M2 chip, Liquid Retina XDR display with ProMotion, and support for Apple Pencil hover. With Thunderbolt connectivity, it's a powerhouse for creativity and productivity.",
+                    stock: 11,
+                    badge: "Popular",
+                    releaseDate: "2022-10-18"
+                },
+                {
+                    id: 16,
+                    name: "Samsung Galaxy Tab S8 Ultra",
+                    category: "tablets",
+                    price: 1099.99,
+                    oldPrice: 1199.99,
+                    rating: 4.7,
+                    reviews: 63,
+                    image: "https://images.unsplash.com/photo-1646753522408-077ef98393af?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Galaxy Tab S8 Ultra features a massive 14.6\" Super AMOLED display, S Pen included, and Snapdragon 8 Gen 1 processor. With DeX mode, it transforms into a PC-like experience.",
+                    stock: 7,
+                    badge: null,
+                    releaseDate: "2022-02-09"
+                },
+                // Smart Home
+                {
+                    id: 17,
+                    name: "Google Nest Hub (2nd Gen)",
+                    category: "smart home",
+                    price: 99.99,
+                    oldPrice: 129.99,
+                    rating: 4.5,
+                    reviews: 156,
+                    image: "https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Google Nest Hub (2nd Gen) features a 7-inch touchscreen, sleep sensing technology, and hands-free help from Google Assistant. Control your smart home devices with ease.",
+                    stock: 25,
+                    badge: "Best Seller",
+                    releaseDate: "2021-03-16"
+                },
+                {
+                    id: 18,
+                    name: "Amazon Echo Show 15",
+                    category: "smart home",
+                    price: 249.99,
+                    oldPrice: 279.99,
+                    rating: 4.4,
+                    reviews: 89,
+                    image: "https://images.unsplash.com/photo-1633793953896-9e1031a55d50?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Amazon Echo Show 15 features a 15.6-inch Full HD display, Alexa voice control, and customizable widgets. Mount it on your wall for a smart home command center.",
+                    stock: 16,
+                    badge: null,
+                    releaseDate: "2021-09-28"
+                },
+                // Deals
+                {
+                    id: 19,
+                    name: "AirPods Pro (2nd Gen)",
+                    category: "audio",
+                    price: 199.00,
+                    oldPrice: 249.00,
+                    rating: 4.8,
+                    reviews: 134,
+                    image: "https://www.rollingstone.com/wp-content/uploads/2022/09/Apple-AirPods-Pro-2nd-gen-hero-220907.jpg",
+                    description: "AirPods Pro (2nd generation) feature up to 2x more Active Noise Cancellation, Adaptive Transparency, Personalized Spatial Audio, and a MagSafe Charging Case with speaker and lanyard loop.",
+                    stock: 30,
+                    badge: "Deal",
+                    releaseDate: "2022-09-07"
+                },
+                {
+                    id: 20,
+                    name: "DJI Mavic 3 Pro",
+                    category: "drones",
+                    price: 2199.00,
+                    oldPrice: 2499.00,
+                    rating: 4.9,
+                    reviews: 37,
+                    image: "https://images.unsplash.com/photo-1579829366248-204fe8413f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The DJI Mavic 3 Pro features a triple-camera system with 4/3 CMOS Hasselblad camera, 5.1K video, and 46 minutes of flight time. Omnidirectional obstacle sensing makes it safe and easy to fly.",
+                    stock: 4,
+                    badge: "Premium",
+                    releaseDate: "2022-11-02"
+                },
+                // More TVs
+                {
+                    id: 21,
+                    name: "Samsung 75\" QN90B Neo QLED",
+                    category: "tvs",
+                    price: 2799.99,
+                    oldPrice: 3299.99,
+                    rating: 4.7,
+                    reviews: 68,
+                    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Samsung QN90B Neo QLED TV features Quantum Matrix Technology, Mini LED backlighting, and Quantum HDR 32X for stunning contrast and brightness. With Object Tracking Sound+, audio follows the action on screen.",
+                    stock: 8,
+                    badge: "Deal",
+                    releaseDate: "2022-03-15"
+                },
+                {
+                    id: 22,
+                    name: "TCL 65\" 6-Series Roku TV",
+                    category: "tvs",
+                    price: 999.99,
+                    oldPrice: 1199.99,
+                    rating: 4.6,
+                    reviews: 92,
+                    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The TCL 6-Series features QLED technology with Dolby Vision HDR and THX Certified Game Mode. With a 120Hz refresh rate and Variable Refresh Rate (VRR), it's perfect for gaming.",
+                    stock: 12,
+                    badge: "Value",
+                    releaseDate: "2022-05-20"
+                },
+                // More Cameras
+                {
+                    id: 23,
+                    name: "Fujifilm X-T5",
+                    category: "cameras",
+                    price: 1699.99,
+                    oldPrice: 1899.99,
+                    rating: 4.8,
+                    reviews: 47,
+                    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Fujifilm X-T5 features a 40.2MP APS-C sensor, 6.2K video recording, and 7-stop in-body image stabilization. With classic Fujifilm dial controls and film simulation modes, it's perfect for enthusiasts.",
+                    stock: 6,
+                    badge: "New",
+                    releaseDate: "2022-11-01"
+                },
+                {
+                    id: 24,
+                    name: "Nikon Z8",
+                    category: "cameras",
+                    price: 3999.99,
+                    oldPrice: 4499.99,
+                    rating: 4.9,
+                    reviews: 32,
+                    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Nikon Z8 features a 45.7MP full-frame sensor, 8K 60p video recording, and advanced autofocus with subject detection. With dual card slots and robust build quality, it's a professional's dream.",
+                    stock: 3,
+                    badge: "Premium",
+                    releaseDate: "2023-05-10"
+                },
+                // More Audio
+                {
+                    id: 25,
+                    name: "Apple AirPods Max",
+                    category: "audio",
+                    price: 479.00,
+                    oldPrice: 549.00,
+                    rating: 4.7,
+                    reviews: 215,
+                    image: "https://musictech.com/wp-content/uploads/2021/08/AirPods-Max-On-Synth-new@2000x1500-1200x900.jpg",
+                    description: "AirPods Max combine high-fidelity audio with industry-leading Active Noise Cancellation. The custom acoustic design delivers an immersive listening experience with spatial audio.",
+                    stock: 18,
+                    badge: "Popular",
+                    releaseDate: "2020-12-08"
+                },
+                {
+                    id: 26,
+                    name: "Sennheiser Momentum 4 Wireless",
+                    category: "audio",
+                    price: 349.95,
+                    oldPrice: 399.95,
+                    rating: 4.8,
+                    reviews: 87,
+                    image: "https://images.unsplash.com/photo-1639754390580-2e7437267698?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Sennheiser Momentum 4 Wireless headphones feature Adaptive Noise Cancellation, 60-hour battery life, and premium sound quality with 42mm drivers.",
+                    stock: 14,
+                    badge: null,
+                    releaseDate: "2022-08-15"
+                },
+                // More Gaming
+                {
+                    id: 27,
+                    name: "Nintendo Switch OLED",
+                    category: "gaming",
+                    price: 349.99,
+                    oldPrice: null,
+                    rating: 4.8,
+                    reviews: 156,
+                    image: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Nintendo Switch OLED model features a vibrant 7-inch OLED screen, wide adjustable stand, dock with wired LAN port, 64GB internal storage, and enhanced audio for handheld and tabletop play.",
+                    stock: 25,
+                    badge: "Best Seller",
+                    releaseDate: "2021-10-08"
+                },
+                {
+                    id: 28,
+                    name: "Steam Deck 512GB",
+                    category: "gaming",
+                    price: 649.99,
+                    oldPrice: 699.99,
+                    rating: 4.7,
+                    reviews: 189,
+                    image: "https://cdn.cloudflare.steamstatic.com/steamdeck/images/video/grid.jpg",
+                    description: "The Steam Deck is a powerful handheld gaming PC that lets you take your Steam library anywhere. With a 7-inch touchscreen and customizable controls, it's perfect for PC gaming on the go.",
+                    stock: 8,
+                    badge: "Hot",
+                    releaseDate: "2022-02-25"
+                },
+                // More Smart Home
+                {
+                    id: 29,
+                    name: "Ecobee Smart Thermostat Premium",
+                    category: "smart home",
+                    price: 249.99,
+                    oldPrice: 299.99,
+                    rating: 4.6,
+                    reviews: 94,
+                    image: "https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The ecobee Smart Thermostat Premium features built-in Alexa, air quality monitoring, and smart home integration. With room sensors, it ensures comfort where you need it most.",
+                    stock: 12,
+                    badge: "Eco",
+                    releaseDate: "2022-05-17"
+                },
+                {
+                    id: 30,
+                    name: "Philips Hue White & Color Ambiance Starter Kit",
+                    category: "smart home",
+                    price: 199.99,
+                    oldPrice: 249.99,
+                    rating: 4.7,
+                    reviews: 143,
+                    image: "https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60",
+                    description: "The Philips Hue starter kit includes 3 white and color ambiance bulbs and a bridge. Control millions of colors and shades of white light with the Hue app or voice assistants.",
+                    stock: 22,
+                    badge: "Popular",
+                    releaseDate: "2021-09-14"
+                }
+            ];
+
+            // Initialize the page
+            initSlider();
+            initDealTimer();
+            loadFeaturedProducts();
+            initProductTabs();
+            initMobileMenu();
+            initQuickView();
+
+            // Shopping cart functionality
+            let cart = [];
+            const cartCount = document.querySelector('.cart span');
+            
+            // Update cart count
+            function updateCartCount() {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            }
+            
+            // Add to cart
+            function addToCart(productId, quantity = 1) {
+                const product = products.find(p => p.id === productId);
+                
+                if (!product) return;
+                
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: quantity
+                    });
+                }
+                
+                updateCartCount();
+                showNotification(`${product.name} added to cart!`);
+            }
+            
+            // Show notification
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Initialize hero slider
+            function initSlider() {
+                const slides = document.querySelectorAll('.slide');
+                const dotsContainer = document.querySelector('.slider-dots');
+                const prevBtn = document.querySelector('.slider-controls .prev');
+                const nextBtn = document.querySelector('.slider-controls .next');
+                
+                let currentSlide = 0;
+            const slideCount = slides.length; 
+                
+                // Create dots
+                slides.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'dot';
+                    if (index === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => goToSlide(index));
+                    dotsContainer.appendChild(dot);
+                });
+                
+                // Next slide
+                function nextSlide() {
+                    goToSlide(currentSlide === slideCount - 1 ? 0 : currentSlide + 1);
+                }
+                
+                // Previous slide
+                function prevSlide() {
+                    goToSlide(currentSlide === 0 ? slideCount - 1 : currentSlide - 1);
+                }
+                
+                // Go to specific slide
+                function goToSlide(index) {
+                    slides[currentSlide].classList.remove('active');
+                    dotsContainer.children[currentSlide].classList.remove('active');
+                    
+                    currentSlide = index;
+                    
+                    slides[currentSlide].classList.add('active');
+                    dotsContainer.children[currentSlide].classList.add('active');
+                }
+                
+                // Event listeners
+                nextBtn.addEventListener('click', nextSlide);
+                prevBtn.addEventListener('click', prevSlide);
+                
+                // Auto slide
+                setInterval(nextSlide, 5000);
+            }
+            
+            // Initialize deal timer
+            function initDealTimer() {
+                const hoursElement = document.getElementById('deal-hours');
+                const minutesElement = document.getElementById('deal-minutes');
+                const secondsElement = document.getElementById('deal-seconds');
+                
+                // Set deal end time (24 hours from now)
+                const dealEndTime = new Date();
+                dealEndTime.setHours(dealEndTime.getHours() + 24);
+                
+                function updateTimer() {
+                    const now = new Date();
+                    const diff = dealEndTime - now;
+                    
+                    if (diff <= 0) {
+                        // Deal has ended
+                        hoursElement.textContent = '00';
+                        minutesElement.textContent = '00';
+                        secondsElement.textContent = '00';
+                        return;
+                    }
+                    
+                    const hours = Math.floor(diff / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                    
+                    hoursElement.textContent = hours.toString().padStart(2, '0');
+                    minutesElement.textContent = minutes.toString().padStart(2, '0');
+                    secondsElement.textContent = seconds.toString().padStart(2, '0');
+                }
+                
+                // Update timer every second
+                updateTimer();
+                setInterval(updateTimer, 1000);
+
+                // Add to cart button for deal
+                document.querySelector('.deal-actions .btn-primary').addEventListener('click', function() {
+                    const quantity = parseInt(document.querySelector('.deal-actions input').value);
+                    addToCart(3, quantity); // MacBook Pro is product ID 3
+                });
+            }
+            
+            // Load featured products
+            function loadFeaturedProducts() {
+                const featuredContainer = document.getElementById('featured-products');
+                const tabButtons = document.querySelectorAll('.section-tabs .tab-btn');
+                
+                // Filter products by category
+                function filterProducts(category) {
+                    if (category === 'all') return products.slice(0, 8);
+                    return products.filter(product => product.category === category).slice(0, 8);
+                }
+                
+                // Display products
+                function displayProducts(category) {
+                    const filteredProducts = filterProducts(category);
+                    
+                    featuredContainer.innerHTML = '';
+                    
+                    filteredProducts.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.className = 'product-card';
+                        
+                        // Add badge if exists
+                        const badgeHTML = product.badge ? `<span class="product-badge">${product.badge}</span>` : '';
+                        
+                        productCard.innerHTML = `
+                            ${badgeHTML}
+                            <div class="product-image">
+                                <img src="${product.image}" alt="${product.name}">
+                                <div class="product-actions">
+                                    <button class="product-action-btn quick-view-btn" data-id="${product.id}">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="product-action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="product-action-btn">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                                <h3 class="product-title">${product.name}</h3>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        ${generateStars(product.rating)}
+                                    </div>
+                                    <span class="reviews">(${product.reviews})</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$${product.price.toFixed(2)}</span>
+                                    ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                                </div>
+                                <button class="btn add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                            </div>
+                        `;
+                        
+                        featuredContainer.appendChild(productCard);
+                    });
+                    
+                    // Add event listeners to "Add to Cart" buttons
+                    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const productId = parseInt(this.getAttribute('data-id'));
+                            addToCart(productId);
+                        });
+                    });
+                    
+                    // Add event listeners to "Quick View" buttons
+                    document.querySelectorAll('.quick-view-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const productId = parseInt(this.getAttribute('data-id'));
+                            showQuickView(productId);
+                        });
+                    });
+                }
+                
+                // Generate star rating HTML
+                function generateStars(rating) {
+                    let starsHTML = '';
+                    const fullStars = Math.floor(rating);
+                    const hasHalfStar = rating % 1 >= 0.5;
+                    
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= fullStars) {
+                            starsHTML += '<i class="fas fa-star"></i>';
+                        } else if (i === fullStars + 1 && hasHalfStar) {
+                            starsHTML += '<i class="fas fa-star-half-alt"></i>';
+                        } else {
+                            starsHTML += '<i class="far fa-star"></i>';
+                        }
+                    }
+                    
+                    return starsHTML;
+                }
+                
+                // Initial display
+                displayProducts('all');
+                
+                // Tab switching
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const category = this.getAttribute('data-category');
+                        displayProducts(category);
+                    });
+                });
+            }
+            
+            // Initialize product tabs
+            function initProductTabs() {
+                const tabButtons = document.querySelectorAll('.tabs-header .tab-btn');
+                const tabPanes = document.querySelectorAll('.tab-pane');
+                
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const tabId = this.getAttribute('data-tab');
+                        
+                        // Update active tab button
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Update active tab pane
+                        tabPanes.forEach(pane => pane.classList.remove('active'));
+                        document.getElementById(tabId).classList.add('active');
+                        
+                        // Load products for this tab if not already loaded
+                        if (document.getElementById(tabId).querySelector('.products-grid').children.length === 0) {
+                            loadTabProducts(tabId);
+                        }
+                    });
+                });
+                
+                // Load products for a tab
+                function loadTabProducts(tabId) {
+                    let filteredProducts = [];
+                    
+                    switch (tabId) {
+                        case 'new-arrivals':
+                            filteredProducts = [...products].sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate)).slice(0, 8);
+                            break;
+                        case 'best-sellers':
+                            filteredProducts = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 8);
+                            break;
+                        case 'top-rated':
+                            filteredProducts = [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
+                            break;
+                        case 'deals':
+                            filteredProducts = [...products].filter(p => p.oldPrice !== null).sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price)).slice(0, 8);
+                            break;
+                    }
+                    
+                    const tabPane = document.getElementById(tabId);
+                    const productsGrid = tabPane.querySelector('.products-grid');
+                    
+                    filteredProducts.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.className = 'product-card';
+                        
+                        // Add badge if exists
+                        const badgeHTML = product.badge ? `<span class="product-badge">${product.badge}</span>` : '';
+                        
+                        productCard.innerHTML = `
+                            ${badgeHTML}
+                            <div class="product-image">
+                                <img src="${product.image}" alt="${product.name}">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">${product.name}</h3>
+                                <div class="product-price">
+                                    <span class="current-price">$${product.price.toFixed(2)}</span>
+                                    ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                                </div>
+                                <button class="btn add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                            </div>
+                        `;
+                        
+                        productsGrid.appendChild(productCard);
+                    });
+                    
+                    // Add event listeners to "Add to Cart" buttons
+                    tabPane.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const productId = parseInt(this.getAttribute('data-id'));
+                            addToCart(productId);
+                        });
+                    });
+                }
+                
+                // Load initial tab
+                loadTabProducts('new-arrivals');
+            }
+            
+            // Initialize mobile menu
+            function initMobileMenu() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const mobileMenuToggle = document.createElement('button');
+                mobileMenuToggle.className = 'mobile-menu-toggle';
+                mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                document.querySelector('.main-header .container').appendChild(mobileMenuToggle);
+                
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.add('active');
+                });
+                
+                document.querySelector('.mobile-menu-close').addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                });
+                
+                // Generate mobile menu content based on desktop navigation
+                const navLinks = document.querySelector('.nav-links').cloneNode(true);
+                document.querySelector('.mobile-menu-content').appendChild(navLinks);
+                
+                // Add event listeners to mobile menu links
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Initialize quick view modal
+            function initQuickView() {
+                const modal = document.getElementById('quick-view-modal');
+                
+                // Close modal when clicking outside content
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+                
+                // Close modal with escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        modal.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Show quick view for a product
+            function showQuickView(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const modal = document.getElementById('quick-view-modal');
+                const quickViewContent = modal.querySelector('.quick-view-content');
+                
+                quickViewContent.innerHTML = `
+                    <div class="quick-view-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="quick-view-info">
+                        <h2>${product.name}</h2>
+                        <div class="quick-view-rating">
+                            <div class="stars">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span>${product.reviews} Reviews</span>
+                            <span>|</span>
+                            <span>SKU: ${product.id.toString().padStart(4, '0')}</span>
+                        </div>
+                        <div class="quick-view-price">
+                            <span class="current-price">$${product.price.toFixed(2)}</span>
+                            ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                        </div>
+                        <p class="quick-view-description">${product.description}</p>
+                        <div class="quick-view-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-minus"><i class="fas fa-minus"></i></button>
+                                <input type="number" value="1" min="1">
+                                <button class="quantity-plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <button class="btn-primary add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                            <button class="btn-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="quick-view-meta">
+                            <div><strong>Category:</strong> ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+                            <div><strong>Availability:</strong> ${product.stock > 0 ? 'In Stock' : 'Out of Stock'}</div>
+                            ${product.badge ? `<div><strong>Special:</strong> ${product.badge}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                // Add event listener to "Add to Cart" button
+                quickViewContent.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+                    const quantity = parseInt(quickViewContent.querySelector('.quantity-selector input').value);
+                    addToCart(productId, quantity);
+                    modal.classList.remove('active');
+                });
+                
+                // Quantity selector functionality
+                quickViewContent.querySelector('.quantity-minus').addEventListener('click', function() {
+                    const input = quickViewContent.querySelector('.quantity-selector input');
+                    if (parseInt(input.value) > 1) {
+                        input.value = parseInt(input.value) - 1;
+                    }
+                });
+                
+                quickViewContent.querySelector('.quantity-plus').addEventListener('click', function() {
+                    const input = quickViewContent.querySelector('.quantity-selector input');
+                    input.value = parseInt(input.value) + 1;
+                });
+                
+                modal.classList.add('active');
+            }
+            
+            // Generate star rating HTML (reused from earlier)
+            function generateStars(rating) {
+                let starsHTML = '';
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 >= 0.5;
+                
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= fullStars) {
+                        starsHTML += '<i class="fas fa-star"></i>';
+                    } else if (i === fullStars + 1 && hasHalfStar) {
+                        starsHTML += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        starsHTML += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                return starsHTML;
+            }
+            
+            // Daily deal quantity selector
+            const quantityMinus = document.querySelector('.quantity-minus');
+            const quantityPlus = document.querySelector('.quantity-plus');
+            const quantityInput = document.querySelector('.quantity-selector input');
+            
+            if (quantityMinus && quantityPlus && quantityInput) {
+                quantityMinus.addEventListener('click', function() {
+                    if (parseInt(quantityInput.value) > 1) {
+                        quantityInput.value = parseInt(quantityInput.value) - 1;
+                    }
+                });
+                
+                quantityPlus.addEventListener('click', function() {
+                    quantityInput.value = parseInt(quantityInput.value) + 1;
+                });
+            }
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    const privacyChecked = this.querySelector('input[type="checkbox"]').checked;
+                    
+                    if (!privacyChecked) {
+                        showNotification('Please agree to the privacy policy');
+                        return;
+                    }
+                    
+                    // Here you would typically send the email to your server
+                    console.log('Newsletter subscription:', email);
+                    showNotification('Thank you for subscribing!');
+                    this.reset();
+                });
+            }
+            
+            // Currency selector
+            const currencySelector = document.getElementById('currency');
+            if (currencySelector) {
+                currencySelector.addEventListener('change', function() {
+                    // Here you would typically update prices based on currency
+                    console.log('Currency changed to:', this.value);
+                    showNotification(`Currency changed to ${this.options[this.selectedIndex].text}`);
+                });
+            }
+
+            // View all products button
+            document.querySelector('.btn-view-all').addEventListener('click', function() {
+                // In a real implementation, this would navigate to a products page
+                showNotification('Viewing all products');
+            });
+        });
+        
+        // Currency selector functionality
+const currencySelector = document.getElementById('currency');
+if (currencySelector) {
+    // Store original prices for conversion
+    const originalPrices = {};
+    
+    // Function to convert prices based on selected currency
+    function convertPrices(currency) {
+        const conversionRates = {
+            usd: 1.0,
+            eur: 0.92,  // Example rate - adjust as needed
+            gbp: 0.79   // Example rate - adjust as needed
+        };
+        
+        const rate = conversionRates[currency];
+        const currencySymbols = {
+            usd: '$',
+            eur: '€',
+            gbp: '£'
+        };
+        
+        // Convert all prices on the page
+        document.querySelectorAll('.current-price, .old-price, .price').forEach(priceElement => {
+            const originalId = priceElement.getAttribute('data-original-id') || Date.now();
+            
+            // Store original value if not already stored
+            if (!originalPrices[originalId]) {
+                originalPrices[originalId] = parseFloat(priceElement.textContent.replace(/[^0-9.]/g, ''));
+                priceElement.setAttribute('data-original-id', originalId);
+            }
+            
+            // Convert and update display
+            const convertedPrice = originalPrices[originalId] * rate;
+            const symbol = currencySymbols[currency];
+            
+            // Format price (2 decimal places, comma separators)
+            const formattedPrice = convertedPrice.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            priceElement.textContent = `${symbol}${formattedPrice}`;
+        });
+        
+        // Update deal timer currency display if exists
+        const dealPrice = document.querySelector('.deal-info .current-price');
+        if (dealPrice) {
+            const dealOriginalId = dealPrice.getAttribute('data-original-id') || 'deal-price';
+            
+            if (!originalPrices[dealOriginalId]) {
+                originalPrices[dealOriginalId] = parseFloat(dealPrice.textContent.replace(/[^0-9.]/g, ''));
+                dealPrice.setAttribute('data-original-id', dealOriginalId);
+            }
+            
+            const convertedDealPrice = originalPrices[dealOriginalId] * rate;
+            dealPrice.textContent = `${symbol}${convertedDealPrice.toFixed(2)}`;
+        }
+        
+        // Update old price in deal if exists
+        const dealOldPrice = document.querySelector('.deal-info .old-price');
+        if (dealOldPrice) {
+            const dealOldOriginalId = dealOldPrice.getAttribute('data-original-id') || 'deal-old-price';
+            
+            if (!originalPrices[dealOldOriginalId]) {
+                originalPrices[dealOldOriginalId] = parseFloat(dealOldPrice.textContent.replace(/[^0-9.]/g, ''));
+                dealOldPrice.setAttribute('data-original-id', dealOldOriginalId);
+            }
+            
+            const convertedDealOldPrice = originalPrices[dealOldOriginalId] * rate;
+            dealOldPrice.textContent = `${symbol}${convertedDealOldPrice.toFixed(2)}`;
+        }
+    }
+    
+    // Event listener for currency change
+    currencySelector.addEventListener('change', function() {
+        const selectedCurrency = this.value;
+        convertPrices(selectedCurrency);
+        
+        // Show notification
+        const currencyName = this.options[this.selectedIndex].text;
+        showNotification(`Currency changed to ${currencyName}`);
+        
+        // Store selected currency in localStorage
+        localStorage.setItem('selectedCurrency', selectedCurrency);
+    });
+    
+    // Check for previously selected currency
+    const savedCurrency = localStorage.getItem('selectedCurrency');
+    if (savedCurrency && currencySelector.querySelector(`option[value="${savedCurrency}"]`)) {
+        currencySelector.value = savedCurrency;
+        convertPrices(savedCurrency);
+    }
+}
+
+// Helper function to show notifications (reused from your existing code)
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 10);
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+document.addEventListener('DOMContentLoaded', function() {
+    // Header functionality
+    const header = document.querySelector('.main-header');
+    
+    // Search functionality
+    const searchBar = header.querySelector('.search-bar');
+    const categorySelect = searchBar.querySelector('.category-select');
+    const searchInput = searchBar.querySelector('input[type="text"]');
+    const searchButton = searchBar.querySelector('button');
+    
+    // Search button click handler
+    searchButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        performSearch();
+    });
+    
+    // Enter key handler for search input
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+        }
+    });
+    
+    function performSearch() {
+        const category = categorySelect.value;
+        const query = searchInput.value.trim();
+        
+        if (!query) {
+            showNotification('Please enter a search term');
+            return;
+        }
+        
+        // In a real implementation, this would redirect to search results
+        console.log(`Searching for "${query}" in category "${category}"`);
+        showNotification(`Searching for "${query}" in ${category === 'All Categories' ? 'all categories' : category}`);
+        
+        // You would typically redirect to search results page:
+        // window.location.href = `/search?q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`;
+    }
+    
+    // Wishlist functionality
+    const wishlistLink = header.querySelector('.wishlist');
+    let wishlistCount = 0;
+    
+    wishlistLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        // In a real app, this would check if user is logged in
+        // For demo, we'll just increment the counter
+        wishlistCount++;
+        this.querySelector('span').textContent = wishlistCount;
+        showNotification('Added to wishlist');
+        
+        // You would typically make an API call here:
+        // fetch('/api/wishlist/add', { method: 'POST', body: JSON.stringify({ productId }) })
+    });
+    
+    // Account functionality
+    const accountLink = header.querySelector('.account');
+    
+    accountLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        // In a real app, this would check login status and either:
+        // - Redirect to account page if logged in
+        // - Show login modal if not logged in
+        
+        // For demo, we'll show a notification
+        showNotification('Account page would open here');
+        
+        // Example implementation:
+        // if (isLoggedIn) {
+        //     window.location.href = '/account';
+        // } else {
+        //     showLoginModal();
+        // }
+    });
+    
+    // Shopping cart functionality
+    const cartLink = header.querySelector('.cart');
+    let cartCount = 0;
+    
+    // This would be initialized from server data in a real app
+    cartLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        // In a real app, this would open the cart dropdown or go to cart page
+        showNotification('Cart would open here');
+        
+        // Example implementation:
+        // window.location.href = '/cart';
+        // or
+        // toggleCartDropdown();
+    });
+    
+    // Function to update cart count (would be called when adding items)
+    function updateCartCount(count) {
+        cartCount = count;
+        cartLink.querySelector('span').textContent = cartCount;
+    }
+    
+    // Sticky header on scroll
+    let lastScroll = 0;
+    const headerHeight = header.offsetHeight;
+    
+    window.addEventListener('scroll', function() {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            header.classList.remove('scroll-up');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && !header.classList.contains('scroll-down')) {
+            header.classList.remove('scroll-up');
+            header.classList.add('scroll-down');
+        } else if (currentScroll < lastScroll && header.classList.contains('scroll-down')) {
+            header.classList.remove('scroll-down');
+            header.classList.add('scroll-up');
+        }
+        
+        lastScroll = currentScroll;
+    });
+    
+    // Add CSS for sticky header behavior (dynamically injected)
+    const stickyHeaderCSS = `
+        .main-header {
+            transition: transform 0.3s ease;
+        }
+        .main-header.scroll-up {
+            transform: translateY(0);
+        }
+        .main-header.scroll-down {
+            transform: translateY(-100%);
+        }
+    `;
+    
+    const style = document.createElement('style');
+    style.innerHTML = stickyHeaderCSS;
+    document.head.appendChild(style);
+    
+    // Helper function to show notifications
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Example of adding a product to cart (would be called from product buttons)
+    window.addToCart = function(productId, quantity = 1) {
+        // In a real app, this would make an API call
+        console.log(`Adding product ${productId} (quantity: ${quantity}) to cart`);
+        
+        // For demo, just increment the counter
+        cartCount += quantity;
+        updateCartCount(cartCount);
+        showNotification('Item added to cart');
+        
+        // Example API call:
+        // fetch('/api/cart/add', {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify({ productId, quantity })
+        // })
+        // .then(response => response.json())
+        // .then(data => updateCartCount(data.cartCount))
+        // .catch(error => showNotification('Failed to add to cart'));
+    };
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Contact Info Functionality
+    const contactInfo = document.querySelector('.contact-info');
+    
+    if (contactInfo) {
+        // Make phone number clickable (for mobile devices)
+        const phoneItem = contactInfo.querySelector('.fa-phone').parentNode;
+        phoneItem.style.cursor = 'pointer';
+        phoneItem.addEventListener('click', function() {
+            window.location.href = 'tel:+15551234567';
+        });
+
+        // Make email clickable
+        const emailItem = contactInfo.querySelector('.fa-envelope').parentNode;
+        emailItem.style.cursor = 'pointer';
+        emailItem.addEventListener('click', function() {
+            window.location.href = 'mailto:support@electrohub.com';
+        });
+
+        // Make store locator clickable
+        const storeItem = contactInfo.querySelector('.fa-store').parentNode;
+        storeItem.style.cursor = 'pointer';
+        storeItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            // In a real implementation, this would open a store locator modal or page
+            showNotification('Store locator would open here');
+            
+            // Example implementation:
+            // window.location.href = '/store-locator';
+            // or
+            // openStoreLocatorModal();
+        });
+
+        // Make address clickable (opens in Google Maps)
+        const addressItem = contactInfo.querySelector('.fa-map-marker-alt').parentNode;
+        addressItem.style.cursor = 'pointer';
+        addressItem.addEventListener('click', function() {
+            const address = encodeURIComponent('123 Tech Street, Silicon Valley, CA 94025');
+            window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+        });
+
+        // Make working hours interactive (shows more details on hover/click)
+        const hoursItem = contactInfo.querySelector('.fa-clock').parentNode;
+        hoursItem.style.cursor = 'pointer';
+        hoursItem.title = 'Weekends: 10AM - 4PM\nHolidays: Closed';
+        hoursItem.addEventListener('click', function() {
+            showNotification('Weekend hours: 10AM - 4PM\nClosed on holidays');
+        });
+    }
+
+    // Helper function to show notifications
+    function showNotification(message) {
+        // Check if notification already exists
+        const existingNotification = document.querySelector('.notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+
+    // Add CSS for notifications (if not already present)
+    if (!document.querySelector('style.notification-styles')) {
+        const style = document.createElement('style');
+        style.className = 'notification-styles';
+        style.innerHTML = `
+            .notification {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #2563eb;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 5px;
+                opacity: 0;
+                transition: opacity 0.3s;
+                z-index: 1000;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                max-width: 80%;
+                text-align: center;
+            }
+            .notification.show {
+                opacity: 1;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Phone number functionality
+    const phoneElement = document.querySelector('.fa-phone').parentNode;
+    if (phoneElement) {
+        // Make it look clickable
+        phoneElement.style.cursor = 'pointer';
+        phoneElement.title = 'Click to call';
+        
+        // Add click handler
+        phoneElement.addEventListener('click', function() {
+            // Format number for tel: link (remove all non-digit characters)
+            const phoneNumber = this.textContent.replace(/\D/g, '');
+            window.location.href = `tel:${phoneNumber}`;
+        });
+        
+        // Add hover effects
+        phoneElement.addEventListener('mouseenter', function() {
+            this.style.color = '#2563eb';
+            this.style.textDecoration = 'underline';
+        });
+        
+        phoneElement.addEventListener('mouseleave', function() {
+            this.style.color = '';
+            this.style.textDecoration = 'none';
+        });
+    }
+
+    // Email functionality
+    const emailElement = document.querySelector('.fa-envelope').parentNode;
+    if (emailElement) {
+        // Make it look clickable
+        emailElement.style.cursor = 'pointer';
+        emailElement.title = 'Click to email';
+        
+        // Add click handler
+        emailElement.addEventListener('click', function() {
+            const email = this.textContent.trim();
+            window.location.href = `mailto:${email}`;
+        });
+        
+        // Add hover effects
+        emailElement.addEventListener('mouseenter', function() {
+            this.style.color = '#2563eb';
+            this.style.textDecoration = 'underline';
+        });
+        
+        emailElement.addEventListener('mouseleave', function() {
+            this.style.color = '';
+            this.style.textDecoration = 'none';
+        });
+    }
+
+    // Add copy-to-clipboard functionality on right-click
+    [phoneElement, emailElement].forEach(element => {
+        if (element) {
+            element.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                const text = this.textContent.trim();
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        showTooltip(this, 'Copied to clipboard!');
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                        showTooltip(this, 'Failed to copy');
+                    });
+            });
+        }
+    });
+
+    // Tooltip helper function
+    function showTooltip(element, message) {
+        // Remove any existing tooltip
+        const existingTooltip = document.querySelector('.custom-tooltip');
+        if (existingTooltip) {
+            existingTooltip.remove();
+        }
+
+        // Create new tooltip
+        const tooltip = document.createElement('div');
+        tooltip.className = 'custom-tooltip';
+        tooltip.textContent = message;
+        
+        // Position tooltip
+        const rect = element.getBoundingClientRect();
+        tooltip.style.position = 'fixed';
+        tooltip.style.left = `${rect.left + window.scrollX}px`;
+        tooltip.style.top = `${rect.top + window.scrollY - 30}px`;
+        
+        document.body.appendChild(tooltip);
+        
+        // Remove tooltip after 2 seconds
+        setTimeout(() => {
+            tooltip.remove();
+        }, 2000);
+    }
+
+    // Add tooltip styles if not already present
+    if (!document.querySelector('style.tooltip-styles')) {
+        const style = document.createElement('style');
+        style.className = 'tooltip-styles';
+        style.innerHTML = `
+            .custom-tooltip {
+                background-color: #333;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 4px;
+                font-size: 14px;
+                z-index: 1000;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                animation: fadeIn 0.3s;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(5px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+});
+// Mobile Menu Functionality
+function initMobileMenu() {
+    // Create mobile menu toggle button
+    const mobileMenuToggle = document.createElement('button');
+    mobileMenuToggle.className = 'mobile-menu-toggle';
+    mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+    
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBackdrop = document.createElement('div');
+    mobileMenuBackdrop.className = 'mobile-menu-backdrop';
+    
+    // Insert mobile menu toggle button at the beginning of header
+    const logoSearch = document.querySelector('.logo-search');
+    logoSearch.insertBefore(mobileMenuToggle, logoSearch.firstChild);
+    document.body.appendChild(mobileMenuBackdrop);
+    
+    // Clone desktop navigation for mobile
+    const desktopNav = document.querySelector('.nav-links');
+    if (desktopNav) {
+        const mobileNav = desktopNav.cloneNode(true);
+        document.querySelector('.mobile-menu-content').innerHTML = '';
+        document.querySelector('.mobile-menu-content').appendChild(mobileNav);
+    }
+    
+    // Toggle mobile menu
+    mobileMenuToggle.addEventListener('click', function() {
+        mobileMenu.classList.add('active');
+        mobileMenuBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        this.setAttribute('aria-label', 'Close navigation menu');
+        this.innerHTML = '<i class="fas fa-times"></i>';
+    });
+    
+    // Close mobile menu
+    function closeMobileMenu() {
+        mobileMenu.classList.remove('active');
+        mobileMenuBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+        mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+        mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        
+        // Close all mega menus
+        document.querySelectorAll('.mobile-menu-content .mega-menu').forEach(menu => {
+            menu.classList.remove('active');
+        });
+    }
+    
+    // Close button
+    document.querySelector('.mobile-menu-close').addEventListener('click', closeMobileMenu);
+    
+    // Backdrop click
+    mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+    
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+    
+    // Mobile mega menu functionality
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.mobile-menu-content .mega-menu > a')) {
+            e.preventDefault();
+            const parent = e.target.closest('.mega-menu');
+            parent.classList.toggle('active');
+        }
+    });
+    
+    // Close mobile menu when clicking on regular links (not mega menu toggles)
+    document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+        if (!link.parentElement.classList.contains('mega-menu')) {
+            link.addEventListener('click', closeMobileMenu);
+        }
+    });
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    initMobileMenu();
+});
+    </script>
+</body>
+</html>

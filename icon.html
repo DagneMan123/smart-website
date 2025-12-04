@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Preloader</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            perspective: 1000px;
+        }
+        
+        .preloader {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 3D Cube Container */
+        .cube-container {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 8s infinite linear;
+        }
+        
+        /* 3D Cube */
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        /* Cube Faces */
+        .face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            backface-visibility: visible;
+        }
+        
+        /* Front Face */
+        .front {
+            transform: translateZ(75px);
+            background: rgba(233, 69, 96, 0.8);
+        }
+        
+        /* Back Face */
+        .back {
+            transform: rotateY(180deg) translateZ(75px);
+            background: rgba(67, 198, 172, 0.8);
+        }
+        
+        /* Right Face */
+        .right {
+            transform: rotateY(90deg) translateZ(75px);
+            background: rgba(255, 159, 67, 0.8);
+        }
+        
+        /* Left Face */
+        .left {
+            transform: rotateY(-90deg) translateZ(75px);
+            background: rgba(103, 65, 217, 0.8);
+        }
+        
+        /* Top Face */
+        .top {
+            transform: rotateX(90deg) translateZ(75px);
+            background: rgba(75, 192, 192, 0.8);
+        }
+        
+        /* Bottom Face */
+        .bottom {
+            transform: rotateX(-90deg) translateZ(75px);
+            background: rgba(153, 102, 255, 0.8);
+        }
+        
+        /* Loading Text */
+        .loading-text {
+            margin-top: 40px;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        /* Animated Dots */
+        .dots {
+            display: inline-block;
+            width: 30px;
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 3px;
+            opacity: 0;
+        }
+        
+        .dot:nth-child(1) {
+            animation: dotAnimation 1.5s infinite;
+        }
+        
+        .dot:nth-child(2) {
+            animation: dotAnimation 1.5s infinite 0.5s;
+        }
+        
+        .dot:nth-child(3) {
+            animation: dotAnimation 1.5s infinite 1s;
+        }
+        
+        /* Background Decorations */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+        
+        .decoration-1 {
+            width: 250px;
+            height: 250px;
+            animation: rotate 15s linear infinite;
+        }
+        
+        .decoration-2 {
+            width: 300px;
+            height: 300px;
+            animation: rotate 20s linear infinite reverse;
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Animations */
+        @keyframes rotateCube {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        @keyframes dotAnimation {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-8px); }
+            100% { opacity: 0; transform: translateY(0); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader">
+        <!-- Background Decorations -->
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <!-- 3D Cube -->
+        <div class="cube-container">
+            <div class="cube">
+                <div class="face front">Css3</div> <!-- Your initial -->
+                <div class="face back">Html5</div>
+                <div class="face right">javascript</div>
+                <div class="face left">java</div>
+                <div class="face top">Python</div>
+                <div class="face bottom">Node js</div>
+            </div>
+        </div>
+        
+        <!-- Loading Text -->
+        <div class="loading-text">
+            Loading portfolio<span class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </span>
+        </div>
+    </div>
+
+    <script>
+        // Create background particles
+        function createParticles() {
+            const colors = [
+                'rgba(233, 69, 96, 0.7)', 
+                'rgba(67, 198, 172, 0.7)', 
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(103, 65, 217, 0.7)'
+            ];
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 15 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Random animation
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Add floating animation for particles
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes float {
+                0% {
+                    transform: translate(0, 0) rotate(0deg);
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.7;
+                }
+                100% {
+                    transform: translate(${Math.random() * 400 - 200}px, ${Math.random() * 400 - 200}px) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize particles
+        createParticles();
+        
+        // Redirect after 5 seconds (adjust as needed)
+        setTimeout(() => {
+            window.location.href = "dagne.portfolio.html"; // Change to your portfolio page URL
+        }, 5000);
+    </script>
+</body>
+</html>

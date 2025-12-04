@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="ecommerce-html">
+<head class="site-head">
+    <meta charset="UTF-8" class="charset-meta">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" class="viewport-meta">
+    <meta name="description" content="Premium online shopping experience with thousands of products" class="description-meta">
+    <meta name="keywords" content="ecommerce, online shopping, electronics, fashion, home goods" class="keywords-meta">
+    <title class="site-title">MegaShop - Your Ultimate Online Store</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" class="favicon-link">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" class="apple-touch-icon">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" class="font-awesome-cdn">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" class="google-fonts-cdn">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css" class="main-stylesheet">
+    <link rel="stylesheet" href="css/responsive.css" class="responsive-stylesheet">
+    <link rel="stylesheet" href="css/animations.css" class="animation-stylesheet">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="css/theme-light.css" class="theme-stylesheet" id="theme-style">
+    <link rel="stylesheet" href="ecomerce.css">
+   
+  
+</head>
+
+<body class="site-body">
+    <!-- Accessibility Skip Links -->
+    <div class="skip-links-container">
+        <a href="#main-content" class="skip-link skip-to-content">Skip to main content</a>
+        <a href="#main-navigation" class="skip-link skip-to-nav">Skip to navigation</a>
+        <a href="#footer-content" class="skip-link skip-to-footer">Skip to footer</a>
+    </div>
+
+    <!-- Announcement Bar -->
+<div class="announcement-bar announcement-bar-top">
+        <div class="announcement-container">
+            <p class="announcement-text">
+                    <span class="announcement-icon"><i class="fas fa-truck"></i></span>
+                <span class="announcement-message">Free shipping on all orders over $50!</span>
+                <a href="shop.html" class="announcement-link">Shop Now</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="utility-bar utility-bar-top">
+        <div class="utility-container">
+            <div class="utility-left">
+                <div class="currency-selector">
+                    <select class="currency-dropdown" aria-label="Currency selector">
+                        <option value="USD" class="currency-option">USD $</option>
+                        <option value="EUR" class="currency-option">EUR €</option>
+                        <option value="GBP" class="currency-option">GBP £</option>
+                    </select>
+                </div>
+                <div class="language-selector">
+                    <select class="language-dropdown" aria-label="Language selector">
+                        <option value="en" class="language-option">English</option>
+                        <option value="es" class="language-option">Español</option>
+                        <option value="fr" class="language-option">Français</option>
+                        <option value="fr" class="language-option">Amharic</option>
+                    </select>
+                </div>
+            </div>
+            <div class="utility-right">
+                <div class="store-locator">
+                    <a href="store-locator.html" class="store-locator-link">
+                        <i class="fas fa-map-marker-alt store-locator-icon"></i>
+                        <span class="store-locator-text">Find a Store</span>
+                    </a>
+                </div>
+                <div class="contact-link">
+                    <a href="tel:+18005551234" class="contact-phone">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <span class="contact-text">1-800-555-1234</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="mega.html" class="logo-link">
+                    <img src="https://megashopnepal.com/wp-content/uploads/2023/03/Mug-Print.jpg" alt="MegaShop Logo" class="logo-image">
+                    <span class="logo-text">MegaShop</span>
+                </a>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <form class="search-form" role="search">
+                    <div class="search-input-group">
+                        <select class="search-category-selector" aria-label="Search category">
+                            <option value="all" class="search-category-option">All Categories</option>
+                            <option value="electronics" class="search-category-option">Electronics</option>
+                            <option value="clothing" class="search-category-option">Clothing</option>
+                            <option value="home" class="search-category-option">Home & Garden</option>
+                        </select>
+                        <input type="search" class="search-input" placeholder="Search for products..." aria-label="Search products">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search search-icon"></i>
+                            <span class="search-button-text">Search</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- User Tools Section -->
+            <div class="user-tools-section">
+                <div class="user-tools-container">
+                    <!-- Wishlist -->
+                    <div class="wishlist-tool">
+                        <a href="wishlist.html" class="wishlist-link">
+                            <i class="far fa-heart wishlist-icon"></i>
+                            <span class="wishlist-count wishlist-badge">3</span>
+                            <span class="wishlist-text">Wishlist</span>
+                        </a>
+                    </div>
+
+                    <!-- Account -->
+                    <div class="account-tool">
+                        <a href="account.html" class="account-link">
+                            <i class="far fa-user account-icon"></i>
+                            <span class="account-text">Account</span>
+                        </a>
+                        <div class="account-dropdown">
+                            <div class="dropdown-header">
+                                <div class="user-greeting">Hello, Sign In</div>
+                            </div>
+                            <div class="dropdown-body">
+                                <a href="login.html" class="dropdown-link">Sign In</a>
+                                <a href="register.html" class="dropdown-link">Sign up</a>
+                                <div class="dropdown-divider"></div>
+                                <a href="my order.html" class="dropdown-link">My Orders</a>
+                                <a href="account.html" class="dropdown-link">Account Settings</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <div class="cart-tool">
+                        <a href="cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart cart-icon"></i>
+                            <span class="cart-count cart-badge">5</span>
+                            <span class="cart-text">Cart</span>
+                            <span class="cart-total">$249.99</span>
+                        </a>
+                        <div class="cart-dropdown">
+                            <div class="dropdown-header">
+                                <div class="cart-summary">5 items in cart</div>
+                            </div>
+                            <div class="dropdown-body">
+                                <div class="cart-preview-item">
+                                    <img src="products/sample1.jpg" alt="Product" class="cart-preview-image">
+                                    <div class="cart-preview-details">
+                                        <div class="cart-preview-name">Wireless Headphones</div>
+                                        <div class="cart-preview-price">$99.99 x 1</div>
+                                    </div>
+                                    <button class="cart-preview-remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="cart-preview-item">
+                                    <img src="products/sample2.jpg" alt="Product" class="cart-preview-image">
+                                    <div class="cart-preview-details">
+                                        <div class="cart-preview-name">Smart Watch</div>
+                                        <div class="cart-preview-price">$199.99 x 1</div>
+                                    </div>
+                                    <button class="cart-preview-remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="dropdown-footer">
+                                <div class="cart-subtotal">
+                                    <span class="subtotal-label">Subtotal:</span>
+                                    <span class="subtotal-value">$299.98</span>
+                                </div>
+                                <a href="checkout.html" class="checkout-button">Proceed to Checkout</a>
+                                <a href="cart.html" class="view-cart-link">View Full Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation" id="main-navigation" aria-label="Main navigation">
+        <div class="navigation-container">
+            <ul class="nav-menu">
+                <li class="nav-item nav-item-home">
+                    <a href="home2.html" class="nav-link">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-shop">
+                    <a href="shop.html" class="nav-link">
+                        <i class="fas fa-store nav-icon"></i>
+                        <span class="nav-text">Shop</span>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-container">
+                            <div class="mega-menu-column">
+                                <h3 class="mega-menu-title">Categories</h3>
+                                <ul class="mega-menu-list">
+                                    <li class="mega-menu-item">
+                                        <a href="electronics.html" class="mega-menu-link">
+                                            <i class="fas fa-tv mega-menu-icon"></i>
+                                            Electronics
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="clothing.html" class="mega-menu-link">
+                                            <i class="fas fa-tshirt mega-menu-icon"></i>
+                                            Clothing
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="home and garden.html" class="mega-menu-link">
+                                            <i class="fas fa-home mega-menu-icon"></i>
+                                            Home & Garden
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="#" class="mega-menu-link">
+                                            <i class="fas fa-gamepad mega-menu-icon"></i>
+                                            Toys & Games
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3 class="mega-menu-title">Featured</h3>
+                                <ul class="mega-menu-list">
+                                    <li class="mega-menu-item">
+                                        <a href="#" class="mega-menu-link">
+                                            <i class="fas fa-star mega-menu-icon"></i>
+                                            New Arrivals
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="#" class="mega-menu-link">
+                                            <i class="fas fa-fire mega-menu-icon"></i>
+                                            Bestsellers
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="shop-deals.html" class="mega-menu-link">
+                                            <i class="fas fa-percentage mega-menu-icon"></i>
+                                            Special Offers
+                                        </a>
+                                    </li>
+                                    <li class="mega-menu-item">
+                                        <a href="#" class="mega-menu-link">
+                                            <i class="fas fa-tag mega-menu-icon"></i>
+                                            Clearance
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column mega-menu-featured">
+                                <div class="mega-menu-promo">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQxy9kAlD5Hqa5jnPZIDQhUDaHhFL-4DOb2w&s" alt="Summer Sale" class="mega-menu-promo-image">
+                                    <div class="mega-menu-promo-content">
+                                        <h4 class="mega-menu-promo-title">Summer Sale</h4>
+                                        <p class="mega-menu-promo-text">Up to 50% off selected items</p>
+                                        <a href="shop.html" class="mega-menu-promo-button">Shop Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item nav-item-deals">
+                    <a href="deal.html" class="nav-link">
+                        <i class="fas fa-percentage nav-icon"></i>
+                        <span class="nav-text">Deals</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-brands">
+                    <a href="brand.html" class="nav-link">
+                        <i class="fas fa-copyright nav-icon"></i>
+                        <span class="nav-text">Brands</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-blog">
+                    <a href="blog1.html" class="nav-link">
+                        <i class="fas fa-blog nav-icon"></i>
+                        <span class="nav-text">Blog</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-about">
+                    <a href="about2.html" class="nav-link">
+                        <i class="fas fa-info-circle nav-icon"></i>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-item-contact">
+                    <a href="contact.html" class="nav-link">
+                        <i class="fas fa-envelope nav-icon"></i>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Toggle -->
+    <div class="mobile-nav-toggle">
+        <button class="mobile-menu-button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-navigation">
+            <i class="fas fa-bars mobile-menu-icon"></i>
+            <span class="mobile-menu-text">Menu</span>
+        </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-container">
+            <div class="mobile-nav-header">
+                <button class="mobile-nav-close" aria-label="Close mobile menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="mobile-nav-menu">
+                <!-- Mobile menu items would mirror desktop navigation -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Hero Banner -->
+        <section class="hero-banner">
+            <div class="hero-container">
+                <div class="hero-slider">
+                    <div class="hero-slide hero-slide-active">
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Summer Collection" class="hero-image">
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">Summer Collection 2023</h1>
+                            <p class="hero-subtitle">Discover our new arrivals with up to 40% discount</p>
+                            <div class="hero-cta">
+                                <a href="shop.html" class="hero-button hero-button-primary">Shop Now</a>
+                                <a href="View Lookbook.html" class="hero-button hero-button-secondary">View Lookbook</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1999&q=80" alt="Electronics Sale" class="hero-image">
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">Tech Week Special</h1>
+                            <p class="hero-subtitle">Up to 30% off all electronics and gadgets</p>
+                            <div class="hero-cta">
+                                <a href="electronics.html" class="hero-button hero-button-primary">Shop Electronics</a>
+                                <a href="gadgets.html" class="hero-button hero-button-secondary">View Gadgets</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Home Decor" class="hero-image">
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">Refresh Your Home</h1>
+                            <p class="hero-subtitle">New home decor items starting at just $19.99</p>
+                            <div class="hero-cta">
+                                <a href="home-decor.html" class="hero-button hero-button-primary">Shop Home</a>
+                                <a href="decor-ideas.html" class="hero-button hero-button-secondary">Get Ideas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-controls">
+                    <button class="hero-prev" aria-label="Previous slide">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="hero-next" aria-label="Next slide">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="hero-indicators">
+                    <button class="hero-indicator hero-indicator-active" aria-label="Go to slide 1"></button>
+                    <button class="hero-indicator" aria-label="Go to slide 2"></button>
+                    <button class="hero-indicator" aria-label="Go to slide 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banners -->
+        <section class="promo-banners">
+            <div class="promo-container">
+                <div class="promo-row">
+                    <div class="promo-banner promo-banner-large">
+                        <div class="promo-content">
+                            <h2 class="promo-title">New Tech Gadgets</h2>
+                            <p class="promo-text">The latest devices to make your life easier</p>
+                            <a href="#" class="promo-button">Explore</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="New Tech Gadgets" class="promo-image">
+                    </div>
+                    <div class="promo-banner promo-banner-small">
+                        <div class="promo-content">
+                            <h2 class="promo-title">Home Essentials</h2>
+                            <p class="promo-text">Everything you need for your home</p>
+                            <a href="home-essential.html" class="promo-button">Shop Now</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2086&q=80" alt="Home Essentials" class="promo-image">
+                    </div>
+                </div>
+                <div class="promo-row">
+                    <div class="promo-banner promo-banner-small">
+                        <div class="promo-content">
+                            <h2 class="promo-title">Fashion Trends</h2>
+                            <p class="promo-text">Stay stylish with our latest collection</p>
+                            <a href="#" class="promo-button">Discover</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Fashion Trends" class="promo-image">
+                    </div>
+                    <div class="promo-banner promo-banner-large">
+                        <div class="promo-content">
+                            <h2 class="promo-title">Clearance Sale</h2>
+                            <p class="promo-text">Up to 70% off selected items</p>
+                            <a href="#" class="promo-button">Save Now</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Clearance Sale" class="promo-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="featured-categories">
+            <div class="section-header">
+                <h2 class="section-title">Shop by Category</h2>
+                <a href="#" class="section-view-all">View All Categories</a>
+            </div>
+            <div class="categories-container">
+                <div class="category-card">
+                    <a href="electronics.html" class="category-link">
+                        <div class="category-image-container">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Electronics" class="category-image">
+                        </div>
+                        <h3 class="category-title">Electronics</h3>
+                        <p class="category-count">1,245 Products</p>
+                    </a>
+                </div>
+                <div class="category-card">
+                    <a href="clothing.html" class="category-link">
+                        <div class="category-image-container">
+                            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Clothing" class="category-image">
+                        </div>
+                        <h3 class="category-title">Clothing</h3>
+                        <p class="category-count">2,187 Products</p>
+                    </a>
+                </div>
+                <div class="category-card">
+                    <a href="home and garden.html" class="category-link">
+                        <div class="category-image-container">
+                            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2086&q=80" alt="Home & Garden" class="category-image">
+                        </div>
+                        <h3 class="category-title">Home & Garden</h3>
+                        <p class="category-count">987 Products</p>
+                    </a>
+                </div>
+                <div class="category-card">
+                    <a href="#" class="category-link">
+                        <div class="category-image-container">
+                            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Beauty" class="category-image">
+                        </div>
+                        <h3 class="category-title">Beauty</h3>
+                        <p class="category-count">756 Products</p>
+                    </a>
+                </div>
+                <div class="category-card">
+                    <a href="#" class="category-link">
+                        <div class="category-image-container">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sports" class="category-image">
+                        </div>
+                        <h3 class="category-title">Sports</h3>
+                        <p class="category-count">543 Products</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="section-tabs">
+                    <button class="tab-button tab-button-active">New Arrivals</button>
+                    <button class="tab-button">Bestsellers</button>
+                    <button class="tab-button">On Sale</button>
+                </div>
+                <a href="#" class="section-view-all">View All Products</a>
+            </div>
+            <div class="products-container">
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-badge">New</div>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="Smart Watch" class="product-image">
+                            <div class="product-actions">
+                                <button class="action-button action-wishlist"><i class="far fa-heart"></i></button>
+                                <button class="action-button action-quickview"><i class="far fa-eye"></i></button>
+                                <button class="action-button action-compare"><i class="fas fa-exchange-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <h3 class="product-title">Smart Watch Pro X</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(128)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$199.99</span>
+                                <span class="original-price">$249.99</span>
+                            </div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Additional product cards would go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Deal of the Day -->
+        <section class="daily-deal">
+            <div class="deal-container">
+                <div class="deal-image-container">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Deal of the Day" class="deal-image">
+                    <div class="deal-badge">Deal of the Day</div>
+                </div>
+                <div class="deal-content">
+                    <h2 class="deal-title">Premium Wireless Headphones</h2>
+                    <div class="deal-rating">
+                        <div class="star-rating">
+                            <i class="fas fa-star star-filled"></i>
+                            <i class="fas fa-star star-filled"></i>
+                            <i class="fas fa-star star-filled"></i>
+                            <i class="fas fa-star star-filled"></i>
+                            <i class="fas fa-star-half-alt star-half"></i>
+                            <span class="rating-count">(142 reviews)</span>
+                        </div>
+                    </div>
+                    <div class="deal-price">
+                        <span class="current-price">$129.99</span>
+                        <span class="original-price">$199.99</span>
+                        <span class="discount-percent">35% OFF</span>
+                    </div>
+                    <div class="deal-countdown">
+                        <h3 class="countdown-title">Hurry! Offer ends in:</h3>
+                        <div class="countdown-timer">
+                            <div class="countdown-segment">
+                                <span class="countdown-number">12</span>
+                                <span class="countdown-label">Hours</span>
+                            </div>
+                            <div class="countdown-segment">
+                                <span class="countdown-number">45</span>
+                                <span class="countdown-label">Minutes</span>
+                            </div>
+                            <div class="countdown-segment">
+                                <span class="countdown-number">30</span>
+                                <span class="countdown-label">Seconds</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deal-stock">
+                        <div class="stock-progress">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                        <div class="stock-text">Already sold: 45/60</div>
+                    </div>
+                    <div class="deal-actions">
+                        <button class="deal-button deal-button-cart">Add to Cart</button>
+                        <button class="deal-button deal-button-wishlist">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="deal-button deal-button-compare">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="customer-testimonials">
+            <div class="section-header">
+                <h2 class="section-title">What Our Customers Say</h2>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial-slider">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "I've been shopping with MegaShop for years and they never disappoint. Fast shipping, great prices, and excellent customer service!"
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="author-image">
+                                <div class="author-info">
+                                    <h4 class="author-name">Sarah J.</h4>
+                                    <p class="author-location">New York, NY</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "The quality of products is always top-notch. I especially love their electronics selection and the detailed product descriptions."
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="author-image">
+                                <div class="author-info">
+                                    <h4 class="author-name">Michael T.</h4>
+                                    <p class="author-location">Chicago, IL</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-controls">
+                    <button class="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter-section">
+            <div class="newsletter-container">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+                    <p class="newsletter-text">Get the latest updates on new products and upcoming sales</p>
+                </div>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="newsletter-consent" class="consent-checkbox" required>
+                        <label for="newsletter-consent" class="consent-label">
+                            I agree to receive marketing emails from MegaShop
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" id="footer-content">
+        <div class="footer-container">
+            <!-- Footer Top -->
+            <div class="footer-top">
+                <div class="footer-column footer-about">
+                    <h3 class="footer-title">About MegaShop</h3>
+                    <p class="footer-about-text">
+                        MegaShop is your premier online shopping destination offering a wide range of products at competitive prices with excellent customer service.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column footer-links">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-menu">
+                        <li class="footer-menu-item"><a href="about.html" class="footer-link">About Us</a></li>
+                        <li class="footer-menu-item"><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li class="footer-menu-item"><a href="faq.html" class="footer-link">FAQs</a></li>
+                        <li class="footer-menu-item"><a href="blog1.html" class="footer-link">Blog</a></li>
+                        <li class="footer-menu-item"><a href="careers.html" class="footer-link">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-customer-service">
+                    <h3 class="footer-title">Customer Service</h3>
+                    <ul class="footer-menu">
+                        <li class="footer-menu-item"><a href="shipping.html" class="footer-link">Shipping Policy</a></li>
+                        <li class="footer-menu-item"><a href="returns.html" class="footer-link">Returns & Refunds</a></li>
+                        <li class="footer-menu-item"><a href="privacy.html" class="footer-link">Privacy Policy</a></li>
+                        <li class="footer-menu-item"><a href="terms.html" class="footer-link">Terms & Conditions</a></li>
+                        <li class="footer-menu-item"><a href="size-guide.html" class="footer-link">Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-contact">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact-info">
+                        <li class="contact-item">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <span class="contact-text">123 Commerce Street, Business City, BC 12345</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-phone-alt contact-icon"></i>
+                            <span class="contact-text">+1 (800) 555-1234</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <span class="contact-text">info@megashop.com</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <span class="contact-text">Mon-Fri: 9AM-6PM EST</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Middle -->
+            <div class="footer-middle">
+                <div class="payment-methods">
+                    <h4 class="payment-title">We Accept:</h4>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                        <i class="fab fa-cc-amex payment-icon"></i>
+                        <i class="fab fa-cc-discover payment-icon"></i>
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                        <i class="fab fa-apple-pay payment-icon"></i>
+                        <i class="fab fa-google-pay payment-icon"></i>
+                    </div>
+                </div>
+                <div class="mobile-apps">
+                    <h4 class="apps-title">Download Our App:</h4>
+                    <div class="app-buttons">
+                        <a href="#" class="app-button app-button-apple">
+                            <i class="fab fa-apple app-icon"></i>
+                            <span class="app-text">
+                                <span class="app-available">Download on the</span>
+                                <span class="app-store">App Store</span>
+                            </span>
+                        </a>
+                        <a href="#" class="app-button app-button-google">
+                            <i class="fab fa-google-play app-icon"></i>
+                            <span class="app-text">
+                                <span class="app-available">Get it on</span>
+                                <span class="app-store">Google Play</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p class="copyright-text">&copy; 2023 MegaShop. All Rights Reserved.</p>
+                </div>
+                <div class="footer-extra-links">
+                    <a href="#" class="extra-link">Sitemap</a>
+                    <a href="#" class="extra-link">Accessibility</a>
+                    <a href="#" class="extra-link">Affiliates</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Quick View Modal -->
+    <div class="modal quick-view-modal" id="quick-view-modal">
+        <div class="modal-container">
+            <button class="modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content">
+                <!-- Quick view content would go here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js" class="main-script"></script>
+    <script src="sliders.js" class="sliders-script"></script>
+    <script src="cart.js" class="cart-script"></script>
+    <script src="products.js" class="products-script"></script>
+    <script src="ecomerce.js" class="ecomerce*Script"></script>
+    <script>
+        
+    </script>
+</body>
+</html>

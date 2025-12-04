@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeEssentials | Premium Home Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --light: #f9f9f9;
+            --dark: #2c3e50;
+            --accent: #16a085;
+            --gray: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-main {
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .header-icons a {
+            color: var(--primary);
+            margin-left: 15px;
+            font-size: 18px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* Section Header Styles */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px;
+            padding: 0 20px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Info Section Styles */
+        .info-section {
+            padding: 60px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-section:nth-child(even) {
+            background-color: var(--gray);
+        }
+
+        .info-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .info-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .info-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 20px 0 60px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 60px 0;
+            background-color: var(--gray);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px extremely 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            position: extremely relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-weight: 600;
+             color: var(--secondary);
+            font-size: 18px;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Special Offers */
+        .special-offers {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .offer-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .offer-banner h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .offer-banner p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .timer-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-item span {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .testimonial-text:before {
+            content: " ";
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            top: -10px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+             margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 extremely auto;
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                margin: 15px 0;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+            
+            .info-content {
+                flex-direction: column;
+            }
+            
+            .info-text, .info-image {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div>Free shipping on orders over $50</div>
+                <div>
+                    <a href="#" style="color: white; text-decoration: none; margin-right: 15px;">Contact Us</a>
+                    <a href="#" style="color: white; text-decoration: none;">Track Order</a>
+                </div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-home"></i>
+                    HomeEssentials
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for products...">
+                    <button type="submit"><i class="fas extremely fa-search"></i></button>
+                </div>
+                <div class="header-icons">
+                    <a href="about.html"><i class="fas fa-user"></i></a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#living-room">Living Room</a></li>
+                    <li><a href="#bedroom">Bedroom</a></li>
+                    <li><a href="#kitchen">Kitchen</a></li>
+                    <li><a href="#bathroom">Bathroom</a></li>
+                    <li><a href="#outdoor">Outdoor</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transform Your House Into A Home</h1>
+            <p>Discover the perfect essentials to create your dream living space with our curated collection</p>
+            <a href="#featured" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose HomeEssentials?</h2>
+                <p>We're committed to helping you create spaces that reflect your personality and meet your needs</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>About HomeEssentials</h3>
+                    <p>HomeEssentials was founded in 2010 with a simple mission: to provide high-quality, affordable home products that combine functionality with beautiful design. Over the years, we've grown from a small local business to a trusted online retailer serving customers across the country.</p>
+                    <p>Our team of interior design experts carefully curates each product in our collection, ensuring that everything we offer meets our strict standards for quality, durability, and style. We believe that everyone deserves to live in a home they love, and we're here to make that possible.</p>
+                    <a href="#featured" class="btn">Explore Our Products</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="About HomeEssentials">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h4>Fast Shipping</h4>
+                    <p>Free shipping on orders over $50</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-medal"></i>
+                    <h4>Quality Guarantee</h4>
+                    <p>30-day money-back guarantee</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h4>Expert Support</h4>
+                    <p>Our team is here to help 7 days a week</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Sustainable Choices</h4>
+                    <p>Eco-friendly products available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Living Room Section -->
+    <section id="living-room" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Living Room Essentials</h2>
+                <p>Create a welcoming space for relaxation and entertainment</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/at%2Fstyle%2F2023-09%2Fliving-room-decor-ideas%2Fpattern-play" alt="Living Room">
+                </div>
+                <div class="info-text">
+                    <h3>Transform Your Living Space</h3>
+                    <p>Your living room is the heart of your home - a place for relaxation, entertainment, and making memories. Our collection features comfortable sofas, stylish coffee tables, functional storage solutions, and decorative accessories that work together to create a space that reflects your personal style.</p>
+                    <p>We offer pieces in various styles from modern minimalist to classic traditional, ensuring you'll find exactly what you need to create your ideal living environment. All our furniture is built to last, with attention to detail and quality craftsmanship.</p>
+                    <a href="#" class="btn">Shop Living Room</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-couch"></i>
+                    <h4>Comfortable Seating</h4>
+                    <p>Sofas and chairs designed for relaxation</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-table"></i>
+                    <h4>Functional Tables</h4>
+                    <p>Coffee tables, side tables, and consoles</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-box-open"></i>
+                    <h4>Smart Storage</h4>
+                    <p>Solutions to keep your space organized</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Lighting Options</h4>
+                    <p>Create the perfect ambiance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bedroom Section -->
+    <section id="bedroom" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bedroom Collection</h2>
+                <p>Create your perfect sanctuary for rest and relaxation</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Your Personal Sanctuary</h3>
+                    <p>Your bedroom should be a peaceful retreat where you can unwind and recharge. Our bedroom collection features comfortable beds, supportive mattresses, spacious dressers, and nightstands that combine style with functionality.</p>
+                    <p>We understand that quality sleep is essential, which is why we offer a range of mattress types to suit different preferences. From memory foam to hybrid designs, you'll find the perfect mattress to support a good night's sleep.</p>
+                    <a href="#" class="btn">Shop Bedroom</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://media.houseandgarden.co.uk/photos/661814569705e8148a61a04c/16:9/w_2580,c_limit/HouseAndGarden_SussexHouse_S6_0092.jpg" alt="Bedroom">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bed"></i>
+                    <h4>Quality Beds</h4>
+                    <p>From twin to California king sizes</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mattress-pillow"></i>
+                    <h4>Supportive Mattresses</h4>
+                    <p>Designed for comfort and proper support</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-archive"></i>
+                    <h4>Storage Solutions</h4>
+                    <p>Dressers, wardrobes, and nightstands</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-blanket"></i>
+                    <h4>Bedding & Linens</h4>
+                    <p>High-quality sheets and comforters</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kitchen Section -->
+    <section id="kitchen" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kitchen & Dining</h2>
+                <p>Equip your kitchen for culinary creativity and memorable meals</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Kitchen">
+                </div>
+                <div class="info-text">
+                    <h3>The Heart of Your Home</h3>
+                    <p>The kitchen is where meals are prepared, conversations happen, and memories are made. Our kitchen collection includes durable cookware, efficient appliances, practical storage solutions, and beautiful dining sets that make time in the kitchen enjoyable.</p>
+                    <p>We've selected products that are not only functional but also aesthetically pleasing, helping you create a kitchen that's both efficient and beautiful. From chef-quality knives to stylish dinnerware, we have everything you need to equip your kitchen.</p>
+                    <a href="#" class="btn">Shop Kitchen</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Cookware & Tools</h4>
+                    <p>Everything you need for meal preparation</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-blender"></i>
+                    <h4>Quality Appliances</h4>
+                    <p>From coffee makers to stand mixers</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>Storage Solutions</h4>
+                    <p>Keep your kitchen organized and efficient</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chair"></i>
+                    extremely<h4>Dining Sets</h4>
+                    <p>Tables and chairs for enjoyable meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bathroom Section -->
+    <section id="bathroom" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bathroom Essentials</h2>
+                <p>Create a spa-like experience in your own home</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Your Personal Spa Retreat</h3>
+                    <p>Transform your bathroom from purely functional to a relaxing retreat with our collection of bathroom essentials. We offer stylish vanities, practical storage solutions, plush towels, and accessories that combine to create a space where you can unwind and rejuvenate.</p>
+                    <p>Our products are designed with both form and function in mind, ensuring your bathroom is not only beautiful but also highly functional. From water-efficient fixtures to soft, absorbent towels, we have everything you need to create your ideal bathroom.</p>
+                    <a href="#" class="btn">Shop Bathroom</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/1737-q54a-jm-0403-lowres-designer-jennifer-mcgee-67dc655a1d1ac.jpg" alt="Bathroom">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas extremely fa-bath"></i>
+                    <h4>Vanities & Storage</h4>
+                    <p>Keep your bathroom organized and clutter-free</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shower"></i>
+                    <h4>Shower & Bath</h4>
+                    <p>Create a spa-like experience at home</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-toilet-paper"></i>
+                    <h4>Accessories</h4>
+                    <p>Everything from towel racks to soap dispensers</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tint"></i>
+                    <h4>Plumbing Fixtures</h4>
+                    <p>Water-efficient and stylish options</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outdoor Section -->
+    <section id="outdoor" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Outdoor Living</h2>
+                <p>Extend your living space to the great outdoors</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://www.domino.com/wp-content/uploads/2019/07/26/FEATURED_ACS_3110.jpg?quality=85" alt="Outdoor">
+                </div>
+                <div class="info-text">
+                    <h3>Create an Outdoor Oasis</h3>
+                    <p>Make the most of your outdoor space with our collection of patio furniture, gardening supplies, and decorative elements. Whether you have a spacious backyard or a small balcony, we have solutions to help you create an inviting outdoor retreat.</p>
+                    <p>Our outdoor furniture is designed to withstand the elements while maintaining comfort and style. From durable dining sets to comfortable loungers, you'll find everything you need to enjoy your outdoor space in any season.</p>
+                    <a href="#" class="btn">Shop Outdoor</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h4>Patio Furniture</h4>
+                    <p>Durable and comfortable outdoor seating</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Gardening Supplies</h4>
+                    <p>Everything for the green-thumbed enthusiast</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-fire-burner"></i>
+                    <h4>Outdoor Cooking</h4>
+                    <p>Grills and outdoor kitchen essentials</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-sun"></i>
+                    <h4>Decor & Lighting</h4>
+                    <p>Create ambiance in your outdoor space</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories container">
+        <div class="section-header">
+            <h2>Shop By Category</h2>
+            <p>Browse our carefully curated categories to find exactly what you need for every room in your home</p>
+        </div>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D extremely%3D&auto=format&fit=crop&w=600&q=80" alt="Living Room">
+                </div>
+                <div class="category-info">
+                    <h3>Living Room</h3>
+                    <a href="#living-room" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w= extremely600&q=80" alt="Bedroom">
+                </div>
+                <div class="category-info">
+                    <h3>Bedroom</h3>
+                    <a href="#bedroom" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Kitchen">
+                </div>
+                <div class="category-info">
+                    <h3>Kitchen</h3>
+                    <a href="#kitchen" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/edc100124reath-006-66d8c3a2b427a.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Bathroom">
+                </div>
+                <div class="category-info">
+                    <h3>Bathroom</h3>
+                    <a href="#bathroom" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured" class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Discover our most popular and trending home essentials</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Modern Sofa">
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Modern Comfort Sofa</h3>
+                        <p>Elegant and comfortable sofa for your living room</p>
+                        <div class="product-price">
+                            <span class="price">$599.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Dining Table">
+                    </div>
+                    <div class="product-info">
+                        <h3>Minimalist Dining Table</h3>
+                        <p>Sleek design that fits any kitchen or dining area</p>
+                        <div class="product-price">
+                            <span class="price">$ extremely399.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src=" https://www.mobelhomestore.com/cdn/shop/products/per_1200x1200.jpg?v=1673029209" alt="Bed Set">
+                        <span class="product-tag">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Luxury Queen Bed Set</h3>
+                        <p>Complete bedroom set with storage and nightstands</p>
+                        <div class="product-price">
+                            <span class="price">$899.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wx extremelyMjA3fDB8MHxwaG90by1wYWdlfHx8f extremelyGVufDB8fHx8fA%3D%3D&auto=format&fit=c extremelyrop&w=600&q=80" alt="Armchair">
+                    </div>
+                    <div class="product-info">
+                        <h3>Cozy Reading Armchair</h3>
+                        <p>Perfect for your reading nook or living room</p>
+                        <div class="product-price">
+                            <span class="price">$249.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="special-offers container">
+        <div class="section-header">
+            <h2>Special Offers</h2>
+            <p>Take advantage of our limited-time deals and discounts</p>
+        </div>
+        <div class="offer-banner">
+            <h2>Summer Sale: Up to 50% Off</h2>
+            <p>Hurry up! Limited time offer on selected items. Don't miss out on these amazing deals.</p>
+            <div class="timer">
+                <div class="timer-item">
+                    <span id="days">02</span>
+                    Days
+                </div>
+                <div class="timer-item">
+                    <span id="hours">12</span>
+                    Hours
+                </div>
+                <div class="timer-item">
+                    <span id="minutes">45</span>
+                    Minutes
+                </div>
+                <div class="timer-item">
+                    <span id="seconds">30</span>
+                    Seconds
+                </div>
+            </div>
+            <a href="#" class="btn">Shop Sale Items</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Hear from our satisfied customers who have transformed their homes with our products</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The quality of the products exceeded my expectations. The delivery was fast and the customer service was excellent. Will definitely shop here again!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>New York</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I absolutely love my new dining set! The website made it extremely easy to find exactly what I was looking for, and the price was unbeatable."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael extremely Chen</h4>
+                            <p>San Francisco</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "From browsing to delivery, the entire experience was seamless. The product looks even better in person than on the website. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Rodriguez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Miami</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-header">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay updated with our latest products, exclusive offers, and home decor tips</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h extremely3>HomeEssentials</h3>
+                    <p>Making homes beautiful, one product at a time. We offer quality home essentials at affordable prices.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#living-room">Living Room</a></li>
+                        <li><a href="#bedroom">Bedroom</a></li>
+                        <li><a href="#kitchen">Kitchen</a></li>
+                        <li><a href="#bathroom">Bathroom</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Home Street, Decor City</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@homeessentials.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 HomeEssentials. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple countdown timer
+        function updateTimer() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            let sec = parseInt(seconds.innerText);
+            let min = parseInt(minutes.innerText);
+            let hr = parseInt(hours.innerText);
+            let d = parseInt(days.innerText);
+            
+            sec--;
+            
+            if (sec < 0) {
+                sec = 59;
+                min--;
+                
+                if (min < 0) {
+                    min = 59;
+                    hr--;
+                    
+                    if (hr < 0) {
+                        hr = 23;
+                        d--;
+                        
+                        if (d < 0) {
+                            d = 0;
+                            hr = 0;
+                            min = 0;
+                            sec = 0;
+                        }
+                    }
+                }
+            }
+            
+            seconds.innerText = sec.toString().padStart(2, '0');
+            minutes.innerText = min.toString().padStart(2, '0');
+            hours.innerText = hr.toString().padStart(2, '0');
+            days.innerText = d.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.innerText);
+                count++;
+                cartCount.innerText = count;
+                
+                // Animation effect
+                this.style.backgroundColor = '#4CAF50';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#2c3e50';
+                }, 500);
+                
+                alert('Item added to cart!');
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+        
+        // Search functionality
+        const searchForm = document.querySelector('.search-bar');
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchInput = this.querySelector('input');
+            if (searchInput.value.trim() !== '') {
+                alert(`Searching for: ${searchInput.value}`);
+                searchInput.value = '';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-links a, .btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                
+                if (targetId.startsWith('#')) {
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        // Calculate the position to scroll to
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        // Smooth scroll to the section
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    // For non-section links, show alert
+                    alert(`Navigating to: ${this.textContent}`);
+                }
+            });
+        });
+        
+        // Make category cards clickable
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const link = this.querySelector('a');
+                if (link) {
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+       // DOM elements
+const searchInput = document.querySelector('.search-bar input');
+const searchButton = document.querySelector('.search-bar button');
+const headerNavItems = document.querySelectorAll('nav ul li a');
+
+// Create search suggestions container
+const searchSuggestions = document.createElement('div');
+searchSuggestions.className = 'search-suggestions';
+document.querySelector('.search-bar').parentNode.appendChild(searchSuggestions);
+
+// Add CSS for search suggestions
+const style = document.createElement('style');
+style.textContent = `
+    .search-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        display: none;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .search-suggestion {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        display: flex;
+        align-items: center;
+    }
+    
+    .search-suggestion:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .search-suggestion:last-child {
+        border-bottom: none;
+    }
+    
+    .search-suggestion i {
+        margin-right: 10px;
+        color: #e67e22;
+        width: 20px;
+    }
+    
+    .no-suggestions {
+        padding: 16px;
+        text-align: center;
+        color: #7f8c8d;
+    }
+    
+    .search-bar {
+        position: relative;
+    }
+    
+    .search-bar:focus-within .search-suggestions,
+    .search-suggestions:hover {
+        display: block;
+    }
+    
+    .highlight {
+        background-color: #fff8e1;
+        padding: 2px 0;
+        border-radius: 3px;
+    }
+`;
+document.head.appendChild(style);
+
+// Navigation items data with icons
+const navItems = [
+    { text: "Home", href: "#home", icon: "fas fa-home" },
+    { text: "Living Room", href: "#living-room", icon: "fas fa-couch" },
+    { text: "Bedroom", href: "#bedroom", icon: "fas fa-bed" },
+    { text: "Kitchen", href: "#kitchen", icon: "fas fa-utensils" },
+    { text: "Bathroom", href: "#bathroom", icon: "fas fa-bath" },
+    { text: "Outdoor", href: "#outdoor", icon: "fas fa-umbrella-beach" },
+    { text: "New Arrivals", href: "#new-arrivals", icon: "fas fa-star" },
+    { text: "Sale", href: "#sale", icon: "fas fa-tag" }
+];
+
+// Function to highlight matching text
+function highlightText(text, query) {
+    if (!query) return text;
+    
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.replace(regex, '<span class="highlight">$1</span>');
+}
+
+// Display search suggestions
+function showSearchSuggestions() {
+    const query = searchInput.value.toLowerCase();
+    
+    if (!query) {
+        searchSuggestions.style.display = 'none';
+        return;
+    }
+    
+    // Filter navigation items based on search query
+    const suggestions = navItems.filter(item => 
+        item.text.toLowerCase().includes(query)
+    );
+    
+    // Display suggestions
+    searchSuggestions.innerHTML = '';
+    
+    if (suggestions.length === 0) {
+        searchSuggestions.innerHTML = '<div class="no-suggestions">No matching navigation items found</div>';
+        searchSuggestions.style.display = 'block';
+        return;
+    }
+    
+    suggestions.forEach(item => {
+        const suggestionItem = document.createElement('div');
+        suggestionItem.className = 'search-suggestion';
+        suggestionItem.innerHTML = `
+            <i class="${item.icon}"></i>
+            <div>${highlightText(item.text, query)}</div>
+        `;
+        
+        suggestionItem.addEventListener('click', () => {
+            // Scroll to the section
+            scrollToSection(item.href);
+            searchInput.value = item.text;
+            searchSuggestions.style.display = 'none';
+        });
+        
+        searchSuggestions.appendChild(suggestionItem);
+    });
+    
+    searchSuggestions.style.display = 'block';
+}
+
+// Function to scroll to a section
+function scrollToSection(sectionId) {
+    const targetSection = document.querySelector(sectionId);
+    if (targetSection) {
+        // Calculate the position to scroll to
+        const headerHeight = document.querySelector('header').offsetHeight;
+        const targetPosition = targetSection.offsetTop - headerHeight;
+        
+        // Smooth scroll to the section
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+    } else {
+        alert(`Section ${sectionId} not found!`);
+    }
+}
+
+// Search functionality
+function searchNavigation(query) {
+    if (!query.trim()) {
+        searchSuggestions.style.display = 'none';
+        return;
+    }
+    
+    // Find matching navigation items
+    const results = navItems.filter(item => 
+        item.text.toLowerCase().includes(query.toLowerCase())
+    );
+    
+    if (results.length === 0) {
+        alert(`No navigation items found for "${query}"`);
+        return;
+    }
+    
+    // If we have results, scroll to the first one
+    scrollToSection(results[0].href);
+    searchInput.value = results[0].text;
+}
+
+// Event listeners
+searchInput.addEventListener('input', () => {
+    showSearchSuggestions();
+});
+
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        searchNavigation(searchInput.value);
+        searchSuggestions.style.display = 'none';
+    }
+});
+
+searchButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    searchNavigation(searchInput.value);
+    searchSuggestions.style.display = 'none';
+});
+
+// Close search suggestions when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-bar') && !e.target.closest('.search-suggestions')) {
+        searchSuggestions.style.display = 'none';
+    }
+});
+
+// Add focus event to show popular suggestions
+searchInput.addEventListener('focus', () => {
+    if (!searchInput.value) {
+        // Show popular suggestions when input is focused and empty
+        searchSuggestions.innerHTML = '';
+        
+        // Add a title
+        const title = document.createElement('div');
+        title.style.padding = '12px 16px';
+        title.style.fontWeight = '600';
+        title.style.color = '#2c3e50';
+        title.style.borderBottom = '1px solid #eee';
+        title.textContent = 'Navigation Sections';
+        searchSuggestions.appendChild(title);
+        
+        // Add all navigation items as suggestions
+        navItems.forEach(item => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'search-suggestion';
+            suggestionItem.innerHTML = `
+                <i class="${item.icon}"></i>
+                <div>${item.text}</div>
+            `;
+            
+            suggestionItem.addEventListener('click', () => {
+                scrollToSection(item.href);
+                searchInput.value = item.text;
+                searchSuggestions.style.display = 'none';
+            });
+            
+            searchSuggestions.appendChild(suggestionItem);
+        });
+        
+        searchSuggestions.style.display = 'block';
+    }
+});
+       // Function to set up social media links
+function setupSocialLinks() {
+    const socialIcons = document.querySelector('.social-icons');
+    
+    // Clear existing placeholder links
+    socialIcons.innerHTML = '';
+    
+    // Create functional social media links
+    const socialLinks = [
+        { url: 'https://www.facebook.com/YourPageName', icon: 'fab fa-facebook-f', class: 'fb', title: 'Follow us on Facebook' },
+        { url: 'https://www.instagram.com/YourPageName', icon: 'fab fa-instagram', class: 'ig', title: 'Follow us on Instagram' },
+        { url: 'https://www.pinterest.com/YourPageName', icon: 'fab fa-pinterest', class: 'pin', title: 'Follow us on Pinterest' },
+        { url: 'https://www.twitter.com/YourPageName', icon: 'fab fa-twitter', class: 'tw', title: 'Follow us on Twitter' }
+    ];
+    
+    // Create and append social links
+    socialLinks.forEach(link => {
+        const anchor = document.createElement('a');
+        anchor.href = link.url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.className = link.class;
+        anchor.title = link.title;
+        
+        const icon = document.createElement('i');
+        icon.className = link.icon;
+        
+        anchor.appendChild(icon);
+        socialIcons.appendChild(anchor);
+    });
+    
+    // Add hover effects
+    const style = document.createElement('style');
+    style.textContent = `
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+        
+        .social-icons a.fb:hover {
+            background-color: #3b5998;
+        }
+        
+        .social-icons a.ig:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+        
+        .social-icons a.pin:hover {
+            background-color: #bd081c;
+        }
+        
+        .social-icons a.tw:hover {
+            background-color: #1da1f2;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Initialize when the DOM is loaded
+document.addEventListener('DOMContentLoaded', setupSocialLinks);
+
+// Alternative initialization for older browsers
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupSocialLinks);
+} else {
+    setupSocialLinks();
+} 
+// Function to set up contact information functionality
+function setupContactInfo() {
+    const contactColumn = document.querySelector('.footer-column h3');
+    
+    // Find the contact column by checking if it contains "Contact Info"
+    let contactElement = null;
+    document.querySelectorAll('.footer-column h3').forEach(el => {
+        if (el.textContent.includes('Contact Info')) {
+            contactElement = el.closest('.footer-column');
+        }
+    });
+    
+    if (!contactElement) return;
+    
+    const contactItems = contactElement.querySelectorAll('p');
+    
+    // Add click functionality to each contact item
+    contactItems.forEach(item => {
+        // Make items look clickable
+        item.style.cursor = 'pointer';
+        item.style.transition = 'all 0.3s ease';
+        
+        // Add hover effect
+        item.addEventListener('mouseenter', function() {
+            this.style.color = '#e67e22';
+            this.style.transform = 'translateX(5px)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.color = '';
+            this.style.transform = '';
+        });
+        
+        // Add click functionality based on content
+        if (item.innerHTML.includes('fa-map-marker-alt')) {
+            // Address - open in Google Maps
+            item.addEventListener('click', function() {
+                const address = '123 Home Street, Decor City';
+                window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
+            });
+            item.title = 'Click to view on Google Maps';
+            
+        } else if (item.innerHTML.includes('fa-phone')) {
+            // Phone number - initiate call
+            item.addEventListener('click', function() {
+                const phone = '+1 (555) 123-4567';
+                if (confirm(`Would you like to call ${phone}?`)) {
+                    window.location.href = `tel:${phone}`;
+                }
+            });
+            item.title = 'Click to call';
+            
+        } else if (item.innerHTML.includes('fa-envelope')) {
+            // Email - open email client
+            item.addEventListener('click', function() {
+                const email = 'support@homeessentials.com';
+                window.location.href = `mailto:${email}`;
+            });
+            item.title = 'Click to send an email';
+        }
+    });
+    
+    // Add a "Contact Us" button
+    const contactButton = document.createElement('button');
+    contactButton.textContent = 'Quick Contact';
+    contactButton.style.marginTop = '15px';
+    contactButton.style.padding = '8px 15px';
+    contactButton.style.backgroundColor = '#e67e22';
+    contactButton.style.color = 'white';
+    contactButton.style.border = 'none';
+    contactButton.style.borderRadius = '4px';
+    contactButton.style.cursor = 'pointer';
+    contactButton.style.transition = 'background-color 0.3s';
+    
+    contactButton.addEventListener('mouseenter', function() {
+        this.style.backgroundColor = '#d35400';
+    });
+    
+    contactButton.addEventListener('mouseleave', function() {
+        this.style.backgroundColor = '#e67e22';
+    });
+    
+    contactButton.addEventListener('click', function() {
+        // Create a simple contact form
+        const form = document.createElement('div');
+        form.style.position = 'fixed';
+        form.style.top = '50%';
+        form.style.left = '50%';
+        form.style.transform = 'translate(-50%, -50%)';
+        form.style.backgroundColor = 'white';
+        form.style.padding = '20px';
+        form.style.borderRadius = '8px';
+        form.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+        form.style.zIndex = '1000';
+        form.style.width = '300px';
+        
+        form.innerHTML = `
+            <h3 style="margin-bottom: 15px; color: #2c3e50;">Contact Us</h3>
+            <input type="text" placeholder="Your Name" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            <input type="email" placeholder="Your Email" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            <textarea placeholder="Your Message" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; height: 100px;"></textarea>
+            <div style="display: flex; justify-content: space-between;">
+                <button id="submitContact" style="padding: 8px 15px; background-color: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer;">Send</button>
+                <button id="closeContact" style="padding: 8px 15px; background-color: #95a5a6; color: white; border: none; border-radius: 4px; cursor: pointer;">Close</button>
+            </div>
+        `;
+        
+        document.body.appendChild(form);
+        
+        // Add close functionality
+        document.getElementById('closeContact').addEventListener('click', function() {
+            document.body.removeChild(form);
+        });
+        
+        // Add submit functionality
+        document.getElementById('submitContact').addEventListener('click', function() {
+            const nameInput = form.querySelector('input[type="text"]');
+            const emailInput = form.querySelector('input[type="email"]');
+            const messageInput = form.querySelector('textarea');
+            
+            if (!nameInput.value || !emailInput.value || !messageInput.value) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            alert(`Thank you, ${nameInput.value}! We'll contact you soon.`);
+            document.body.removeChild(form);
+        });
+    });
+    
+    contactElement.appendChild(contactButton);
+}
+
+// Initialize when the DOM is loaded
+document.addEventListener('DOMContentLoaded', setupContactInfo);
+
+// Alternative initialization for older browsers
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupContactInfo);
+} else {
+    setupContactInfo();
+}
+    </script>
+</body>
+</html>

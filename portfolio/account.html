@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --danger-color: #ff3333;
+            --warning-color: #ffcc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+        }
+
+        .account-settings-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .settings-menu ul {
+            list-style: none;
+        }
+
+        .settings-menu li {
+            margin-bottom: 5px;
+        }
+
+        .settings-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .settings-menu a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .settings-menu a:hover {
+            background-color: #f0f2f5;
+        }
+
+        .settings-menu .active a {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .settings-section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h2 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .settings-section h2 i {
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            margin-top: 10px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload label {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #f0f2f5;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .file-upload label:hover {
+            background-color: #e2e6ea;
+        }
+
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-switch input[type="checkbox"] {
+            display: none;
+        }
+
+        .toggle-switch label {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch label:after {
+            content: '';
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background-color: white;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch input:checked + label {
+            background-color: var(--success-color);
+        }
+
+        .toggle-switch input:checked + label:after {
+            transform: translateX(25px);
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-label {
+            flex: 1;
+        }
+
+        .notification-description {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .plan-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .plan-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .plan-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .plan-features {
+            margin-bottom: 20px;
+        }
+
+        .plan-features li {
+            margin-bottom: 8px;
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .plan-features li:before {
+            content: '✓';
+            color: var(--success-color);
+            position: absolute;
+            left: 0;
+        }
+
+        .current-plan {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .privacy-item {
+            margin-bottom: 25px;
+        }
+
+        .privacy-item h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .privacy-item p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .billing-history {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .billing-history th,
+        .billing-history td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .billing-history th {
+            background-color: #f5f7fa;
+            font-weight: 500;
+        }
+
+        .status-paid {
+            color: var(--success-color);
+        }
+
+        .status-pending {
+            color: var(--warning-color);
+        }
+
+        .status-failed {
+            color: var(--danger-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .account-settings-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+
+            .notification-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .toggle-switch {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="account-settings-container">
+        <div class="sidebar">
+            <div class="user-profile">
+                <img src="images/vv-removebg-preview.png" alt="Profile" class="profile-pic">
+                <h3>Dagne Aydenfu</h3>
+                <p>aydenfudagne@gmail.com</p>
+            </div>
+            <nav class="settings-menu">
+                <ul>
+                    <li class="active"><a href="#profile"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#security"><i class="fas fa-lock"></i> Security</a></li>
+                    <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li><a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a></li>
+                    <li><a href="#billing"><i class="fas fa-credit-card"></i> Billing</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Profile Section -->
+            <div class="settings-section active" id="profile-section">
+                <h2><i class="fas fa-user"></i> Profile Settings</h2>
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" value="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio">Digital designer and developer with 5+ years of experience creating beautiful, functional interfaces.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Picture</label>
+                        <div class="file-upload">
+                            <input type="file" id="profile-pic" accept="image/*">
+                            <label for="profile-pic">Choose Image</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Security Section -->
+            <div class="settings-section" id="security-section">
+                <h2><i class="fas fa-lock"></i> Security Settings</h2>
+                <form id="security-form">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" placeholder="Enter your current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter your new password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm your new password">
+                    </div>
+                    <div class="form-group">
+                        <label>Two-Factor Authentication</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="2fa-toggle">
+                            <label for="2fa-toggle"></label>
+                            <span id="2fa-status">Disabled</span>
+                        </div>
+                        <p style="font-size: 14px; color: #666; margin-top: 5px;">Add an extra layer of security to your account</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Active Sessions</label>
+                        <div style="background: #f9f9f9; padding: 15px; border-radius: 5px;">
+                            <p><strong>Current Session:</strong> Chrome on Windows (10.0.0.1)</p>
+                            <p>Last active: 5 minutes ago</p>
+                            <button type="button" style="margin-top: 10px; background: var(--danger-color);" class="save-btn">Log Out All Other Devices</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="save-btn">Update Security</button>
+                </form>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="settings-section" id="notifications-section">
+                <h2><i class="fas fa-bell"></i> Notification Settings</h2>
+                <form id="notifications-form">
+                    <h3 style="margin: 20px 0 15px; font-size: 18px; color: var(--dark-color);">Email Notifications</h3>
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>Account Notifications</label>
+                            <p class="notification-description">Important updates about your account security and activity</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="account-notifications" checked>
+                            <label for="account-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>Product Updates</label>
+                            <p class="notification-description">News about new features and improvements</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="product-notifications" checked>
+                            <label for="product-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>Marketing Communications</label>
+                            <p class="notification-description">Promotions, special offers, and newsletters</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="marketing-notifications">
+                            <label for="marketing-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 20px 0 15px; font-size: 18px; color: var(--dark-color);">Push Notifications</h3>
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>New Messages</label>
+                            <p class="notification-description">Get notified when you receive new messages</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="messages-notifications" checked>
+                            <label for="messages-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>Reminders</label>
+                            <p class="notification-description">Important reminders and deadlines</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="reminders-notifications">
+                            <label for="reminders-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-label">
+                            <label>Mentions</label>
+                            <p class="notification-description">When someone mentions you in comments</p>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="mentions-notifications" checked>
+                            <label for="mentions-notifications"></label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Notification Settings</button>
+                </form>
+            </div>
+
+            <!-- Privacy Section -->
+            <div class="settings-section" id="privacy-section">
+                <h2><i class="fas fa-shield-alt"></i> Privacy Settings</h2>
+                <form id="privacy-form">
+                    <div class="privacy-item">
+                        <h3>Profile Visibility</h3>
+                        <p>Control who can see your profile information and activity</p>
+                        <select class="form-group" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 5px;">
+                            <option value="public">Public (Anyone can see)</option>
+                            <option value="friends" selected>Friends Only</option>
+                            <option value="private">Private (Only me)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Data Sharing</h3>
+                        <p>Allow us to use your anonymous data to improve our services</p>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="data-sharing" checked>
+                            <label for="data-sharing"></label>
+                            <span id="data-sharing-status">Enabled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Search Engine Visibility</h3>
+                        <p>Allow search engines to index your profile in search results</p>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="search-visibility">
+                            <label for="search-visibility"></label>
+                            <span id="search-visibility-status">Disabled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Location Tracking</h3>
+                        <p>Allow us to use your location for personalized services</p>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="location-tracking">
+                            <label for="location-tracking"></label>
+                            <span id="location-tracking-status">Disabled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Activity Visibility</h3>
+                        <p>Control who can see your recent activity and posts</p>
+                        <select class="form-group" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 5px;">
+                            <option value="public">Public</option>
+                            <option value="friends" selected>Friends Only</option>
+                            <option value="private">Private</option>
+                        </select>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Data Download</h3>
+                        <p>Request a copy of all your personal data we store</p>
+                        <button type="button" class="save-btn" style="background: var(--warning-color);">Request Data Download</button>
+                    </div>
+                    
+                    <div class="privacy-item">
+                        <h3>Account Deletion</h3>
+                        <p>Permanently delete your account and all associated data</p>
+                        <button type="button" class="save-btn" style="background: var(--danger-color);">Delete Account</button>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Privacy Settings</button>
+                </form>
+            </div>
+
+            <!-- Billing Section -->
+            <div class="settings-section" id="billing-section">
+                <h2><i class="fas fa-credit-card"></i> Billing Information</h2>
+                
+                <div class="plan-card current-plan">
+                    <div class="plan-header">
+                        <div class="plan-name">Premium Plan</div>
+                        <div class="plan-price">$9.99/month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Unlimited projects and storage</li>
+                        <li>Advanced analytics dashboard</li>
+                        <li>Priority 24/7 customer support</li>
+                        <li>Custom domains and branding</li>
+                        <li>Team collaboration features</li>
+                    </ul>
+                    <p style="margin-bottom: 15px; color: #666;">Next billing date: June 15, 2023</p>
+                    <button class="save-btn" style="background: var(--danger-color); margin-right: 10px;">Cancel Subscription</button>
+                    <button class="save-btn" style="background: var(--warning-color);">Change Plan</button>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px;">Payment Method</h3>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <i class="fab fa-cc-visa" style="font-size: 30px; color: #1a1f71; margin-right: 15px;"></i>
+                        <div>
+                            <p style="font-weight: 500;">Visa ending in 4242</p>
+                            <p style="color: #666; font-size: 14px;">Expires 04/2025</p>
+                        </div>
+                    </div>
+                    <button type="button" class="save-btn" style="background: var(--warning-color); margin-right: 10px;">Update Payment Method</button>
+                    <button type="button" class="save-btn" style="background: var(--danger-color);">Remove Payment Method</button>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px;">Billing History</h3>
+                <table class="billing-history">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Invoice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>May 15, 2023</td>
+                            <td>Premium Plan Subscription</td>
+                            <td>$9.99</td>
+                            <td class="status-paid">Paid</td>
+                            <td><a href="#" style="color: var(--primary-color); text-decoration: none;">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>April 15, 2023</td>
+                            <td>Premium Plan Subscription</td>
+                            <td>$9.99</td>
+                            <td class="status-paid">Paid</td>
+                            <td><a href="#" style="color: var(--primary-color); text-decoration: none;">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>March 15, 2023</td>
+                            <td>Premium Plan Subscription</td>
+                            <td>$9.99</td>
+                            <td class="status-paid">Paid</td>
+                            <td><a href="#" style="color: var(--primary-color); text-decoration: none;">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>February 15, 2023</td>
+                            <td>Premium Plan Subscription</td>
+                            <td>$9.99</td>
+                            <td class="status-paid">Paid</td>
+                            <td><a href="#" style="color: var(--primary-color); text-decoration: none;">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>January 15, 2023</td>
+                            <td>Premium Plan Subscription</td>
+                            <td>$9.99</td>
+                            <td class="status-paid">Paid</td>
+                            <td><a href="#" style="color: var(--primary-color); text-decoration: none;">Download</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab Navigation
+        const menuLinks = document.querySelectorAll('.settings-menu a');
+        const sections = document.querySelectorAll('.settings-section');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                menuLinks.forEach(l => l.parentElement.classList.remove('active'));
+                sections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.parentElement.classList.add('active');
+                
+                // Show corresponding section
+                const targetId = this.getAttribute('href').substring(1) + '-section';
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Profile Form Submission
+        const profileForm = document.getElementById('profile-form');
+        if (profileForm) {
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const bio = document.getElementById('bio').value;
+                
+                // Show success message
+                alert('Profile updated successfully!');
+                console.log('Profile updated:', { name, email, bio });
+            });
+        }
+
+        // Security Form Submission
+        const securityForm = document.getElementById('security-form');
+        if (securityForm) {
+            securityForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert("Please fill in all password fields!");
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    alert("Passwords don't match!");
+                    return;
+                }
+                
+                alert('Password updated successfully!');
+                console.log('Password change requested', { currentPassword, newPassword });
+                this.reset();
+            });
+        }
+
+        // Log Out All Other Devices Button
+        const logoutOtherDevicesBtn = document.querySelector('button[style*="var(--danger-color)"]');
+        if (logoutOtherDevicesBtn && logoutOtherDevicesBtn.textContent.includes('Log Out All Other Devices')) {
+            logoutOtherDevicesBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to log out all other devices?')) {
+                    alert('All other devices have been logged out successfully!');
+                    console.log('Logged out all other devices');
+                }
+            });
+        }
+
+        // Notifications Form Submission
+        const notificationsForm = document.getElementById('notifications-form');
+        if (notificationsForm) {
+            notificationsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Notification preferences saved!');
+                console.log('Notification preferences updated');
+            });
+        }
+
+        // Privacy Form Submission
+        const privacyForm = document.getElementById('privacy-form');
+        if (privacyForm) {
+            privacyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Privacy settings updated!');
+                console.log('Privacy settings updated');
+            });
+        }
+
+        // Data Download Button
+        const dataDownloadBtn = document.querySelector('button[style*="var(--warning-color)"]');
+        if (dataDownloadBtn && dataDownloadBtn.textContent.includes('Request Data Download')) {
+            dataDownloadBtn.addEventListener('click', function() {
+                alert('Your data download request has been received. We will email you when your data is ready for download.');
+                console.log('Data download requested');
+            });
+        }
+
+        // Account Deletion Button
+        const deleteAccountBtn = document.querySelector('button[style*="var(--danger-color)"]');
+        if (deleteAccountBtn && deleteAccountBtn.textContent === 'Delete Account') {
+            deleteAccountBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to permanently delete your account? This action cannot be undone.')) {
+                    alert('Account deletion request received. We\'re sorry to see you go!');
+                    console.log('Account deletion requested');
+                }
+            });
+        }
+
+        // Billing Section Buttons
+        const cancelSubscriptionBtn = document.querySelector('.current-plan .save-btn[style*="var(--danger-color)"]');
+        if (cancelSubscriptionBtn) {
+            cancelSubscriptionBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.')) {
+                    alert('Your subscription has been canceled. You will retain access until the end of your billing period.');
+                    console.log('Subscription cancellation requested');
+                }
+            });
+        }
+
+        const changePlanBtn = document.querySelector('.current-plan .save-btn[style*="var(--warning-color)"]');
+        if (changePlanBtn) {
+            changePlanBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Redirecting to plan selection page...');
+                console.log('Plan change requested');
+            });
+        }
+
+        const updatePaymentBtn = document.querySelector('button[style*="var(--warning-color)"]');
+        if (updatePaymentBtn && updatePaymentBtn.textContent.includes('Update Payment Method')) {
+            updatePaymentBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Redirecting to payment method update page...');
+                console.log('Payment method update requested');
+            });
+        }
+
+        const removePaymentBtn = document.querySelector('button[style*="var(--danger-color)"]');
+        if (removePaymentBtn && removePaymentBtn.textContent.includes('Remove Payment Method')) {
+            removePaymentBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to remove this payment method?')) {
+                    alert('Payment method removed successfully!');
+                    console.log('Payment method removed');
+                }
+            });
+        }
+
+        // Invoice Download Links
+        const invoiceLinks = document.querySelectorAll('a[href="#"]');
+        invoiceLinks.forEach(link => {
+            if (link.textContent === 'Download') {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Invoice download started!');
+                    console.log('Invoice downloaded');
+                });
+            }
+        });
+
+        // Toggle Switches
+        const toggleSwitches = {
+            '2fa-toggle': '2fa-status',
+            'data-sharing': 'data-sharing-status',
+            'search-visibility': 'search-visibility-status',
+            'location-tracking': 'location-tracking-status'
+        };
+
+        for (const [toggleId, statusId] of Object.entries(toggleSwitches)) {
+            const toggle = document.getElementById(toggleId);
+            const status = document.getElementById(statusId);
+            
+            if (toggle && status) {
+                toggle.addEventListener('change', function() {
+                    const isEnabled = this.checked;
+                    status.textContent = isEnabled ? 'Enabled' : 'Disabled';
+                    status.style.color = isEnabled ? 'var(--success-color)' : 'var(--danger-color)';
+                    console.log(`${toggleId} ${isEnabled ? 'enabled' : 'disabled'}`);
+                });
+            }
+        }
+
+        // Notification Toggles
+        const notificationToggles = [
+            'account-notifications',
+            'product-notifications',
+            'marketing-notifications',
+            'messages-notifications',
+            'reminders-notifications',
+            'mentions-notifications'
+        ];
+
+        notificationToggles.forEach(id => {
+            const toggle = document.getElementById(id);
+            if (toggle) {
+                toggle.addEventListener('change', function() {
+                    console.log(`Notification ${id} ${this.checked ? 'enabled' : 'disabled'}`);
+                });
+            }
+        });
+
+        // Profile Picture Upload Preview
+        const profilePicInput = document.getElementById('profile-pic');
+        const profilePicElement = document.querySelector('.profile-pic');
+        
+        if (profilePicInput && profilePicElement) {
+            profilePicInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profilePicElement.src = e.target.result;
+                        console.log('Profile picture updated');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Privacy Select Dropdowns
+        const privacySelects = document.querySelectorAll('#privacy-form select');
+        privacySelects.forEach(select => {
+            select.addEventListener('change', function() {
+                console.log(`Privacy setting ${this.name || this.id} changed to ${this.value}`);
+            });
+        });
+    });
+</script>
+</body>
+</html>

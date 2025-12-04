@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaShop - Your Ultimate Shopping Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="#"><img src="images/logo-removebg-preview.png" alt="MegaShop Logo"></a>
+                </div>
+                <nav>
+                    <ul id="MenuItems">
+                        <li><a href="home2.html">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="about2.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#cart" class="cart-icon"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+                <div class="menu-icon" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <h1>Give Your Shopping<br>A New Style!</h1>
+                    <p>Success isn't always about greatness. It's about consistency. Consistent <br>hard work gains success. Greatness will come.</p>
+                    <a href="#products" class="btn">Explore Now &#8594;</a>
+                </div>
+                <div class="col-2">
+                    <img src="https://m.media-amazon.com/images/I/514NbeD1G5L._AC_UF1000,1000_QL80_.jpg" alt="Hero Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Categories -->
+    <div class="categories">
+        <div class="small-container">
+            <div class="row">
+                <div class="col-3">
+                    <img src="https://www.shutterstock.com/image-photo/wide-range-tools-department-goods-600nw-2209666121.jpg" alt="Category 1">
+                </div>
+                <div class="col-3">
+                    <img src="https://www.businessofapps.com/wp-content/uploads/2018/07/Pinterest_ads.jpg" alt="Category 2">
+                </div>
+                <div class="col-3">
+                    <img src="https://images.ctfassets.net/2pyx8rwuvz6x/6N2iFhZLQfiW9GB6Tfp0iu/3934e29b9346d5d260dc23283a41dc3e/newsroom-site_luxuryreport_pingrid-1080x567.png?fm=webp&q=85" alt="Category 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="small-container" id="products">
+        <h2 class="title">Featured Products</h2>
+        <div class="row">
+            <div class="col-4">
+                <img src="https://www.roguefab.com/wp-content/uploads/2019/05/RF-Side-Print-Red.jpg" alt="Product 1">
+                <h4>Red Printed T-Shirt</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-to-cart" data-id="1" data-name="Red Printed T-Shirt" data-price="50.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="images/show-removebg-preview.png" alt="Product 2">
+                <h4>Black Running Shoes</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$75.00</p>
+                <button class="add-to-cart" data-id="2" data-name="Black Running Shoes" data-price="75.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="images/sweat-removebg-preview.png" alt="Product 3">
+                <h4>Gray Sweatpants</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>$45.00</p>
+                <button class="add-to-cart" data-id="3" data-name="Gray Sweatpants" data-price="45.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="https://media.istockphoto.com/id/832232904/photo/blank-blue-polo-shirt-front-and-back-view-isolated-white-background-design-polo-shirt-template.jpg?s=612x612&w=0&k=20&c=F77KqnWNQcjpxi7GefutuFMOAGQHjGzbLtb7ydNcz78=" alt="Product 4">
+                <h4>Blue Polo Shirt</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$55.00</p>
+                <button class="add-to-cart" data-id="4" data-name="Blue Polo Shirt" data-price="55.00">Add to Cart</button>
+            </div>
+        </div>
+
+        <h2 class="title">Latest Products</h2>
+        <div class="row">
+            <div class="col-4">
+                <img src="https://norifashion.co.uk/wp-content/uploads/nc/2021/06/57-99.jpg" alt="Product 5">
+                <h4>White Casual Shirt</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$60.00</p>
+                <button class="add-to-cart" data-id="5" data-name="White Casual Shirt" data-price="60.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="https://sir.se/cdn/shop/products/4200-01_Front_3-WEB.jpg?v=1615977316&width=2000" alt="Product 6">
+                <h4>Black Formal Pants</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$70.00</p>
+                <button class="add-to-cart" data-id="6" data-name="Black Formal Pants" data-price="70.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="https://cdn.shopify.com/s/files/1/0721/9897/9877/files/MB131165-1_b4bcf657-f29d-4420-8eb0-a5b95b732e40_1200x.jpg?v=1703004999" alt="Product 7">
+                <h4>Brown Leather Belt</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>$35.00</p>
+                <button class="add-to-cart" data-id="7" data-name="Brown Leather Belt" data-price="35.00">Add to Cart</button>
+            </div>
+            <div class="col-4">
+                <img src="images/shoes-removebg-preview.png" alt="Product 8">
+                <h4>Multicolor Sports Shoes</h4>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>$90.00</p>
+                <button class="add-to-cart" data-id="8" data-name="Multicolor Sports Shoes" data-price="90.00">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offer -->
+    <div class="offer">
+        <div class="small-container">
+            <div class="row">
+                <div class="col-2">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/001/381/216/small_2x/special-offer-sale-banner-with-megaphone-free-vector.jpg" class="offer-img" alt="Special Offer">
+                </div>
+                <div class="col-2">
+                    <p>Exclusively Available on MegaShop</p>
+                    <h1>Smart Band 4</h1>
+                    <small>The Mi Smart Band 4 features a 39.9% larger (than Mi Band 3) AMOLED color full-touch display with adjustable brightness, so everything is clear as can be.</small>
+                    <br>
+                    <a href="#" class="btn">Buy Now &#8594;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial -->
+    <div class="testimonial">
+        <div class="small-container">
+            <h2 class="title">Customer Reviews</h2>
+            <div class="row">
+                <div class="col-3">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc eu nisl.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/sarah-jessica-parker-arrives-to-abcs-good-morning-america-news-photo-1693428769.jpg?crop=1.00xw:0.765xh;0,0&resize=1200:*" alt="User 1">
+                    <h3>Sarah Parker</h3>
+                </div>
+                <div class="col-3">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc eu nisl.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwmtyFVjQ-POroIJDR4LHQiFOUHnLxFMgKog&s" alt="User 2">
+                    <h3>Mike Smith</h3>
+                </div>
+                <div class="col-3">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc eu nisl.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <img src="https://capecoraltech.edu/wp-content/uploads/2016/01/tutor-8-3.jpg" alt="User 3">
+                    <h3>John Doe</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brands -->
+    <div class="brands">
+        <div class="small-container">
+            <div class="row">
+                <div class="col-5">
+                    <img src="https://www.shutterstock.com/image-photo/wide-range-tools-department-goods-600nw-2209666121.jpg" alt="Brand 1">
+                </div>
+                <div class="col-5">
+                    <img src="https://brands.joinstatus.com/hubfs/October%202019/retail%20customers.jpg" alt="Brand 2">
+                </div>
+                <div class="col-5">
+                    <img src="https://smartads.in/resources/assets/uploads/landingpage/sbranding/in-shop-branding.jpg" alt="Brand 3">
+                </div>
+                <div class="col-5">
+                    <img src="https://www.lifewire.com/thmb/zNkhULZYkBbAJR8OCmr8Mrpn5p4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-664646935-5c1da2dc46e0fb00019ebbbb.jpg" alt="Brand 4">
+                </div>
+                <div class="col-5">
+                    <img src="https://content.jdmagicbox.com/v2/comp/manendragarh/r9/9999p7771.7771.231222182114.m7r9/catalogue/the-mobile-cafe-multi-brand-showroom-moharpara-manendragarh-mobile-phone-dealers-z6qx0qasbt.jpg" alt="Brand 5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col-1">
+                    <h3>Download Our App</h3>
+                    <p>Download App for Android and iOS mobile phone.</p>
+                    <div class="app-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/2560px-Download_on_the_App_Store_Badge.svg.png" alt="App Store">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" alt="Play Store">
+                    </div>
+                </div>
+                <div class="footer-col-2">
+                    <img src="images/logo-removebg-preview.png" alt="MegaShop Logo">
+                    <p>Our Purpose Is To Sustainably Make the Pleasure and Benefits of Shopping Accessible to the Many.</p>
+                </div>
+                <div class="footer-col-3">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li>Coupons</li>
+                        <li>Blog Post</li>
+                        <li>Return Policy</li>
+                        <li>Join Affiliate</li>
+                    </ul>
+                </div>
+                <div class="footer-col-4">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li>Facebook</li>
+                        <li>Twitter</li>
+                        <li>Instagram</li>
+                        <li>YouTube</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright 2023 - MegaShop</p>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be displayed here -->
+                <p id="empty-cart-message">Your cart is empty</p>
+            </div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cart-total">0.00</span></h3>
+            </div>
+            <button id="checkout-btn" class="btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="mega.js"></script>
+</body>
+</html>

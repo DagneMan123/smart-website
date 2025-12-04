@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <meta charset="utf-8">
+       <meta http-equiv="X-UA-Compatible" content="IEedge">
+       <meta name="viewport" content="width=device-width,initial-scale=1">
+       <title>Responsive 3D personal portfolio Website using HTML CSS and Javascript | Codehal</title>
+       <link rel="stylesheet" href="style1.css">
+       <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+       <link rel="icon" type="image/x-icon" href="favicon.ico">
+       <meta name="description" content="Dagne Ayidenfu's personal portfolio showcasing skills, projects, and contact information.">
+       <meta name="keywords" content="portfolio, web development, frontend developer, Dagne Ayidenfu">
+       <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
+    </head>
+    <body>
+       
+     <nav class="nav">
+        <ul class="nav-list">
+            <li class="active">
+                <i class='bx bx-home-alt'></i>
+                <span class="tooltip">Home</span>
+            </li>
+            <li>
+                <i class='bx bx-user'></i>
+                <span class="tooltip">About</span>
+            </li>
+            <li>
+                <i class='bx bx-detail' ></i>
+                <span class="tooltip">Resume</span>
+            </li>
+            <li>
+                <i class='bx bx-briefcase' ></i>
+                <span class="tooltip">Portfolio</span>
+            </li>
+            <li>
+                <i class='bx bx-envelope' ></i>
+                <span class="tooltip">Contact</span>
+            </li>
+        </ul>
+     </nav>
+     <div class="container">
+        <div class="box">
+         <section class="section home active">
+            <div class="home-info">
+             <h3>Hello I'm</h3>
+             <h1>Dagne Ayidenfu</h1>
+               <h3>And I'm a <span class="text"></span></h3>
+               <p class="desc"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium ea repellendus facere.<br>
+                 Voluptatibus laudantium ipsam, harum quia fugiat officiis soluta rem eos doloribus adipisci dolor quas quasi perspiciatis animi deleniti.</p>
+                 <div class="btn-sci">
+                   <a href="#"  class="btn">Download CV</a>
+                   <div class="sci">
+                    <a href="#">
+                        <i class='bx bxl-github'></i>
+                        <span class="tooltip">Github</span>
+                    </a>
+                    <a href="#">
+                        <i class='bx bxl-linkedin' ></i>
+                        <span class="tooltip">Linkedin</span>
+                    </a>
+                    <a href="#">
+                        <i id="1" class='bx bxl-twitter' ></i>
+                        <span class="tooltip">Twitter</span>
+                    </a>
+                    <a href="#">
+                        <i id="1" class='bx bxl-youtube'></i>
+                        <span class="tooltip">YouTuber</span>
+                    </a>
+                   </div>
+                 </div>
+            </div>
+            <div class="img-wrapper">
+             <div class="img-box home-img">
+                <img src="images/vv-removebg-preview.png" alt="">
+             </div>
+            </div>
+         </section> 
+         <section class="section about">
+            <div class="img-wrapper">
+                <div class="img-box about-img">
+                   <img src="images/vv-removebg-preview.png" alt="">
+                </div>
+               </div>
+               <div class="about-info">
+                <h2 class="title">About Me</h2>
+                <h3>FullStack Developer!</h3>
+                <p class="desc">Hi, I’m Dagne, a passionate and results-driven software engineer with a love for<br>
+                     building scalable, efficient, and user-centric solutions. <br>
+                     This portfolio is a collection of my projects, skills, and achievements, 
+                     showcasing my journey in the world of software development and my commitment to creating impactful technology.</p>
+                     <a href="#" class="btn">View More</a>
+               </div>
+         </section>
+         <section class="section resume">
+            <h2 class="title">Resume</h2>
+            <div class="tab-box">
+                <div class="tab-list resume-list active">
+                    <h3>Experience</h3>
+                </div>
+                <div class="tab-list resume-list">
+                    <h3>skills</h3>
+                </div>
+                <div class="tab-list resume-list">
+                    <h3>Education</h3>
+                </div>
+            </div>
+            <div class="tab-wrapper">
+                <div class="tab-grid resume-box experience active">
+                    <div class="tab-item resume-item">
+                        <h4>2017 - Present</h4>
+                        <h4>Frontend Developer</h4>
+                        <h4>google</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                            et minima cumque. </p>
+                    </div>
+                    <div class="tab-item resume-item">
+                        <h4>2017 - 2019</h4>
+                        <h4>Full Stack Developer</h4>
+                        <h4>YouTube</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                            et minima cumque. </p>
+                    </div>
+                    <div class="tab-item resume-item">
+                        <h4>2019 -2020 </h4>
+                        <h4>Backend Developer</h4>
+                        <h4>Apple Inc.</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                            et minima cumque.</p>
+                    </div>
+                    <div class="tab-item resume-item">
+                        <h4>2020 - 2021</h4>
+                        <h4>Frontend Developer Intern</h4>
+                        <h4>Amazon.com Inc.</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                            et minima cumque.</p>
+                    </div>
+                    <div class="tab-item resume-item">
+                        <h4>2021 - 2022</h4>
+                        <h4>IU/UX Designer</h4>
+                        <h4>Microsoft Corp.</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                            et minima cumque.</p>
+                    
+                </div>
+            <div class="tab-item resume-item">
+                <h4>2022 - 2023</h4>
+                <h4>Junior Developer</h4>
+                <h4>Chvron Corp.</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                    et minima cumque.</p>
+            </div>
+                </div>
+                <div class="tab-wrapper">
+                    <div class="tab-grid resume-box skills">
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-html5'></i>
+                            <p>HTML5</p>
+                        </div>
+                            <div class="tab-item resume-item">
+                                <i class='bx bxl-css3' ></i>
+                                <p>CSS3</p>
+                            </div>
+                        
+                            <div class="tab-item resume-item">
+                                <i class='bx bxl-javascript' ></i>
+                                <p>Javascript</p>
+                             </div>
+                
+                            <div class="tab-item resume-item">
+                                <i class='bx bxl-react' ></i>
+                             <p>React.js</p>
+                             </div>
+                    
+                            <div class="tab-item resume-item">
+                                <i class='bx bxl-tailwind-css' ></i>
+                            <p>Tailwind.css</p>
+                        </div>
+
+                    <div class="tab-item resume-item">
+                        <i class='bx bxl-bootstrap' ></i>
+                     <p>Bootstrap</p>
+                     </div>
+            
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-angular' ></i>
+                            <p>Angular</p>
+                        </div>
+                        
+                            <div class="tab-item resume-item">
+                                <i class='bx bxl-vuejs' ></i>
+                                <p>Vue.js</p>
+                            </div>
+                        
+                                <div class="tab-item resume-item">
+                                    <i class='bx bxl-nodejs' ></i>
+                                    <p>Node.js</p>
+                                </div>
+                            
+                                    <div class="tab-item resume-item">
+                                        <i class='bx bxl-java' ></i>
+                                        <p>Java</p>
+            </div>
+
+        <div class="tab-item resume-item">
+            <i class='bx bxl-php' ></i>
+         <p>PHP</p>
+         </div>
+        
+        <div class="tab-item resume-item">
+            <i class='bx bxl-python' ></i>
+          <p>Python</p>
+         </div>
+        
+     <div class="tab-item resume-item">
+        <i class='bx bxl-django' ></i>
+    <p>Django</p>
+    </div>
+
+      <div class="tab-item resume-item">
+        <i class='bx bxl-flask' ></i>
+             <p>Flask</p>
+             </div>
+                 
+                <div class="tab-item resume-item">
+                    <i class='bx bxl-mongodb' ></i>
+             <p>MongoDB</p>
+                </div>
+            <div class="tab-item resume-item">
+                <i class='bx bxl-postgresql' ></i>
+             <p>PostgreSQL</p>
+                </div>
+            <div class="tab-item resume-item">
+                <i class='bx bxl-sketch' ></i>
+             <p>Sketch</p>
+            </div>
+             <div class="tab-item resume-item">
+                <i class='bx bxl-figma' ></i>
+              <p>Figma</p>
+                    </div>
+                    </div>
+                    <div class="tab-wrapper">
+                        <div class="tab-grid resume-box education">
+                            <div class="tab-item resume-item">
+                                <h4>2017</h4>
+                                <h4>Programings Course</h4>
+                                <h4>Online Course</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            <div class="tab-item resume-item">
+                                <h4>2022 - 2023</h4>
+                                <h4>Web Development Bootcamp</h4>
+                                <h4>Online Course Platform</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            <div class="tab-item resume-item">
+                                <h4>2020</h4>
+                                <h4>Certified Web Development</h4>
+                                <h4>Online Course</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            <div class="tab-item resume-item">
+                                <h4>2023 - 2024</h4>
+                                <h4>Doctor of Engineering</h4>
+                                <h4>Wollo Universty</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            <div class="tab-item resume-item">
+                                <h4>2024 - 2025</h4>
+                                <h4>Master of Software </h4>
+                                <h4>Wollo Universty</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            <div class="tab-item resume-item">
+                                <h4>2025 - 2026</h4>
+                                <h4>Bachelor of Data Science </h4>
+                                <h4>Wollo Universty</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem 
+                                    et minima cumque.</p>
+                            </div>
+                            
+
+                        </div>
+            </div>
+         </section>
+         <section class="section portfolio">
+            <h2 class="title">Portfolio</h2>
+            <div class="tab-box">
+                <div class="tab-list portfolio-list active">
+                    <h3>My Work</h3>
+                </div>
+                <div class="tab-list portfolio-list">
+                    <h3>My Service</h3>
+                </div>
+            </div>
+            <div class="tab-wrapper">
+                <div class="tab-grid portfolio-box work active">
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://risingmax.com/wp-content/uploads/2023/11/1700722861655ef8ad602d7.jpeg" alt="">
+                        </div>
+                        <div class="work-info">
+                            <h4>Frontend Project</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>HTML5, CSS3, Javascript</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="19.html">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">preview</span>
+                                </a>
+                                <a href="20.html">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://img.freepik.com/free-photo/programmer-night_23-2151948231.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+                        </div>
+                        <div class="work-info">
+                            <h4>Full Stack Project</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>Next.js, Tailwind.css, Node.js</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="login.html">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">Preview</span>
+                                </a>
+                                <a href="food ordering.html">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://c8.alamy.com/comp/2GF3FN2/smart-house-system-programming-software-engineering-development-of-building-construction-communication-electricity-design-in-cad-programs-of-smart-2GF3FN2.jpg">
+                        </div>
+                        <div class="work-info">
+                            <h4>Frontend Project</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>React.js,  Tailwind.css</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="#">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">Preview</span>
+                                </a>
+                                <a href="#">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://media.gettyimages.com/id/2113148403/photo/networking-computer-network-data-server-concept-abstract-glowing-network-servers-with-3d.jpg?s=612x612&w=gi&k=20&c=Et486lj0bxJR9vSISZDbAEZrYa5gxRXiqu3wMaZY9-k=" alt="">
+                        </div>
+                        <div class="work-info">
+                            <h4>Frontend Project</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>HTML5,  Bootstrap, Javascript</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="index.html">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">Preview</span>
+                                </a>
+                                <a href="#">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                        
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://img.freepik.com/premium-vector/word-cloud-background-concept-software-engineering-computer-programming-system-cloud-technology-development-application-management-vector-illustration_616200-4825.jpg" alt="">
+                        </div>
+                        <div class="work-info">
+                            <h4>Frontend Project</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>Next.js,  Tailwind.css</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="#">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">Preview</span>
+                                </a>
+                                <a href="#">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="work-img">
+                            <img src="https://neurosys.com/wp-content/webp-express/webp-images/uploads/2023/01/trends-software-development.png.webp" alt="">
+                        </div>
+                        <div class="work-info">
+                            <h4>Full StackProject</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem.</p>
+                            <div class="tech-usrd">
+                                <p>React.js,  Tailwind.css, Node.js</p>
+                            </div>
+                            <div class="portfolio-icon work-icon">
+                                <a href="#">
+                                    <i class='bx bx-left-arrow-alt'></i>
+                                    <span class="tooltip">Preview</span>
+                                </a>
+                                <a href="#">
+                                    <i class='bx bxl-github' ></i>
+                                    <span class="tooltip">Github REpository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-grid portfolio-box service">
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bx-code-alt icon'></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>Web Development</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bx-palette icon' ></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>Graphic Design</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bxs-paint icon' ></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>UI/UX Design</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bx-signal-5 icon' ></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>SEO</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bx-slideshow icon' ></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>Video Editing</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                    <div class="tab-item portfolio-item">
+                        <div class="portfolio-icon service-icon">
+                            <i class='bx bx-camera icon' ></i>
+                            <a href="#"><i class='bx bx-left-arrow-alt' ></i></a>
+                        </div>
+                        <h4>Photography</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Incidunt porro reprehenderit voluptatem
+                            et debitis dolorem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+         </section>
+         <section class="section contact active">
+            <h2 class="title">Contact Me</h2>
+            <div class="contact-wrapper">
+                <form action="" class="contact-form">
+                    <h3>Let's Work Together!</h3>
+                    <div class="field-box">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="text" placeholder="Phone Number" required>
+                        <input type="text" placeholder="Email Subject" required>
+                        <textarea name="" id="" placeholder="My message " required></textarea>
+                    </div>
+                    <div class="contact-btn">
+                        <button type="submit" class="btn"> Send Message</button>
+                    </div>
+                </form>
+            </div>
+         </section>
+        </div>
+     </div>
+     <script src="sss.js"></script>
+ 
+    </body>
+</html>

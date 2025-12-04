@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decor Ideas - HomeStyle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #faf7f2;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .decor-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #8e7d5b 0%, #c4b282 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .decor-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .decor-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation */
+        .decor-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-link {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #5c4c3e;
+            font-weight: 500;
+            border-radius: 25px;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: #8e7d5b;
+            color: white;
+        }
+        
+        /* Inspiration Grid */
+        .inspiration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .inspiration-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        
+        .inspiration-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .inspiration-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+        
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+        }
+        
+        .card-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .card-content {
+            padding: 22px;
+        }
+        
+        .card-content p {
+            color: #7a6d5c;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .card-tag {
+            background: #f5f2eb;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #5c4c3e;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .card-btn {
+            flex-grow: 1;
+            background: #8e7d5b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .card-btn.outline {
+            background: transparent;
+            border: 1px solid #8e7d5b;
+            color: #8e7d5b;
+        }
+        
+        .card-btn:hover {
+            background: #7a6b4d;
+        }
+        
+        .card-btn.outline:hover {
+            background: #f5f2eb;
+        }
+        
+        /* Style Guide Section */
+        .style-guide {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .style-guide h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #5c4c3e;
+            text-align: center;
+        }
+        
+        .style-categories {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .style-category {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .style-image {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .style-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .style-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #5c4c3e;
+        }
+        
+        .style-category p {
+            color: #7a6d5c;
+            margin-bottom: 15px;
+        }
+        
+        /* DIY Section */
+        .diy-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .diy-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #5c4c3e;
+            text-align: center;
+        }
+        
+        .diy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .diy-card {
+            background: #f9f7f2;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .diy-image {
+            height: 180px;
+        }
+        
+        .diy-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .diy-content {
+            padding: 20px;
+        }
+        
+        .diy-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #5c4c3e;
+        }
+        
+        .diy-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #a99e8b;
+        }
+        
+        .diy-content p {
+            color: #7a6d5c;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .gallery-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #5c4c3e;
+            text-align: center;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 76, 62, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #8e7d5b 0%, #c4b282 100%);
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-btn {
+            background: white;
+            color: #8e7d5b;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .cta-btn:hover {
+            background: #f5f2eb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .style-categories {
+                flex-direction: column;
+            }
+            
+            .style-category {
+                width: 100%;
+            }
+            
+            .decor-nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav-link {
+                margin-bottom: 10px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .inspiration-grid, .diy-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .decor-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .decor-header {
+                padding: 20px;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .style-guide, .diy-section, .gallery-section {
+                padding: 25px;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="decor-header">
+            <h1>Home Decor Inspiration</h1>
+            <p>Discover beautiful ideas to transform your space with our curated collection of decor inspiration</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="decor-nav">
+            <a href="#" class="nav-link active">All Ideas</a>
+            <a href="#" class="nav-link">Living Room</a>
+            <a href="#" class="nav-link">Bedroom</a>
+            <a href="#" class="nav-link">Kitchen & Dining</a>
+            <a href="#" class="nav-link">Outdoor</a>
+            <a href="#" class="nav-link">Small Spaces</a>
+        </nav>
+
+        <!-- Inspiration Grid -->
+        <div class="inspiration-grid">
+            <!-- Idea 1 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Cozy Living Room">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Cozy Modern Living</h3>
+                            <p>Warm neutrals with textured accents</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Create a welcoming living space with plush textiles, warm wood tones, and strategic lighting. Perfect for relaxing evenings.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Living Room</span>
+                        <span class="card-tag">Modern</span>
+                        <span class="card-tag">Neutral</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idea 2 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Minimalist Bedroom">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Minimalist Retreat</h3>
+                            <p>Serene and clutter-free</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Transform your bedroom into a peaceful sanctuary with clean lines, muted colors, and functional storage solutions.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Bedroom</span>
+                        <span class="card-tag">Minimalist</span>
+                        <span class="card-tag">Calming</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idea 3 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://images.pexels.com/photos/3932930/pexels-photo-3932930.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Bohemian Dining">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Bohemian Dining</h3>
+                            <p>Eclectic and vibrant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Mix patterns, textures, and global influences for a dining space that's full of personality and warmth.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Dining</span>
+                        <span class="card-tag">Bohemian</span>
+                        <span class="card-tag">Colorful</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idea 4 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://images.pexels.com/photos/5824485/pexels-photo-5824485.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Home Office">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Productive Home Office</h3>
+                            <p>Functional and inspiring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Create a workspace that boosts productivity with ergonomic furniture, ample storage, and personal touches.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Office</span>
+                        <span class="card-tag">Functional</span>
+                        <span class="card-tag">Modern</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idea 5 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://dlczb9lfz9r73.cloudfront.net/wp-content/uploads/2023/04/29184419/backyard-oasis-AdobeStock_299202593-scaled.jpeg" alt="Outdoor Oasis">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Outdoor Oasis</h3>
+                            <p>Relaxing backyard retreat</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Transform your outdoor space into a comfortable extension of your home with weather-resistant furniture and ambient lighting.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Outdoor</span>
+                        <span class="card-tag">Relaxing</span>
+                        <span class="card-tag">Entertaining</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idea 6 -->
+            <div class="inspiration-card">
+                <div class="card-image">
+                    <img src="https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Scandinavian Kitchen">
+                    <div class="card-overlay">
+                        <div>
+                            <h3>Scandinavian Kitchen</h3>
+                            <p>Light, bright and functional</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Embrace the Scandinavian design philosophy with clean lines, natural materials, and a light color palette.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Kitchen</span>
+                        <span class="card-tag">Scandinavian</span>
+                        <span class="card-tag">Minimalist</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn"><i class="fas fa-shopping-cart"></i> Shop This Look</button>
+                        <button class="card-btn outline"><i class="fas fa-bookmark"></i> Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Style Guide Section -->
+        <div class="style-guide">
+            <h2>Find Your Decor Style</h2>
+            <div class="style-categories">
+                <div class="style-category">
+                    <div class="style-image">
+                        <img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Modern Style">
+                    </div>
+                    <h3>Modern</h3>
+                    <p>Clean lines, minimal ornamentation, and functional furniture</p>
+                    <button class="card-btn outline">Explore Modern</button>
+                </div>
+                
+                <div class="style-category">
+                    <div class="style-image">
+                        <img src="https://www.thespruce.com/thmb/s98KoD3CMPMURewTeXz5_b7Zc9Q=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/decorators-guide-to-bohemian-style-1977570_hero3265-d12ad5e481774445b581803ff78bb15a.jpg" alt="Bohemian Style">
+                    </div>
+                    <h3>Bohemian</h3>
+                    <p>Eclectic mixes, vibrant colors, and global influences</p>
+                    <button class="card-btn outline">Explore Bohemian</button>
+                </div>
+                
+                <div class="style-category">
+                    <div class="style-image">
+                        <img src="https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Industrial Style">
+                    </div>
+                    <h3>Industrial</h3>
+                    <p>Raw materials, exposed structures, and utilitarian feel</p>
+                    <button class="card-btn outline">Explore Industrial</button>
+                </div>
+
+                <div class="style-category">
+                    <div class="style-image">
+                        <img src="https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Coastal Style">
+                    </div>
+                    <h3>Coastal</h3>
+                    <p>Light, airy spaces with nautical elements and beachy vibes</p>
+                    <button class="card-btn outline">Explore Coastal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIY Section -->
+        <div class="diy-section">
+            <h2>DIY Decor Projects</h2>
+            <div class="diy-grid">
+                <div class="diy-card">
+                    <div class="diy-image">
+                        <img src="https://sugarandcloth.com/wp-content/uploads/2023/08/DIY-Plant-Stand-Ideas-1-640x982.png" alt="DIY Plant Hanger">
+                    </div>
+                    <div class="diy-content">
+                        <h3>Macrame Plant Hanger</h3>
+                        <div class="diy-meta">
+                            <span><i class="fas fa-clock"></i> 2 hours</span>
+                            <span><i class="fas fa-tachometer-alt"></i> Beginner</span>
+                        </div>
+                        <p>Create a beautiful bohemian plant hanger with just a few supplies.</p>
+                        <button class="card-btn">View Tutorial</button>
+                    </div>
+                </div>
+                
+                <div class="diy-card">
+                    <div class="diy-image">
+                        <img src="https://images.pexels.com/photos/6028378/pexels-photo-6028378.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="DIY Candle Holders">
+                    </div>
+                    <div class="diy-content">
+                        <h3>Custom Candle Holders</h3>
+                        <div class="diy-meta">
+                            <span><i class="fas fa-clock"></i> 1 hour</span>
+                            <span><i class="fas fa-tachometer-alt"></i> Easy</span>
+                        </div>
+                        <p>Transform simple glass vessels into elegant candle holders.</p>
+                        <button class="card-btn">View Tutorial</button>
+                    </div>
+                </div>
+                
+                <div class="diy-card">
+                    <div class="diy-image">
+                        <img src="https://www.shutterstock.com/image-vector/mountain-japanese-style-luxury-background-600nw-2450263751.jpg" alt="DIY Wall Art">
+                    </div>
+                    <div class="diy-content">
+                        <h3>Abstract Wall Art</h3>
+                        <div class="diy-meta">
+                            <span><i class="fas fa-clock"></i> 3 hours</span>
+                            <span><i class="fas fa-tachometer-alt"></i> Intermediate</span>
+                        </div>
+                        <p>Create custom abstract artwork to personalize your space.</p>
+                        <button class="card-btn">View Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="diy-card">
+                    <div class="diy-image">
+                        <img src="https://cdn.mos.cms.futurecdn.net/iTUdgE93ZkB4NiTzYmV6YV.jpg" alt="DIY Shelving">
+                    </div>
+                    <div class="diy-content">
+                        <h3>Floating Shelves</h3>
+                        <div class="diy-meta">
+                            <span><i class="fas fa-clock"></i> 4 hours</span>
+                            <span><i class="fas fa-tachometer-alt"></i> Intermediate</span>
+                        </div>
+                        <p>Build your own floating shelves for a custom storage solution.</p>
+                        <button class="card-btn">View Tutorial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <h2>Decor Inspiration Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Living Room">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1454806/pexels-photo-1454806.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Bedroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Dining Room">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Kitchen">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1187079/pexels-photo-1187079.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Bathroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/534151/pexels-photo-534151.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Workspace">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/7031607/pexels-photo-7031607.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Outdoor Space">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/6636379/pexels-photo-6636379.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Patio">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/7031607/pexels-photo-7031607.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Balcony">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/5824906/pexels-photo-5824906.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Reading Nook">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/entryway-lead-1536337848.jpg?crop=0.888888888888889xw:1xh;center,top&resize=1200:*" alt="Entryway">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/7031407/pexels-photo-7031407.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Kids Room">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Browse our collection of furniture and decor to bring your design vision to life</p>
+            <button class="cta-btn">Shop All Products</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation filtering
+        const navLinks = document.querySelectorAll('.nav-link');
+        const inspirationCards = document.querySelectorAll('.inspiration-card');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Get filter category
+                const filter = this.textContent.trim();
+                
+                // Filter cards
+                inspirationCards.forEach(card => {
+                    if (filter === 'All Ideas') {
+                        card.style.display = 'block';
+                    } else {
+                        const tags = card.querySelectorAll('.card-tag');
+                        let hasMatch = false;
+                        
+                        tags.forEach(tag => {
+                            if (tag.textContent === filter) {
+                                hasMatch = true;
+                            }
+                        });
+                        
+                        card.style.display = hasMatch ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+        
+        // Shop buttons functionality
+        const shopButtons = document.querySelectorAll('.card-btn:not(.outline)');
+        shopButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Redirecting to product collection...');
+                // In a real implementation, this would link to product pages
+            });
+        });
+        
+        // Save buttons functionality
+        const saveButtons = document.querySelectorAll('.card-btn.outline');
+        saveButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-bookmark')) {
+                    icon.classList.remove('fa-bookmark');
+                    icon.classList.add('fa-check');
+                    this.innerHTML = '<i class="fas fa-check"></i> Saved';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-bookmark"></i> Save';
+                    }, 2000);
+                }
+            });
+        });
+
+        // Gallery item click
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                alert('Opening image in lightbox view...');
+                // In a real implementation, this would open a lightbox
+            });
+        });
+    </script>
+</body>
+</html>

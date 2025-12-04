@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tado list</title>
+        </head>
+        <body>
+           <p>Tado list</p>
+           <input placeholder="Tado name" class="js-name-input">
+           <button onclick="addTado();">Add</button>
+        </body> 
+           <script>
+            const tadoList = [];
+            function addTado(){
+                const inputElement = document.querySelector('.js-name-input');
+                const name = inputElement.value;
+                tadoList.push(name);
+                console.log(tadoList);
+                inputElement.value = '';
+            }
+           
+    </script>
+</html>

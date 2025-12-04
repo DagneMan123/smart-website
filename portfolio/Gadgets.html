@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGadgets | Latest Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .gadgets-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gadgets-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .gadgets-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Filters */
+        .filters-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .filter-btn:hover {
+            background: #e0e7ff;
+        }
+        
+        .filter-btn.active {
+            background: #4f46e5;
+            color: white;
+        }
+        
+        .price-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .price-range {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            outline: none;
+            border-radius: 5px;
+        }
+        
+        .price-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+        }
+        
+        .price-value {
+            font-weight: 600;
+            color: #4f46e5;
+        }
+        
+        /* Products Grid */
+        .gadgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .gadget-item {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gadget-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gadget-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .gadget-image img {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .gadget-item:hover .gadget-image img {
+            transform: scale(1.05);
+        }
+        
+        .gadget-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .gadget-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gadget-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+        
+        .gadget-info .description {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .gadget-info .price {
+            color: #4f46e5;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .gadget-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        
+        .gadget-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .gadget-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-details {
+            flex-grow: 1;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .view-details:hover {
+            background: #4338ca;
+        }
+        
+        .wishlist-btn {
+            width: 40px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wishlist-btn:hover {
+            background: #e5e7eb;
+            color: #ef4444;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            animation: modalOpen 0.4s;
+        }
+        
+        @keyframes modalOpen {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #fff;
+            background-color: #ef4444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        
+        .close-modal:hover {
+            background: #dc2626;
+        }
+        
+        .gadget-details {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .gadget-gallery {
+            flex: 1;
+            min-width: 300px;
+            background: #f9fafb;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gadget-gallery img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        
+        .gallery-thumbs img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            padding: 5px;
+            background: white;
+        }
+        
+        .gallery-thumbs img.active {
+            border-color: #4f46e5;
+        }
+        
+        .gadget-info-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .gadget-info-details h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+        
+        .gadget-info-details .price {
+            font-size: 1.5rem;
+            color: #4f46e5;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .gadget-info-details .description {
+            margin-bottom: 20px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .product-specs {
+            margin-bottom: 20px;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .spec-label {
+            width: 120px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #6b7280;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .quantity-selector h4 {
+            margin-right: 15px;
+            color: #374151;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background: #f1f5f9;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #e0e7ff;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 35px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+        }
+        
+        .add-to-cart {
+            background-color: #4f46e5;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #4338ca;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gadget-details {
+                flex-direction: column;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gadgets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gadget-actions {
+                flex-direction: column;
+            }
+            
+            .view-details, .wishlist-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="gadgets-header">
+            <h1>Tech Gadgets Store</h1>
+            <p>Discover the latest electronics and tech gadgets with cutting-edge technology</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-container">
+            <div class="filters">
+                <div class="filter-group">
+                    <h3>Categories</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All</button>
+                        <button class="filter-btn" data-filter="smartphone"><i class="fas fa-mobile-alt"></i> Phones</button>
+                        <button class="filter-btn" data-filter="laptop"><i class="fas fa-laptop"></i> Laptops</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Brands</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-filter="apple"><i class="fab fa-apple"></i> Apple</button>
+                        <button class="filter-btn" data-filter="samsung"><i class="fas fa-mobile-alt"></i> Samsung</button>
+                        <button class="filter-btn" data-filter="sony"><i class="fas fa-tv"></i> Sony</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="price-filter">
+                        <input type="range" min="0" max="2000" value="1000" class="price-range" id="price-range">
+                        <div class="price-value">Up to: $<span id="price-value">1000</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="gadgets-grid">
+            <!-- Product 1 -->
+            <div class="gadget-item" data-category="smartphone apple" data-price="999">
+                <div class="gadget-image">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-family-hero?wid=940&hei=1112&fmt=png-alpha&.v=1631220221000" alt="iPhone 13 Pro">
+                    <div class="gadget-tag">New</div>
+                </div>
+                <div class="gadget-info">
+                    <h3>iPhone 13 Pro</h3>
+                    <div class="description">The most advanced iPhone with Pro camera system, A15 Bionic chip, and Super Retina XDR display.</div>
+                    <div class="price">$999.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 128GB</span>
+                        <span><i class="fas fa-star"></i> 4.8 (256)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="1"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="gadget-item" data-category="laptop apple" data-price="1299">
+                <div class="gadget-image">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-space-gray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1633027804000" alt="MacBook Air">
+                </div>
+                <div class="gadget-info">
+                    <h3>MacBook Air M1</h3>
+                    <div class="description">The incredibly thin and light MacBook Air with M1 chip delivers amazing performance and battery life.</div>
+                    <div class="price">$1,299.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 256GB SSD</span>
+                        <span><i class="fas fa-star"></i> 4.7 (189)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="2"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="gadget-item" data-category="smartphone samsung" data-price="799">
+                <div class="gadget-image">
+                    <img src="https://i.ytimg.com/vi/E0NeyKu-XIk/maxresdefault.jpg" alt="Samsung Galaxy S22">
+                    <div class="gadget-tag">Popular</div>
+                </div>
+                <div class="gadget-info">
+                    <h3>Samsung Galaxy S22</h3>
+                    <div class="description">The epic standard with a built-in S Pen, Nightography camera and the fastest chip ever in a Galaxy.</div>
+                    <div class="price">$799.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 256GB</span>
+                        <span><i class="fas fa-star"></i> 4.6 (312)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="3"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="gadget-item" data-category="laptop sony" data-price="1499">
+                <div class="gadget-image">
+                    <img src="https://assets.techrepublic.com/uploads/2009/10/vaio-x-press-2_x_gold_-_hero_lg-rm-eng.jpg" alt="Sony VAIO Laptop">
+                </div>
+                <div class="gadget-info">
+                    <h3>Sony VAIO Pro</h3>
+                    <div class="description">Ultra-lightweight laptop with carbon fiber body, high-resolution display, and exceptional performance.</div>
+                    <div class="price">$1,499.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 512GB SSD</span>
+                        <span><i class="fas fa-star"></i> 4.5 (147)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="4"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="gadget-item" data-category="smartphone apple" data-price="699">
+                <div class="gadget-image">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-red-select-202203?wid=940&hei=1112&fmt=png-alpha&.v=1644981905452" alt="iPhone SE">
+                    <div class="gadget-tag">Sale</div>
+                </div>
+                <div class="gadget-info">
+                    <h3>iPhone SE</h3>
+                    <div class="description">iPhone SE packs powerful features into a 4.7-inch design, with Touch ID, advanced camera system, and A15 Bionic.</div>
+                    <div class="price">$699.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 64GB</span>
+                        <span><i class="fas fa-star"></i> 4.4 (198)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="5"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="gadget-item" data-category="smartphone samsung" data-price="1199">
+                <div class="gadget-image">
+                    <img src="https://www.sammobile.com/wp-content/uploads/2024/07/Galaxy-Z-Fold-6-colors.jpg" alt="Samsung Z Fold">
+                    <div class="gadget-tag">New</div>
+                </div>
+                <div class="gadget-info">
+                    <h3>Samsung Z Fold 4</h3>
+                    <div class="description">The ultimate foldable smartphone that transforms from phone to tablet with a large flexible display.</div>
+                    <div class="price">$1,199.00</div>
+                    <div class="gadget-meta">
+                        <span><i class="fas fa-memory"></i> 512GB</span>
+                        <span><i class="fas fa-star"></i> 4.7 (103)</span>
+                    </div>
+                    <div class="gadget-actions">
+                        <button class="view-details" data-id="6"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="gadget-details">
+                <div class="gadget-gallery">
+                    <img src="" alt="" id="modal-image">
+                    <div class="gallery-thumbs">
+                        <img src="" alt="Thumb 1" class="active">
+                        <img src="" alt="Thumb 2">
+                        <img src="" alt="Thumb 3">
+                    </div>
+                </div>
+                <div class="gadget-info-details">
+                    <h2 id="modal-title"></h2>
+                    <div class="price" id="modal-price"></div>
+                    <div class="description" id="modal-description"></div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Brand:</div>
+                            <div class="spec-value" id="modal-brand"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Model:</div>
+                            <div class="spec-value" id="modal-model"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Storage:</div>
+                            <div class="spec-value" id="modal-storage"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Display:</div>
+                            <div class="spec-value" id="modal-display"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Camera:</div>
+                            <div class="spec-value" id="modal-camera"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Battery:</div>
+                            <div class="spec-value" id="modal-battery"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">OS:</div>
+                            <div class="spec-value" id="modal-os"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <h4>Quantity:</h4>
+                        <button class="quantity-btn" id="quantity-minus">-</button>
+                        <input type="text" class="quantity-input" value="1" id="quantity">
+                        <button class="quantity-btn" id="quantity-plus">+</button>
+                    </div>
+                    
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = {
+            1: {
+                title: "iPhone 13 Pro",
+                price: "$999.00",
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-family-hero?wid=940&hei=1112&fmt=png-alpha&.v=1631220221000",
+                description: "The most advanced iPhone with Pro camera system, A15 Bionic chip, and Super Retina XDR display with ProMotion.",
+                brand: "Apple",
+                model: "iPhone 13 Pro",
+                storage: "128GB, 256GB, 512GB, 1TB",
+                display: "6.1-inch Super Retina XDR display with ProMotion",
+                camera: "Pro 12MP camera system: Telephoto, Wide, and Ultra Wide cameras",
+                battery: "Up to 22 hours video playback",
+                os: "iOS 15",
+                images: [
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-family-hero?wid=940&hei=1112&fmt=png-alpha&.v=1631220221000",
+                    "https://www.digitaltrends.com/wp-content/uploads/2021/09/iphone-13-pro-review-dan-baker-35.jpg?p=1",
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-max-blue-select?wid=940&hei=1112&fmt=png-alpha&.v=1631652956000"
+                ]
+            },
+            2: {
+                title: "MacBook Air M1",
+                price: "$1,299.00",
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-space-gray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1633027804000",
+                description: "The incredibly thin and light MacBook Air with M1 chip delivers amazing performance and battery life.",
+                brand: "Apple",
+                model: "MacBook Air",
+                storage: "256GB SSD, 512GB SSD",
+                display: "13.3-inch Retina display with True Tone",
+                camera: "720p FaceTime HD camera",
+                battery: "Up to 15 hours wireless web, Up to 18 hours Apple TV app movie playback",
+                os: "macOS Monterey",
+                images: [
+                    "https://cdn.gadgetbytenepal.com/wp-content/uploads/2023/12/Macbook-Air-M1-in-2024-Review.jpg",
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-gold-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1633027804000",
+                    "https://cdn.gadgetbytenepal.com/wp-content/uploads/2023/12/Macbook-Air-M1-Design.jpg"
+                ]
+            },
+            3: {
+                title: "Samsung Galaxy S22",
+                price: "$799.00",
+                image: "https://images.samsung.com/is/image/samsung/assets/uk/smartphones/galaxy-s22-ultra/images/galaxy-s22-ultra_shared_default_kv.png",
+                description: "The epic standard with a built-in S Pen, Nightography camera and the fastest chip ever in a Galaxy.",
+                brand: "Samsung",
+                model: "Galaxy S22",
+                storage: "128GB, 256GB",
+                display: "6.8-inch Dynamic AMOLED 2X Display",
+                camera: "108MP Wide-angle Camera + 12MP Ultra Wide + 10MP Telephoto + 10MP Telephoto",
+                battery: "5000mAh (typical)",
+                os: "Android 12 with One UI 4.1",
+                images: [
+                    "https://i5.walmartimages.com/seo/Pre-Owned-Samsung-Galaxy-S22-Ultra-5G-SM-S908U1-128GB-Bronze-US-Model-Factory-Unlocked-Cell-Phone-Very-Refurbished-Good_0b4b7166-2688-4e0c-954d-539d5ea29ad9.5946110fe2a2c21cda0b256e2969a555.jpeg",
+                    "https://covermy.co.uk/wp-content/uploads/2022/02/B0-02-group-kv-basic-configurator-MB-720x540-copy.jpg",
+                    "https://www.digitaltrends.com/wp-content/uploads/2022/02/galaxy-s22-and-s22-plus-back-side-by-side.jpg?fit=2000%2C1333&p=1"
+                ]
+            },
+            4: {
+                title: "Sony VAIO Pro",
+                price: "$1,499.00",
+                image: "https://www.sony.com.hk/image/716d5b9c9c9b9e6c0d7d7c7d7c7d7c7d?fmt=pjpeg&wid=330&bgcolor=FFFFFF&bgc=FFFFFF",
+                description: "Ultra-lightweight laptop with carbon fiber body, high-resolution display, and exceptional performance.",
+                brand: "Sony",
+                model: "VAIO Pro 13",
+                storage: "512GB SSD",
+                display: "13.3-inch Full HD (1920 x 1080) TRILUMINOS Display",
+                camera: "HD Webcam (1280 x 720)",
+                battery: "Up to 7 hours of battery life",
+                os: "Windows 11 Pro",
+                images: [
+                    "https://www.thessdreview.com/wp-content/uploads/2013/09/Vaio-Screen-Angle.jpg",
+                    "https://maytinhnhapkhau.com.vn/wp-content/uploads/2019/03/w10_bf4f83f8afec474499fb4a7a8c2cbfdd.jpg",
+                    "https://i.pcmag.com/imagery/reviews/01FNGkRyu2eabD8CaV1kT8M-4..v1569472070.jpg"
+                ]
+            },
+            5: {
+                title: "iPhone SE",
+                price: "$699.00",
+                image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-red-select-202203?wid=940&hei=1112&fmt=png-alpha&.v=1644981905452",
+                description: "iPhone SE packs powerful features into a 4.7-inch design, with Touch ID, advanced camera system, and A15 Bionic.",
+                brand: "Apple",
+                model: "iPhone SE (3rd generation)",
+                storage: "64GB, 128GB, 256GB",
+                display: "4.7-inch Retina HD display",
+                camera: "12MP Wide camera",
+                battery: "Up to 15 hours video playback",
+                os: "iOS 15",
+                images: [
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-red-select-202203?wid=940&hei=1112&fmt=png-alpha&.v=1644981905452",
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-midnight-select-202203?wid=940&hei=1112&fmt=png-alpha&.v=1644981905452",
+                    "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-starlight-select-202203?wid=940&hei=1112&fmt=png-alpha&.v=1644981905452"
+                ]
+            },
+            6: {
+                title: "Samsung Z Fold 4",
+                price: "$1,199.00",
+                image: "https://images.samsung.com/is/image/samsung/assets/uk/smartphones/galaxy-z-fold4/images/galaxy-z-fold4_shared_default_kv.png",
+                description: "The ultimate foldable smartphone that transforms from phone to tablet with a large flexible display.",
+                brand: "Samsung",
+                model: "Galaxy Z Fold 4",
+                storage: "256GB, 512GB, 1TB",
+                display: "7.6-inch Dynamic AMOLED 2X Infinity Flex Display (inner), 6.2-inch HD+ Dynamic AMOLED 2X Display (outer)",
+                camera: "50MP Wide-angle Camera + 12MP Ultra Wide + 10MP Telephoto",
+                battery: "4400mAh (typical)",
+                os: "Android 12L with One UI 4.1.1",
+                images: [
+                    "https://cdn.mos.cms.futurecdn.net/CxvaKj8EcZtahMvG37GnbX.jpg",
+                    "https://www.androidauthority.com/wp-content/uploads/2025/07/Samsung-Galaxy-Z-Fold-7-in-Blue-Shadow-and-Silver-Shadow-next-to-Galaxy-Z-Flip-7.jpg",
+                    "https://9to5google.com/wp-content/uploads/sites/4/2022/08/galaxy-z-fold-4-beige-2.jpg?quality=82&strip=all"
+                ]
+            }
+        };
+
+        // DOM Elements
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const gadgetItems = document.querySelectorAll('.gadget-item');
+        const modal = document.getElementById('product-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const viewDetailsButtons = document.querySelectorAll('.view-details');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDescription = document.getElementById('modal-description');
+        const modalBrand = document.getElementById('modal-brand');
+        const modalModel = document.getElementById('modal-model');
+        const modalStorage = document.getElementById('modal-storage');
+        const modalDisplay = document.getElementById('modal-display');
+        const modalCamera = document.getElementById('modal-camera');
+        const modalBattery = document.getElementById('modal-battery');
+        const modalOs = document.getElementById('modal-os');
+        const quantityInput = document.getElementById('quantity');
+        const quantityMinus = document.getElementById('quantity-minus');
+        const quantityPlus = document.getElementById('quantity-plus');
+        const addToCartButton = document.querySelector('.add-to-cart');
+        const thumbImages = document.querySelectorAll('.gallery-thumbs img');
+        const priceRange = document.getElementById('price-range');
+        const priceValue = document.getElementById('price-value');
+
+        // Price range filter
+        priceRange.addEventListener('input', function() {
+            priceValue.textContent = this.value;
+            filterProducts();
+        });
+
+        // Filter functionality
+        function filterProducts() {
+            const activeFilters = {
+                category: document.querySelector('.filter-group:nth-child(1) .filter-btn.active')?.dataset.filter,
+                brand: document.querySelector('.filter-group:nth-child(2) .filter-btn.active')?.dataset.filter,
+                price: parseInt(priceRange.value)
+            };
+            
+            gadgetItems.forEach(item => {
+                const category = item.dataset.category;
+                const price = parseInt(item.dataset.price);
+                
+                const categoryMatch = !activeFilters.category || activeFilters.category === 'all' || category.includes(activeFilters.category);
+                const brandMatch = !activeFilters.brand || category.includes(activeFilters.brand);
+                const priceMatch = price <= activeFilters.price;
+                
+                if (categoryMatch && brandMatch && priceMatch) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons in the same group
+                const parent = this.closest('.filter-options');
+                parent.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                filterProducts();
+            });
+        });
+
+        // Modal functionality
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const product = products[productId];
+                
+                // Set main product image
+                modalImage.src = product.images[0];
+                modalImage.alt = product.title;
+                
+                // Set thumbnails
+                thumbImages.forEach((thumb, index) => {
+                    if (product.images[index]) {
+                        thumb.src = product.images[index];
+                        thumb.style.display = 'block';
+                    } else {
+                        thumb.style.display = 'none';
+                    }
+                });
+                
+                // Reset first thumbnail as active
+                thumbImages.forEach(thumb => thumb.classList.remove('active'));
+                thumbImages[0].classList.add('active');
+                
+                // Set product info
+                modalTitle.textContent = product.title;
+                modalPrice.textContent = product.price;
+                modalDescription.textContent = product.description;
+                modalBrand.textContent = product.brand;
+                modalModel.textContent = product.model;
+                modalStorage.textContent = product.storage;
+                modalDisplay.textContent = product.display;
+                modalCamera.textContent = product.camera;
+                modalBattery.textContent = product.battery;
+                modalOs.textContent = product.os;
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Thumbnail click functionality
+        thumbImages.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbs
+                thumbImages.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked thumb
+                this.classList.add('active');
+                
+                // Update main image
+                modalImage.src = this.src;
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Quantity adjustment
+        quantityMinus.addEventListener('click', () => {
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        quantityPlus.addEventListener('click', () => {
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        // Add to cart functionality
+        addToCartButton.addEventListener('click', () => {
+            const quantity = quantityInput.value;
+            const productName = modalTitle.textContent;
+            
+            alert(`Added to cart: ${productName} (Quantity: ${quantity})`);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Wishlist button functionality
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.innerHTML = this.innerHTML.includes('far') ? 
+                    '<i class="fas fa-heart" style="color: #ef4444;"></i>' : 
+                    '<i class="far fa-heart"></i>';
+            });
+        });
+    </script>
+</body>
+</html>

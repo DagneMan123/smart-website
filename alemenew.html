@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width,initial-scale=1">
+       <title>my best webisite</title>
+    </head>
+    <body>
+      <script>
+        class user{
+          static userCount = 0;
+          constructor(username){
+            this.username = username;
+            user.userCount++;
+          }
+        
+        }
+        const user1 = new user("spongebob");
+        const user2 = new user("patrick");
+        const user3 = new user("sandy");
+        console.log(user1.username);
+        console.log(user2.username);
+        console.log(user3.username);
+        console.log(user1.userCount);
+      </script>
+    </body>

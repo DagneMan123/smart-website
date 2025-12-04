@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width,initial-scale=1">
+       <title>Habesha Shop</title>
+       <style>
+        body{
+          background-size: cover;
+         margin: 0;
+         padding: 0;
+         text-align: center;
+         font-size: 100%;
+         min-height: 100%;
+         background: url('https://cdn.pixabay.com/photo/2021/05/27/18/55/woman-6289052_640.png');
+
+        }
+        #logo{
+          width: 278px;
+          height: 112px;
+          margin: 0 auto;
+          padding-top: 40px;
+          
+        }
+        #content{
+          background-color: #fff;
+          border: 3px double #333;
+          border-radius: 10px;
+          color: #333;
+          display: inline-block;
+          padding: 30px 50px;
+          margin: 20px auto 50px auto;
+          min-width: 100px;
+          min-height: 4em;
+          overflow:auto;
+          text-align: center;
+
+
+
+        }
+        .action{
+          background-color:#f84c53 ;
+          color: #fff;
+          width: auto;
+          height: 1em;
+          padding: 0.5em 0.75em;
+          float: right;
+          position: relative;
+          top: 1.3em;
+          right: -2.3em;
+        }
+        a{
+          color: #e3bb5a;
+          text-decoration: none;
+        }
+        .message{
+          font-weight: bold;
+          line-height: 1.5em;
+          height: 2em;
+          display: block;
+          clear: left;
+          min-width: 10em;
+        }
+        .message span{
+          font-weight: normal;
+        }
+        table{
+          margin: 20px 100px 0px 100px;
+          
+        }
+        tr td:first-child{
+          font-weight: bold;
+          padding-right: 20px;
+        }
+       </style>
+    </head>
+    
+    <body>
+
+      <div id="logo"></div>
+      <div id="content">
+        <div id="greating" class="message">Selam!</div>
+        <table >
+          <tr>
+          <td>Material Type</td>
+          <td id="items"></td>
+          </tr>
+          <tr>
+            <td>Amount</td>
+            <td id="count"></td>
+            </tr>
+            <tr>
+              <td>Price</td>
+              <td id="price">$</td>
+              </tr>
+              <tr>
+                <td>Total Price</td>
+                <td id="total">$</td>
+                </tr>
+        </table>
+        <a href="#" class="action" onclick="makepayment()">Kfya Lfetsim</a>
+        <div id="output"></div>
+      </div>
+      <script src="js/rrr.js"></script>
+    </body>
+</html>

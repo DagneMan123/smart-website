@@ -1,0 +1,143 @@
+:root {
+    --primary-color: #4285f4;
+    --secondary-color: #34a853;
+    --error-color: #ea4335;
+    --dark-color: #202124;
+    --light-color: #f8f9fa;
+    --border-radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f3f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calculator-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.display {
+    background-color: var(--light-color);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    margin-bottom: 20px;
+    min-height: 80px;
+    text-align: right;
+}
+
+.expression {
+    font-size: 18px;
+    color: #5f6368;
+    min-height: 27px;
+}
+
+.result {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--dark-color);
+    margin-top: 5px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.voice-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.voice-btn:hover {
+    background-color: #3367d6;
+    transform: scale(1.05);
+}
+
+.voice-btn.listening {
+    background-color: var(--error-color);
+    animation: pulse 1.5s infinite;
+}
+
+.status {
+    color: #5f6368;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.instructions {
+    text-align: left;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.instructions h3 {
+    color: var(--dark-color);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.instructions ul {
+    list-style-type: none;
+    color: #5f6368;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(234, 67, 53, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(234, 67, 53, 0);
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-container {
+        padding: 15px;
+    }
+}

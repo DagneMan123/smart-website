@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommerceBlog | E-commerce Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4a6de5;
+            --secondary: #f8f9fa;
+            --accent: #ff6b6b;
+            --dark: #2d3748;
+            --light: #ffffff;
+            --gray: #718096;
+            --light-gray: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9fafb;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Roboto Slab', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo i {
+            margin-right: 8px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            padding: 8px 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        nav ul li a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            font-size: 14px;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 240px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a5bd0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Featured Posts */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 36px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .post-card {
+            background: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .post-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .post-card:hover .post-img img {
+            transform: scale(1.05);
+        }
+
+        .post-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .post-meta i {
+            margin-right: 5px;
+        }
+
+        .post-meta div {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .post-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .post-excerpt {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, #4a6de5 0%, #3a5bd0 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin: 60px 0;
+        }
+
+        .newsletter h2 {
+            font-family: 'Roboto Slab', serif;
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: #ff5252;
+        }
+
+        /* Categories Section */
+        .categories {
+            margin: 60px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--light);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            background: rgba(74, 109, 229, 0.1);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .category-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .category-desc {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .post-count {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* Popular Posts */
+        .popular-posts {
+            margin: 60px 0;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .popular-card {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .popular-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .popular-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .popular-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .popular-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .popular-content .post-meta {
+            margin-bottom: 0;
+        }
+
+        /* Authors Section */
+        .authors {
+            margin: 60px 0;
+            background-color: var(--secondary);
+            padding: 60px 0;
+            border-radius: 10px;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .author-card {
+            background: var(--light);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .author-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .author-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-family: 'Roboto Slab', serif;
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .author-bio {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .author-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* Resources Section */
+        .resources {
+            margin: 60px 0;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .resource-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-img {
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .resource-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .resource-content {
+            padding: 20px;
+        }
+
+        .resource-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .resource-desc {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .resource-link i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .resource-link:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-column p {
+            color: #cbd5e0;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-column ul li a i {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+            font-size: 14px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--light);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal-title {
+            font-family: 'Roboto Slab', serif;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            nav ul li {
+                margin-left: 15px;
+            }
+            
+            .search-box input {
+                width: 160px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-blog"></i>Commerce<span>Blog</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#categories"><i class="fas fa-folder"></i> Categories</a></li>
+                        <li><a href="#popular"><i class="fas fa-fire"></i> Popular</a></li>
+                        <li><a href="#" id="write-link"><i class="fas fa-pen"></i> Write</a></li>
+                        <li><a href="#authors"><i class="fas fa-users"></i> Authors</a></li>
+                        <li><a href="#resources"><i class="fas fa-book"></i> Resources</a></li>
+                        <li><a href="#" id="about-link"><i class="fas fa-info-circle"></i> About</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search articles..." id="search-input">
+                        <i class="fas fa-search" id="search-btn"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <button class="btn btn-outline" id="signin-btn"><i class="fas fa-sign-in"></i> Sign In</button>
+                        <button class="btn btn-primary" id="register-btn"><i class="fas fa-user-plus"></i> Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>E-commerce Insights & Strategies</h1>
+                <p>Your ultimate resource for e-commerce trends, strategies, and success stories</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="read-articles-btn"><i class="fas fa-book"></i> Read Articles</button>
+                    <button class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;" id="write-article-btn"><i class="fas fa-pen"></i> Write Article</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Posts -->
+    <section class="featured">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Articles</h2>
+                <p>Discover the latest insights and strategies from e-commerce experts</p>
+            </div>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="E-commerce Trends">
+                        <div class="post-category">Trends</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> June 12, 2023</div>
+                            <div><i class="far fa-clock"></i> 5 min read</div>
+                        </div>
+                        <h3 class="post-title">Top E-commerce Trends to Watch in 2023</h3>
+                        <p class="post-excerpt">Discover the latest trends shaping the future of online shopping and digital retail experiences. From AI-powered personalization to social commerce, learn what's next for the industry.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1715&q=80" alt="SEO Strategies">
+                        <div class="post-category">Marketing</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> June 8, 2023</div>
+                            <div><i class="far fa-clock"></i> 7 min read</div>
+                        </div>
+                        <h3 class="post-title">SEO Strategies for E-commerce Websites</h3>
+                        <p class="post-excerpt">Learn how to optimize your online store for search engines and drive more organic traffic. This comprehensive guide covers everything from keyword research to technical SEO.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Social Media Marketing">
+                        <div class="post-category">Social Media</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> June 3, 2023</div>
+                            <div><i class="far fa-clock"></i> 6 min read</div>
+                        </div>
+                        <h3 class="post-title">Social Media Marketing for Online Stores</h3>
+                        <p class="post-excerpt">Maximize your social media presence to boost sales and engage with your customers effectively. Learn about the latest platforms, content strategies, and advertising techniques.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Conversion Optimization">
+                        <div class="post-category">Optimization</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> May 28, 2023</div>
+                            <div><i class="far fa-clock"></i> 8 min read</div>
+                        </div>
+                        <h3 class="post-title">Conversion Rate Optimization Techniques</h3>
+                        <p class="post-excerpt">Increase your website's conversion rate with these proven techniques. From A/B testing to user experience improvements, learn how to turn more visitors into customers.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Email Marketing">
+                        <div class="post-category">Email Marketing</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> May 22, 2023</div>
+                            <div><i class="far fa-clock"></i> 6 min read</div>
+                        </div>
+                        <h3 class="post-title">Email Marketing Strategies That Convert</h3>
+                        <p class="post-excerpt">Build a powerful email marketing strategy that drives sales and customer loyalty. Learn about segmentation, automation, and creating compelling content.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-img">
+                        <img src="https://www.verifiedmarketreports.com/images/blogs/02-24/Top%207%20Trends%20In%20Mobile%20Commerce(M-Commerce)%20.png" alt="Mobile Commerce">
+                        <div class="post-category">Mobile</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <div><i class="far fa-calendar"></i> May 18, 2023</div>
+                            <div><i class="far fa-clock"></i> 7 min read</div>
+                        </div>
+                        <h3 class="post-title">The Future of Mobile Commerce</h3>
+                        <p class="post-excerpt">With mobile shopping on the rise, learn how to optimize your store for mobile users and capitalize on this growing trend with innovative strategies.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with the latest e-commerce trends, tips, and exclusive offers.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Categories</h2>
+                <p>Explore our content by category</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="category-title">Marketing</h3>
+                    <p class="category-desc">Strategies to grow your online business</p>
+                    <div class="post-count">24 Articles</div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="category-title">Technology</h3>
+                    <p class="category-desc">Latest e-commerce tools and platforms</p>
+                    <div class="post-count">18 Articles</div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="category-title">UX Design</h3>
+                    <p class="category-desc">Optimizing the customer journey</p>
+                    <div class="post-count">15 Articles</div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="category-title">Finance</h3>
+                    <p class="category-desc">Managing e-commerce finances</p>
+                    <div class="post-count">12 Articles</div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="category-title">Global Commerce</h3>
+                    <p class="category-desc">Expanding your business internationally</p>
+                    <div class="post-count">9 Articles</div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="category-title">AI & Automation</h3>
+                    <p class="category-desc">Leveraging technology for growth</p>
+                    <div class="post-count">14 Articles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Posts -->
+    <section class="popular-posts" id="popular">
+        <div class="container">
+            <div class="section-title">
+                <h2>Most Popular Articles</h2>
+                <p>Trending content from our community</p>
+            </div>
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="AI in E-commerce">
+                    </div>
+                    <div class="popular-content">
+                        <h3>How AI is Transforming E-commerce</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 2.4K views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mobile Commerce">
+                    </div>
+                    <div class="popular-content">
+                        <h3>The Rise of Mobile Commerce</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 1.8K views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Social Commerce">
+                    </div>
+                    <div class="popular-content">
+                        <h3>Social Commerce Strategies That Work</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 1.5K views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1580554530778-ca36943938b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Dropshipping">
+                    </div>
+                    <div class="popular-content">
+                        <h3>Dropshipping Success Stories</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 1.3K views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Email Marketing">
+                    </div>
+                    <div class="popular-content">
+                        <h3>Email Marketing Mastery</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 1.2K views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="SEO">
+                    </div>
+                    <div class="popular-content">
+                        <h3>Advanced E-commerce SEO Techniques</h3>
+                        <div class="post-meta">
+                            <div><i class="far fa-eye"></i> 1.1K views</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authors Section -->
+    <section class="authors" id="authors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Expert Authors</h2>
+                <p>Learn from industry professionals and thought leaders</p>
+            </div>
+            <div class="authors-grid">
+                <div class="author-card">
+                    <div class="author-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Sarah Johnson">
+                    </div>
+                    <h3 class="author-name">Sarah Johnson</h3>
+                    <p class="author-bio">E-commerce strategist with 10+ years of experience</p>
+                    <div class="author-stats">
+                        <div class="stat">
+                            <div class="stat-number">42</div>
+                            <div class="stat-label">Articles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">18K</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <div class="author-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Michael Chen">
+                    </div>
+                    <h3 class="author-name">Michael Chen</h3>
+                    <p class="author-bio">Digital marketing expert and growth hacker</p>
+                    <div class="author-stats">
+                        <div class="stat">
+                            <div class="stat-number">35</div>
+                            <div class="stat-label">Articles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">14K</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <div class="author-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80" alt="Emily Rodriguez">
+                    </div>
+                    <h3 class="author-name">Emily Rodriguez</h3>
+                    <p class="author-bio">UX designer specializing in e-commerce platforms</p>
+                    <div class="author-stats">
+                        <div class="stat">
+                            <div class="stat-number">28</div>
+                            <div class="stat-label">Articles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">12K</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <div class="author-img">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="David Kim">
+                    </div>
+                    <h3 class="author-name">David Kim</h3>
+                    <p class="author-bio">E-commerce technology consultant and developer</p>
+                    <div class="author-stats">
+                        <div class="stat">
+                            <div class="stat-number">31</div>
+                            <div class="stat-label">Articles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">15K</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-title">
+                <h2>Free Resources</h2>
+                <p>Tools, templates, and guides to help you grow your business</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="E-commerce Checklist">
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">E-commerce Launch Checklist</h3>
+                        <p class="resource-desc">A comprehensive checklist to ensure you don't miss anything when launching your online store.</p>
+                        <a href="#" class="resource-link">Download Now <i class="fas fa-arrow-down"></i></a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <img src="https://slidestack-prod.s3.amazonaws.com/templates/0rbP1IE410D8GeHT4OszRUul3J7XQrSuB582tJww.webp" alt="SEO Template">
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">SEO Audit Template</h3>
+                        <p class="resource-desc">A detailed template to conduct a thorough SEO audit of your e-commerce website.</p>
+                        <a href="#" class="resource-link">Download Now <i class="fas fa-arrow-down"></i></a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Content Calendar">
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">Content Calendar Template</h3>
+                        <p class="resource-desc">Plan and organize your content strategy with this customizable calendar template.</p>
+                        <a href="#" class="resource-link">Download Now <i class="fas fa-arrow-down"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About CommerceBlog</h3>
+                    <p>Your trusted resource for e-commerce insights, strategies, and trends to grow your online business.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Categories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Marketing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Technology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> UX Design</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Finance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 E-commerce St, Business District</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@commerceblog.com</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> www.commerceblog.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 CommerceBlog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="signin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Sign In to Your Account</h2>
+            <form>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="#" id="switch-to-register" style="color: var(--primary);">Register now</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Create an Account</h2>
+            <form>
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="#" id="switch-to-signin" style="color: var(--primary);">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="write-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Write a New Article</h2>
+            <form>
+                <div class="form-group">
+                    <label for="article-title">Article Title</label>
+                    <input type="text" id="article-title" placeholder="Enter article title" required>
+                </div>
+                <div class="form-group">
+                    <label for="article-category">Category</label>
+                    <select id="article-category" required>
+                        <option value="">Select a category</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="technology">Technology</option>
+                        <option value="ux-design">UX Design</option>
+                        <option value="finance">Finance</option>
+                        <option value="trends">Trends</option>
+                        <option value="social-media">Social Media</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="article-content">Article Content</label>
+                    <textarea id="article-content" placeholder="Write your article here..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="article-image">Featured Image URL</label>
+                    <input type="url" id="article-image" placeholder="Paste image URL">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Article</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">About CommerceBlog</h2>
+            <p>CommerceBlog is a leading resource for e-commerce professionals, entrepreneurs, and marketers looking to stay ahead of the curve in the rapidly evolving digital commerce landscape.</p>
+            <p>Founded in 2018, our mission is to provide actionable insights, strategies, and resources that help businesses grow and succeed in the competitive world of online retail.</p>
+            <h3 style="margin-top: 20px;">Our Team</h3>
+            <p>We're a diverse team of e-commerce experts, marketers, designers, and developers passionate about helping businesses thrive online.</p>
+            <h3 style="margin-top: 20px;">Join Our Community</h3>
+            <p>With over 50,000 monthly readers and a growing community of contributors, CommerceBlog is becoming the go-to destination for e-commerce knowledge and inspiration.</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get modal elements
+            const signinModal = document.getElementById('signin-modal');
+            const registerModal = document.getElementById('register-modal');
+            const writeModal = document.getElementById('write-modal');
+            const aboutModal = document.getElementById('about-modal');
+            
+            // Get button elements
+            const signinBtn = document.getElementById('signin-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const writeLink = document.getElementById('write-link');
+            const writeArticleBtn = document.getElementById('write-article-btn');
+            const aboutLink = document.getElementById('about-link');
+            const readArticlesBtn = document.getElementById('read-articles-btn');
+            const searchBtn = document.getElementById('search-btn');
+            const searchInput = document.getElementById('search-input');
+            
+            // Get close buttons
+            const closeButtons = document.querySelectorAll('.close-modal');
+            
+            // Get switch links
+            const switchToRegister = document.getElementById('switch-to-register');
+            const switchToSignin = document.getElementById('switch-to-signin');
+            
+            // Function to open modal
+            function openModal(modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Function to close modal
+            function closeModal(modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Event listeners for opening modals
+            signinBtn.addEventListener('click', () => openModal(signinModal));
+            registerBtn.addEventListener('click', () => openModal(registerModal));
+            writeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(writeModal);
+            });
+            writeArticleBtn.addEventListener('click', () => openModal(writeModal));
+            aboutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(aboutModal);
+            });
+            
+            // Event listeners for closing modals
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    closeModal(modal);
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    closeModal(e.target);
+                }
+            });
+            
+            // Switch between sign in and register modals
+            switchToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(signinModal);
+                openModal(registerModal);
+            });
+            
+            switchToSignin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(registerModal);
+                openModal(signinModal);
+            });
+            
+            // Read articles button - scroll to featured section
+            readArticlesBtn.addEventListener('click', () => {
+                document.querySelector('.featured').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+            
+            // Search functionality
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    alert(`Searching for: ${searchTerm}`);
+                    // In a real application, this would redirect to search results
+                    searchInput.value = '';
+                }
+            }
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    alert(`Thank you for subscribing with: ${email}`);
+                    this.reset();
+                });
+            }
+
+            // Update copyright year
+            const yearElement = document.querySelector('.copyright p');
+            if (yearElement) {
+                const currentYear = new Date().getFullYear();
+                yearElement.innerHTML = yearElement.innerHTML.replace('2023', currentYear);
+            }
+
+            // Add active class to navigation links
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                    }
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Form submissions
+            const forms = document.querySelectorAll('.modal form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Form submitted successfully!');
+                    const modal = this.closest('.modal');
+                    closeModal(modal);
+                    this.reset();
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    // Function to handle download button clicks
+    function handleDownload(event) {
+        event.preventDefault();
+        
+        // Get the resource title
+        const resourceTitle = this.parentElement.querySelector('.resource-title').textContent;
+        
+        // Create a simple text file with resource information
+        const content = `Thank you for downloading: ${resourceTitle}\n\n` +
+                       `This resource from CommerceBlog will help you grow your e-commerce business.\n\n` +
+                       `Visit www.commerceblog.com for more resources and insights.`;
+        
+        // Create a Blob with the content
+        const blob = new Blob([content], { type: 'text/plain' });
+        
+        // Create a temporary URL for the Blob
+        const url = URL.createObjectURL(blob);
+        
+        // Create a temporary anchor element to trigger the download
+        const a = document.createElement('a');
+        a.href = url;
+        
+        // Set the filename based on the resource title
+        const fileName = `${resourceTitle.replace(/\s+/g, '_').toLowerCase()}.txt`;
+        a.download = fileName;
+        
+        // Programmatically click the anchor to trigger download
+        document.body.appendChild(a);
+        a.click();
+        
+        // Clean up
+        setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }, 100);
+        
+        // Show confirmation message
+        showDownloadConfirmation(resourceTitle);
+    }
+    
+    // Function to show download confirmation
+    function showDownloadConfirmation(title) {
+        // Create confirmation element
+        const confirmation = document.createElement('div');
+        confirmation.innerHTML = `
+            <div style="
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary, #4a6de5);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            ">
+                <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+                Download started: ${title}
+            </div>
+        `;
+        
+        // Add styles for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add to document
+        document.body.appendChild(confirmation);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            confirmation.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => {
+                document.body.removeChild(confirmation);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Add event listeners to all download buttons
+    const downloadButtons = document.querySelectorAll('.resource-link');
+    downloadButtons.forEach(button => {
+        button.addEventListener('click', handleDownload);
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Footer functionality
+    const footer = document.querySelector('footer');
+    
+    // 1. Social Media Links - Open in new tab
+    const socialLinks = footer.querySelectorAll('.social-icons a');
+    socialLinks.forEach(link => {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+        
+        // Add hover effect programmatically
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+        });
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // 2. Quick Links - Smooth scroll to sections
+    const quickLinks = footer.querySelectorAll('.footer-column:nth-child(2) a');
+    quickLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            } else {
+                // Fallback for demo purposes
+                alert(`Navigating to: ${this.textContent.trim()}`);
+            }
+        });
+    });
+    
+    // 3. Category Links - Filter content (simulated)
+    const categoryLinks = footer.querySelectorAll('.footer-column:nth-child(3) a');
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const category = this.textContent.trim();
+            
+            // Show filtering notification
+            showNotification(`Filtering content by: ${category}`);
+            
+            // In a real application, this would filter actual content
+            console.log(`Filtering by category: ${category}`);
+        });
+    });
+    
+    // 4. Contact Links - Appropriate actions
+    const contactLinks = footer.querySelectorAll('.footer-column:nth-child(4) a');
+    contactLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const linkType = this.querySelector('i').className;
+            
+            if (linkType.includes('map-marker-alt')) {
+                // Map location
+                window.open('https://maps.google.com/?q=123+E-commerce+St,Business+District', '_blank');
+            } else if (linkType.includes('phone')) {
+                // Phone call
+                window.location.href = 'tel:+15551234567';
+            } else if (linkType.includes('envelope')) {
+                // Email
+                window.location.href = 'mailto:info@commerceblog.com';
+            } else if (linkType.includes('globe')) {
+                // Website
+                window.open('https://www.commerceblog.com', '_blank');
+            }
+        });
+    });
+    
+    // 5. Update copyright year automatically
+    const copyrightElement = footer.querySelector('.copyright p');
+    if (copyrightElement) {
+        const currentYear = new Date().getFullYear();
+        copyrightElement.textContent = copyrightElement.textContent.replace('2023', currentYear);
+    }
+    
+    // Notification function
+    function showNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        `;
+        notification.textContent = message;
+        
+        // Add to document
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Add hover effects to all footer links
+    const allFooterLinks = footer.querySelectorAll('a');
+    allFooterLinks.forEach(link => {
+        // Store original color
+        const originalColor = link.style.color;
+        
+        link.addEventListener('mouseenter', function() {
+            this.style.color = '#fff';
+            this.style.transform = 'translateX(5px)';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.color = originalColor || '#cbd5e0';
+            this.style.transform = 'translateX(0)';
+        });
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all social media icons
+    const socialIcons = document.querySelectorAll('.social-icons a');
+    
+    // Set proper href attributes for each social media platform
+    socialIcons.forEach(icon => {
+        const iconClass = icon.querySelector('i').className;
+        
+        if (iconClass.includes('facebook-f')) {
+            icon.href = 'https://www.facebook.com/CommerceBlog';
+        } else if (iconClass.includes('twitter')) {
+            icon.href = 'https://www.twitter.com/CommerceBlog';
+        } else if (iconClass.includes('instagram')) {
+            icon.href = 'https://www.instagram.com/CommerceBlog';
+        } else if (iconClass.includes('linkedin-in')) {
+            icon.href = 'https://www.linkedin.com/company/CommerceBlog';
+        } else if (iconClass.includes('pinterest')) {
+            icon.href = 'https://www.pinterest.com/CommerceBlog';
+        }
+        
+        // Open in new tab
+        icon.target = '_blank';
+        icon.rel = 'noopener noreferrer';
+        
+        // Add click tracking (optional)
+        icon.addEventListener('click', function(e) {
+            // You can add analytics tracking here
+            console.log('Social media link clicked:', this.href);
+            
+            // Or send to analytics service
+            // ga('send', 'event', 'Social Media', 'Click', this.href);
+        });
+        
+        // Add hover effects
+        icon.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        icon.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Optional: Add social media share functionality
+    function shareOnSocialMedia(platform, url, text) {
+        let shareUrl = '';
+        
+        switch(platform) {
+            case 'facebook':
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                break;
+            case 'twitter':
+                shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+                break;
+            case 'linkedin':
+                shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+                break;
+            case 'pinterest':
+                shareUrl = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&description=${encodeURIComponent(text)}`;
+                break;
+        }
+        
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+    }
+    
+    // Example usage of share function (you can attach this to other elements)
+    // document.getElementById('share-button').addEventListener('click', function() {
+    //     shareOnSocialMedia('facebook', window.location.href, document.title);
+    // });
+});
+    </script>
+</body>
+</html>

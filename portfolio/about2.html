@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en" class="ecommerce-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MegaShop | Your Trusted E-Commerce Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* About Us Page Styles */
+        :root {
+            --primary-color: #2568ef;
+            --secondary-color: #3acf99;
+            --accent-color: #ff6b6b;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-bg);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Circles Animation */
+        .floating-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(37, 104, 239, 0.1);
+            animation: float 15s infinite linear;
+        }
+
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+            animation-duration: 12s;
+        }
+
+        .circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 6s;
+            animation-duration: 18s;
+        }
+
+        .circle:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 9s;
+            animation-duration: 20s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-image {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .main-navigation ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-navigation li {
+            margin: 0 15px;
+        }
+
+        .main-navigation a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .main-navigation a:hover {
+            color: var(--primary-color);
+            background-color: rgba(37, 104, 239, 0.1);
+        }
+
+        .main-navigation a.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .user-tools {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-tools a {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .user-tools a:hover {
+            color: white;
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Mobile Navigation */
+        .mobile-navigation {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: var(--shadow);
+            z-index: 99;
+            padding: 20px;
+        }
+
+        .mobile-navigation ul {
+            list-style: none;
+        }
+
+        .mobile-navigation li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-navigation a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 10px;
+            display: block;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .mobile-navigation a:hover {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .mobile-navigation a.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        /* About Hero Section */
+        .about-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(37, 104, 239, 0.9), rgba(58, 207, 153, 0.8)), 
+                        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        /* Our Story Section */
+        .our-story {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .story-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .story-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .story-image {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .story-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(37, 104, 239, 0.2), rgba(58, 207, 153, 0.2));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .story-image:hover::before {
+            opacity: 1;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .story-content.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Mission & Values */
+        .mission-values {
+            padding: 100px 0;
+            background-color: var(--light-color);
+            position: relative;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .value-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .value-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-color: rgba(37, 104, 239, 0.2);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .our-team {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .team-member.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .member-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+
+        .member-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .member-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .member-info p {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(100, 116, 139, 0.1);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: white;
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(37, 104, 239, 0.8)), 
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .stats-section .section-header h2 {
+            color: white;
+        }
+
+        .stats-section .section-header h2::after {
+            background: linear-gradient(to right, white, var(--secondary-color));
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: white;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, white, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .about-cta {
+            padding: 120px 0;
+            text-align: center;
+            background-color: var(--light-color);
+            position: relative;
+        }
+
+        .about-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .about-cta p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-button.primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 104, 239, 0.3);
+        }
+
+        .cta-button.primary:hover {
+            background-color: #1a56d6;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 104, 239, 0.4);
+        }
+
+        .cta-button.secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(37, 104, 239, 0.1);
+        }
+
+        .cta-button.secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 104, 239, 0.2);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+            line-height: 1.8;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .story-content {
+                flex-direction: column;
+            }
+            
+            .story-text, .story-image {
+                flex: none;
+                width: 100%;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .main-navigation ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .stat-item h3 {
+                font-size: 2.8rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile menu styles */
+            .main-navigation {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .user-tools {
+                margin-left: auto;
+                margin-right: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-hero {
+                padding: 100px 0;
+            }
+
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .member-image {
+                height: 280px;
+            }
+        }
+        .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(100, 116, 139, 0.1);
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: white;
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Specific colors for each social platform */
+.social-links a:hover.fa-facebook-f {
+    background-color: #3b5998;
+}
+
+.social-links a:hover.fa-twitter {
+    background-color: #1da1f2;
+}
+
+.social-links a:hover.fa-instagram {
+    background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+}
+
+.social-links a:hover.fa-linkedin-in {
+    background-color: #0077b5;
+}
+
+.social-links a:hover.fa-youtube {
+    background-color: #ff0000;
+}
+    </style>
+</head>
+<body>
+    <!-- Floating Background Circles -->
+    <div class="floating-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-section">
+                    <a href="mega.html" class="logo-link">
+                        <img src="https://megashopnepal.com/wp-content/uploads/2023/03/Mug-Print.jpg" alt="MegaShop Logo" class="logo-image">
+                        <span class="logo-text">MegaShop</span>
+                    </a>
+                </div>
+                <nav class="main-navigation">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="home2.html">Home</a></li>
+                        <li class="nav-item"><a href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a href="about.html" class="active">About</a></li>
+                        <li class="nav-item"><a href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a href="blog1.html">Blog</a></li>
+                    </ul>
+                </nav>
+                <div class="user-tools">
+                    <a href="account.html" class="account-link"><i class="far fa-user"></i></a>
+                    <a href="wishlist.html" class="wishlist-link"><i class="far fa-heart"></i></a>
+                    <a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i></a>
+                    <button class="mobile-menu-button" aria-expanded="false" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-navigation" style="display: none;">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="blog.html">Blog</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>Redefining E-Commerce Excellence</h1>
+            <p>For over a decade, MegaShop has been at the forefront of digital retail, delivering exceptional products and unparalleled service to millions of satisfied customers worldwide.</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Journey</h2>
+            </div>
+            <div class="story-content">
+                <div class="story-text">
+                    <h3>From Garage Startup to Market Leader</h3>
+                    <p>Founded in 2012 by tech visionary Alex Johnson, MegaShop began as a modest online bookstore operating from a small garage in Silicon Valley. Alex's vision was simple yet revolutionary: create an online shopping experience that was intuitive, fast, and customer-focused.</p>
+                    <p>Within two years, we expanded our catalog to include electronics and home goods, quickly becoming a favorite among tech-savvy shoppers. Our commitment to competitive pricing, authentic product reviews, and lightning-fast delivery set us apart in the crowded e-commerce space.</p>
+                    <p>By 2018, MegaShop had become one of the fastest-growing e-commerce platforms in North America, earning recognition from Forbes and the Wall Street Journal for our innovative approach to online retail.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://media.istockphoto.com/id/520503668/photo/college-student-in-a-wheelchair.jpg?s=612x612&w=0&k=20&c=EECWZGXwBS1uyjuiQUsARzS5XyD9pI2AhhNBbTsa6pI=">
+                </div>
+            </div>
+            <div class="story-content reverse">
+                <div class="story-image">
+                    <img src="https://img.freepik.com/premium-photo/computer-lab-filled-with-students-learning-type-use-educational-software_339701-1566.jpg">
+                </div>
+                <div class="story-text">
+                    <h3>Innovating the Future of Retail</h3>
+                    <p>In 2020, we launched our revolutionary AI-powered shopping assistant, setting a new industry standard for personalized online shopping. This innovation reduced customer search time by 65% and increased satisfaction ratings to an industry-leading 98%.</p>
+                    <p>Our state-of-the-art fulfillment centers now span three continents, with robotic automation enabling us to process orders with 99.99% accuracy and deliver 90% of packages within 24 hours.</p>
+                    <p>Today, MegaShop serves over 15 million active customers worldwide, offering more than 10 million products across 50 categories. But despite our growth, we remain true to our founding principles: customer obsession, operational excellence, and long-term thinking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values Section -->
+    <section class="mission-values">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Core Principles</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Customer Obsession</h3>
+                    <p>We start with the customer and work backwards. Every decision is made with our customers' best interests at heart, ensuring satisfaction at every touchpoint.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We embrace cutting-edge technology and creative thinking to solve complex problems and deliver breakthrough shopping experiences.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>We earn trust through transparency, honesty, and accountability in all our business practices and customer interactions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to carbon-neutral operations, eco-friendly packaging, and responsible sourcing to minimize our environmental impact.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Inclusion</h3>
+                    <p>We celebrate diversity and strive to create an inclusive shopping experience that welcomes customers from all walks of life.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>We set ambitious goals and relentlessly pursue high standards in everything we do, from product selection to customer service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="our-team">
+        <div class="container">
+            <div class="section-header">
+                <h2>Leadership Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzyDzGUOkGUhw1tLvonMzkSk4XSa4f4aVtmEo6fyKOSoKE4jFiUH0V5MeY_B2RZRCMuPI&usqp=CAU" alt="Alex Johnson">
+                    </div>
+                    <div class="member-info">
+                        <h3>Alex Johnson</h3>
+                        <p>Founder & CEO</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://randomuser.me/api/portraits/women/85.jpg" alt="Sarah Chen">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sarah Chen</h3>
+                        <p>Chief Operations Officer</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://xsgames.co/randomusers/assets/avatars/male/30.jpg" alt="Michael Rodriguez">
+                    </div>
+                    <div class="member-info">
+                        <h3>Michael Rodriguez</h3>
+                        <p>Chief Technology Officer</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://xsgames.co/randomusers/avatar.php?g=female" alt="Priya Patel">
+                    </div>
+                    <div class="member-info">
+                        <h3>Priya Patel</h3>
+                        <p>Chief Marketing Officer</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>By The Numbers</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15M+</h3>
+                    <p>Active Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10M+</h3>
+                    <p>Products Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Availability</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12</h3>
+                    <p>Countries Served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta">
+        <div class="container">
+            <h2>Join the MegaShop Revolution</h2>
+            <p>Experience the future of online shopping with our curated selection, lightning-fast delivery, and award-winning customer service.</p>
+            <div class="cta-buttons">
+                <a href="shop.html" class="cta-button primary">
+                    <i class="fas fa-shopping-bag"></i> Start Shopping
+                </a>
+                <a href="careers.html" class="cta-button secondary">
+                    <i class="fas fa-briefcase"></i> Join Our Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-column">
+                        <h3>About MegaShop</h3>
+                        <p>Leading e-commerce platform offering quality products with exceptional service since 2012.</p>
+                        <div class="social-links" style="justify-content: flex-start; margin-top: 20px;">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <a href="about.html">About Us</a>
+                        <a href="careers.html">Careers</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="press.html">Press Center</a>
+                        <a href="investors.html">Investor Relations</a>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Customer Service</h3>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="faq.html">FAQs</a>
+                        <a href="shipping.html">Shipping Policy</a>
+                        <a href="returns.html">Returns & Refunds</a>
+                        <a href="size-guide.html">Size Guide</a>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Legal</h3>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                        <a href="accessibility.html">Accessibility</a>
+                        <a href="sitemap.html">Sitemap</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2023 MegaShop Inc. All rights reserved. Various trademarks held by their respective owners.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle functionality
+            const mobileMenuButton = document.querySelector('.mobile-menu-button');
+            const mobileNav = document.querySelector('.mobile-navigation');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                mobileNav.style.display = isExpanded ? 'none' : 'block';
+                
+                // Toggle icon between bars and times
+                const icon = this.querySelector('i');
+                if (isExpanded) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // Close mobile menu when clicking on a link
+            const mobileNavLinks = document.querySelectorAll('.mobile-navigation a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.style.display = 'none';
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                    mobileMenuButton.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // Animation for stats counting
+            const statItems = document.querySelectorAll('.stat-item h3');
+            const statsSection = document.querySelector('.stats-section');
+            
+            function animateStats() {
+                const rect = statsSection.getBoundingClientRect();
+                const isVisible = (rect.top <= window.innerHeight * 0.75) && 
+                                 (rect.bottom >= window.innerHeight * 0.25);
+                
+                if (isVisible) {
+                    statItems.forEach(item => {
+                        const target = parseInt(item.textContent);
+                        let current = 0;
+                        const increment = target / 30;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                clearInterval(timer);
+                                item.textContent = target + (item.textContent.includes('+') ? '+' : '') + (item.textContent.includes('%') ? '%' : '');
+                            } else {
+                                item.textContent = Math.floor(current) + (item.textContent.includes('+') ? '+' : '') + (item.textContent.includes('%') ? '%' : '');
+                            }
+                        }, 30);
+                    });
+                    
+                    // Remove event listener after animation
+                    window.removeEventListener('scroll', animateStats);
+                }
+            }
+            
+            // Initialize animation when stats section comes into view
+            window.addEventListener('scroll', animateStats);
+            
+            // Scroll animation for sections
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.story-content, .value-card, .team-member');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Run on initial load
+            animateOnScroll();
+            
+            // Run on scroll
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        // Social links functionality
+document.querySelectorAll('.social-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const platform = this.querySelector('i').classList[1];
+        
+        // You can replace these with actual URLs
+        const urls = {
+            'fa-facebook-f': 'https://facebook.com/yourpage',
+            'fa-twitter': 'https://twitter.com/yourhandle',
+            'fa-instagram': 'https://instagram.com/yourprofile',
+            'fa-linkedin-in': 'https://linkedin.com/company/yourcompany',
+            'fa-youtube': 'https://youtube.com/yourchannel'
+        };
+        
+        if (urls[platform]) {
+            // Open in new tab
+            window.open(urls[platform], '_blank');
+            
+            // Optional: Track social clicks (if you have analytics)
+            console.log(`Social link clicked: ${platform}`);
+            
+            // Optional: Add animation feedback
+            this.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 300);
+        }
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeMart | Premium Skincare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== BASE STYLES ========== */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --white: #fff;
+            --black: #000;
+            --transition: all 0.3s ease;
+            --border-radius: 4px;
+            --pink-accent: #ffb6c1;
+            --gold-accent: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fef6f6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* ========== PRODUCT GRID ========== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background-color: #fff9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--gold-accent);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 20px;
+            position: relative;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .product-type {
+            font-size: 0.8rem;
+            color: var(--pink-accent);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            color: #95a5a6;
+            margin-left: 10px;
+        }
+
+        .product-benefits {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--pink-accent);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart i {
+            margin-right: 8px;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff9eb5;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .product-img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section-header">
+            <h2>Premium Skincare Collection</h2>
+            <p>Luxurious formulations for radiant, healthy skin</p>
+        </div>
+        
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be loaded here via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Skincare Products Data
+        const skincareProducts = [
+            {
+                id: 1,
+                title: "Diamond Infused Night Cream",
+                type: "Moisturizer",
+                price: 129.99,
+                originalPrice: 149.99,
+                image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                badge: "Bestseller",
+                benefits: "Deep hydration with diamond particles for overnight rejuvenation",
+                rating: 4.9
+            },
+            {
+                id: 2,
+                title: "24K Gold Serum",
+                type: "Serum",
+                price: 159.99,
+                originalPrice: 179.99,
+                image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                badge: "New",
+                benefits: "Anti-aging formula with pure gold flakes and collagen boosters",
+                rating: 4.8
+            },
+            {
+                id: 3,
+                title: "Caviar Eye Treatment",
+                type: "Eye Cream",
+                price: 99.99,
+                originalPrice: 119.99,
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                benefits: "Reduces dark circles and puffiness with marine caviar extract",
+                rating: 4.7
+            },
+            {
+                id: 4,
+                title: "Truffle Infused Face Oil",
+                type: "Facial Oil",
+                price: 179.99,
+                originalPrice: 199.99,
+                image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                badge: "Luxury",
+                benefits: "Rare black truffle extract for intense nourishment and glow",
+                rating: 4.9
+            },
+            {
+                id: 5,
+                title: "Pearl Brightening Mask",
+                type: "Face Mask",
+                price: 79.99,
+                originalPrice: 99.99,
+                image: "data:image/jpeg;base64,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",
+                benefits: "Pearl powder and vitamin C for instant radiance and even tone",
+                rating: 4.6
+            },
+            {
+                id: 6,
+                title: "Platinum Firming Cream",
+                type: "Moisturizer",
+                price: 199.99,
+                originalPrice: 229.99,
+                image: "https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                badge: "Anti-Aging",
+                benefits: "Micro-platinum particles for intense lifting and firming",
+                rating: 4.8
+            },
+            {
+                id: 7,
+                title: "Rose Quartz Facial Roller",
+                type: "Tool",
+                price: 59.99,
+                originalPrice: 79.99,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8ynGWhqyHgjPFjVHYoaxAYGn8jgNAZJt-yA&s",
+                benefits: "Genuine rose quartz stone for lymphatic drainage and glow",
+                rating: 4.7
+            },
+            {
+                id: 8,
+                title: "Diamond Dust Exfoliator",
+                type: "Exfoliator",
+                price: 89.99,
+                originalPrice: 109.99,
+                image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                badge: "New",
+                benefits: "Micro-diamond particles for gentle yet effective exfoliation",
+                rating: 4.8
+            }
+        ];
+
+        // Function to render star ratings
+        function renderStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+
+        // Display products
+        function displayProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            
+            skincareProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                let badge = '';
+                if (product.badge) {
+                    badge = `<span class="product-badge">${product.badge}</span>`;
+                }
+                
+                const stars = renderStars(product.rating);
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.title}" loading="lazy">
+                        ${badge}
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">${product.type}</p>
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price">
+                            <span class="current-price">$${product.price.toFixed(2)}</span>
+                            <span class="original-price">$${product.originalPrice.toFixed(2)}</span>
+                        </div>
+                        <p class="product-benefits">${product.benefits}</p>
+                        <div style="margin-bottom: 15px;">
+                            ${stars}
+                        </div>
+                        <button class="add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to "Add to Cart" buttons
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    const product = skincareProducts.find(p => p.id === productId);
+                    alert(`${product.title} added to cart!`);
+                    // In a real implementation, you would call addToCart(product)
+                });
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', displayProducts);
+    </script>
+</body>
+</html>

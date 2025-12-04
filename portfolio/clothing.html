@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub | Premium Clothing Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #e63946;
+            --secondary: #f1faee;
+            --accent: #a8dadc;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gray: #777777;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.8rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: var(--primary);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn:hover {
+            background: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin: 0 15px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icons i {
+            font-size: 1.4rem;
+            margin-left: 20px;
+            cursor: pointer;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            position: relative;
+            height: auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.7s;
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .category-content {
+            padding: 30px;
+            background: white;
+            color: var(--dark);
+        }
+        
+        .category-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .category-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: auto;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.7s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        .product-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+        }
+        
+        .product-review {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Special Offers */
+        .offers {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+        }
+        
+        .offer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        
+        .offer-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+        }
+        
+        .offer-img {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .offer-img img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .offer-content {
+            flex: 2;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .offer-badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .offer-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .offer-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .countdown-item {
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .countdown-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        
+        /* Testimonials */
+        .testimonials-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .testimonial-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .testimonial-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid var(--accent);
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .testimonial-role {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .testimonial-rating {
+            color: #ffc107;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--dark) 0%, #2a3b5a 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 0 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: #c1121f;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            color: #bbb;
+            line-height: 1.8;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-col ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .footer-contact i {
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: #2d2d42;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #2d2d42;
+            color: #bbb;
+            font-size: 1rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .offer-card {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 50px;
+                margin-bottom: 15px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 50px;
+                padding: 15px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #c1121f;
+            transform: translateY(-5px);
+        }
+        
+        /* New Styles for Additional Images */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .gallery-item {
+            height: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .header-gallery {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 20px 0;
+            margin: 30px 0;
+            scrollbar-width: thin;
+        }
+        
+        .header-gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .header-gallery::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .header-gallery-item {
+            flex: 0 0 auto;
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header-gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .category-header img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        /* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    /* Global adjustments */
+    body {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    .container {
+        padding: 0 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .section {
+        padding: 40px 0;
+        min-height: auto;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        width: 100%;
+        text-align: center;
+        margin: 5px 0;
+    }
+    
+    /* Header adjustments */
+    header {
+        padding: 10px 0;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+    
+    .nav-menu li {
+        margin: 0 8px;
+    }
+    
+    .nav-menu a {
+        font-size: 0.9rem;
+    }
+    
+    .nav-icons {
+        margin-top: 10px;
+    }
+    
+    .nav-icons i {
+        margin: 0 10px;
+        font-size: 1.2rem;
+    }
+    
+    /* Hero section */
+    .hero {
+        height: 70vh;
+        background-attachment: scroll;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    /* Categories grid */
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .category-card {
+        margin: 0 auto;
+        max-width: 100%;
+    }
+    
+    .category-content {
+        padding: 20px;
+    }
+    
+    .category-content h3 {
+        font-size: 1.4rem;
+    }
+    
+    /* Products grid */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .product-card {
+        margin: 0 auto;
+        max-width: 100%;
+    }
+    
+    .product-info {
+        padding: 20px;
+    }
+    
+    .product-title {
+        font-size: 1.2rem;
+    }
+    
+    .product-price {
+        font-size: 1.3rem;
+    }
+    
+    /* Special offers */
+    .offer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .offer-card {
+        flex-direction: column;
+        max-width: 100%;
+    }
+    
+    .offer-content {
+        padding: 20px;
+    }
+    
+    .offer-content h3 {
+        font-size: 1.4rem;
+    }
+    
+    .countdown {
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .countdown-item {
+        min-width: 50px;
+        padding: 8px;
+    }
+    
+    .countdown-value {
+        font-size: 1.2rem;
+    }
+    
+    /* Testimonials */
+    .testimonials-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .testimonial-card {
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+    
+    .testimonial-text {
+        font-size: 1rem;
+    }
+    
+    /* Newsletter */
+    .newsletter {
+        padding: 60px 0;
+    }
+    
+    .newsletter h2 {
+        font-size: 1.8rem;
+    }
+    
+    .newsletter p {
+        font-size: 1rem;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form input {
+        border-radius: 25px;
+        margin-bottom: 10px;
+        padding: 15px 20px;
+    }
+    
+    .newsletter-form button {
+        border-radius: 25px;
+        padding: 15px;
+    }
+    
+    /* Footer */
+    footer {
+        padding: 50px 0 20px;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-col h3 {
+        font-size: 1.2rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    .copyright {
+        margin-top: 40px;
+        padding-top: 20px;
+    }
+    
+    /* Image galleries */
+    .image-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 30px 0;
+    }
+    
+    .header-gallery {
+        padding: 15px 0;
+        margin: 20px 0;
+    }
+    
+    .header-gallery-item {
+        width: 150px;
+    }
+    
+    .category-header img {
+        margin-bottom: 15px;
+    }
+    
+    /* Back to top button */
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Extra small devices (phones, 480px and down) */
+@media (max-width: 480px) {
+    .hero {
+        height: 60vh;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .nav-menu li {
+        margin: 5px 0;
+    }
+    
+    .header-gallery-item {
+        width: 120px;
+    }
+    
+    .product-meta {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .countdown-item {
+        min-width: 45px;
+        padding: 6px;
+    }
+    
+    .countdown-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* Fix for very small screens */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .header-gallery-item {
+        width: 100px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Prevent horizontal scrolling */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Ensure images don't overflow */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Fix for any potential overflow issues */
+* {
+    box-sizing: border-box;
+}
+
+/* Header Responsive Styles */
+@media (max-width: 992px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+    
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        order: 3;
+        margin-top: 15px;
+        gap: 10px;
+    }
+    
+    .nav-menu li {
+        margin: 0 8px;
+    }
+    
+    .nav-menu a {
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+        margin-right: auto;
+    }
+    
+    .nav-icons {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 5px 0;
+    }
+    
+    .navbar {
+        padding: 10px 0;
+    }
+    
+    .logo {
+        font-size: 1.6rem;
+    }
+    
+    .logo i {
+        font-size: 1.8rem;
+        margin-right: 8px;
+    }
+    
+    .nav-menu {
+        gap: 8px;
+        margin-top: 12px;
+    }
+    
+    .nav-menu li {
+        margin: 0 5px;
+    }
+    
+    .nav-menu a {
+        font-size: 0.9rem;
+        padding: 5px 0;
+    }
+    
+    .nav-icons i {
+        font-size: 1.2rem;
+        margin-left: 15px;
+    }
+    
+    .cart-count {
+        width: 16px;
+        height: 16px;
+        font-size: 0.65rem;
+        top: -6px;
+        right: -6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-menu {
+        gap: 5px;
+    }
+    
+    .nav-menu li {
+        margin: 0 3px;
+    }
+    
+    .nav-menu a {
+        font-size: 0.85rem;
+    }
+    
+    .nav-icons i {
+        font-size: 1.1rem;
+        margin-left: 12px;
+    }
+    
+    .logo {
+        font-size: 1.4rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+        margin-right: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+    
+    .nav-menu {
+        display: none; /* Hide full menu on very small screens */
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+    
+    .nav-icons {
+        display: flex;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    
+    .nav-icons i {
+        font-size: 1rem;
+        margin-left: 10px;
+    }
+    
+    /* Add mobile menu button */
+    .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--dark);
+        cursor: pointer;
+        margin-left: 15px;
+    }
+    
+    /* Mobile menu styles */
+    .nav-menu.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        padding: 20px;
+        z-index: 1000;
+    }
+    
+    .nav-menu.mobile-open li {
+        margin: 10px 0;
+        text-align: center;
+    }
+    
+    .nav-menu.mobile-open a {
+        font-size: 1.1rem;
+        padding: 10px 0;
+        display: block;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .logo i {
+        font-size: 1.3rem;
+        margin-right: 5px;
+    }
+    
+    .nav-icons i {
+        font-size: 0.9rem;
+        margin-left: 8px;
+    }
+    
+    .cart-count {
+        width: 14px;
+        height: 14px;
+        font-size: 0.6rem;
+        top: -5px;
+        right: -5px;
+    }
+}
+
+/* Ensure header never gets cut off */
+header {
+    min-height: 60px;
+    overflow: visible;
+}
+
+.navbar {
+    min-height: 60px;
+    align-items: center;
+}
+
+/* Prevent text wrapping in logo */
+.logo {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ensure all header content remains visible */
+.container {
+    overflow: visible;
+}
+
+/* Fix for any potential overflow issues in header */
+#header {
+    overflow: visible;
+}
+
+.navbar > * {
+    flex-shrink: 0;
+}
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo"><i class="fas fa-tshirt"></i>Fashion<span>Hub</span></a>
+                
+                <ul class="nav-menu">
+                    <li><a href="#men">Men</a></li>
+                    <li><a href="#women">Women</a></li>
+                    <li><a href="#kids">Kids</a></li>
+                    <li><a href="#new">New Arrivals</a></li>
+                    <li><a href="#sale">Sale</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-user"></i>
+                    <i class="fas fa-shopping-cart"><span class="cart-count">3</span></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Unique Style</h1>
+                <p>Explore our latest collection of premium clothing for every occasion. From casual wear to formal attire, we have everything you need.</p>
+                <div class="hero-buttons">
+                    <a href="#men" class="btn">Shop Men</a>
+                    <a href="#women" class="btn btn-outline">Shop Women</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Section -->
+    <section class="section" id="men">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://jdinstitute.ac.in/wp-content/uploads/2021/01/104-Fashion-styling-for-men.jpeg" alt="Men's Fashion">
+                <h2 class="section-title">Men's Collection</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWVucyUyMGZhc2hpb258ZW58MHx8MHx8fDA%3D" alt="Men's Fashion 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Men's Fashion 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://louisphilippe.abfrl.in/blog/wp-content/uploads/2024/10/LP-1248-Revised-1.jpg" alt="Men's Fashion 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://i.pinimg.com/564x/bf/e0/39/bfe03930f2a1bfff7515a14dc47d34d1.jpg" alt="Men's Fashion 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://i.pinimg.com/236x/87/a1/9e/87a19ee3837209863607750cbbb4eb84.jpg" alt="Men's Fashion 5">
+                </div>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://cdn.shopify.com/s/files/1/0080/4844/3455/files/Mens_Fashion_Trends_2025.png?v=1745563765" alt="Men's Formal Wear">
+                    <div class="category-content">
+                        <h3>Formal Wear</h3>
+                        <p>Elegant suits and dress shirts for special occasions</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Men's Casual Wear">
+                    <div class="category-content">
+                        <h3>Casual Wear</h3>
+                        <p>Comfortable and stylish everyday clothing</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1036&q=80" alt="Men's Accessories">
+                    <div class="category-content">
+                        <h3>Accessories</h3>
+                        <p>Complete your look with our selection of accessories</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://i.etsystatic.com/24512336/r/il/91d713/2502167519/il_570xN.2502167519_hfjx.jpg" alt="Men's Fashion 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2195768427.jpg?q=w_1110,c_fill" alt="Men's Fashion 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.shopify.com/s/files/1/0347/3225/files/1930_s_MensFashion_3_600x600.png?v=1703927241" alt="Men's Fashion 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://static.independent.co.uk/2024/01/24/15/bright%20colours%202.png" alt="Men's Fashion 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Section -->
+    <section class="section" id="women" style="background-color: #f7f7f7;">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://static.independent.co.uk/2025/08/16/17/SEI262322189.jpg?quality=75&width=640&crop=3%3A2%2Csmart&auto=webp" alt="Women's Fashion">
+                <h2 class="section-title">Women's Collection</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=772&q=80" alt="Women's Fashion 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1760&q=80" alt="Women's Fashion 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1525299374597-911581e1bdef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Women's Fashion 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=c crop&w=774&q=80" alt="Women's Fashion 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Women's Fashion 5">
+                </div>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://cdn-cmimgopt.citymall.live/cmimgopt-7da64c30-af75-4d8c-b0e0-c1d03630bebe.webp" alt="Women's Dresses">
+                    <div class="category-content">
+                        <h3>Dresses</h3>
+                        <p>From casual sundresses to elegant evening gowns</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=772&q=80" alt="Women's Tops">
+                    <div class="category-content">
+                        <h3>Tops & Blouses</h3>
+                        <p>Stylish tops for every season and occasion</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://media.istockphoto.com/id/1018293976/photo/attractive-fashionable-woman-posing-in-white-trendy-sweater-beige-pants-and-autumn-heels-on.jpg?s=612x612&w=0&k=20&c=_CLawpZw6l9z0uV4Uon-7lqaS013E853ub883pkIK3c=" alt="Women's Accessories">
+                    <div class="category-content">
+                        <h3>Accessories</h3>
+                        <p>Jewelry, bags, and more to complete your look</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://media.gettyimages.com/id/865393164/photo/interior-of-a-store-selling-womens-clothes-and-accessories.jpg?s=612x612&w=gi&k=20&c=FkNrT1fH35E1mJROn-XHfkN2A9Bf9bFWN7USnfLBoO0=" alt="Women's Fashion 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://clickamericana.com/wp-content/uploads/Vintage-60s-Bobbie-Brooks-fashion-for-women-from-1964-at-ClickAmericana_com.jpg" alt="Women's Fashion 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWY9jWOlqJ3Eq8xad3FrK4rSwXKlVurxECE934fhx8vxCUee3vn8gkBkfYHiXIYfFAfVN9HQ2TrZ6FngecMJjAldwy_MCtvLvdW7iOPp_dskb4OH_TO3VfzaChMBHgT-LaOIg-SfuHrVUqFSzY1QY7s8ckhDSoPlfotd3t14YQLAwY5HFJZqEE8gHpyD8/s3250/pexels-jennifer-enujiugha-2395921.jpg" alt="Women's Fashion 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/236x/ef/fa/34/effa349166d80e9abf5b46b26a1f9a7e.jpg" alt="Women's Fashion 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Section -->
+    <section class="section" id="kids">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Kids Fashion">
+                <h2 class="section-title">Kids' Collection</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://bluejay.com.my/wp-content/uploads/2021/12/Kids-clothes-Hong-Kong-seed.jpg" alt="Kids Fashion 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Kids Fashion 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1036&q=80" alt="Kids Fashion 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://cwb-online.co/wp-content/uploads/2024/08/Childrens-Show-Fashion-Show-group-shot-1000-x-666.jpg" alt="Kids Fashion 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://www.kalkifashion.com/blogs/wp-content/uploads/2024/05/How_To_Ensure_You_Are_Choosing_Comfortable_Indian_Clothing_For_Your-scaled.jpg" alt="Kids Fashion 5">
+                </div>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://static.thatsup.co/content/img/article/22/sep/where-to-find-the-best-childrens-clothes-shops-in-london-thumb_large.jpg" alt="Kids' Clothing">
+                    <div class="category-content">
+                        <h3>Boys' Clothing</h3>
+                        <p>Comfortable and durable clothes for active boys</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://assets.simpleviewinc.com/simpleview/image/fetch/c_fill,f_jpg,h_511,q_75,w_766/https://assets.dam.simpleviewinc.com/asset/638e179bfc6a030011203a52" alt="Kids' Clothing">
+                    <div class="category-content">
+                        <h3>Girls' Clothing</h3>
+                        <p>Adorable and stylish outfits for girls of all ages</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://media.blackandwhite-ff.com/10000/ef06baf1-2244-43d3-9879-3f1ed2b15d4b_tophero.jpg" alt="Kids' Accessories">
+                    <div class="category-content">
+                        <h3>Accessories</h3>
+                        <p>Hats, shoes, and more for the little ones</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/5gWDPL_zPjM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCr9ubN4wMp93yFOrYE5WjWfFs0Cw" alt="Kids Fashion 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/347W15VAm-E/sddefault.jpg" alt="Kids Fashion 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/81/c2/d6/81c2d6f7c28219ec7d7ac67f43f7b2b4.jpg" alt="Kids Fashion 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/9a/d9/5a/9ad95ab4524d30e9b7ae71f0fbc60878.jpg" alt="Kids Fashion 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" id="new" style="background-color: #f7f7f7;">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="New Arrivals">
+                <h2 class="section-title">New Arrivals</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://media.istockphoto.com/id/854321536/photo/look-at-this-gorgeous-dress.jpg?s=612x612&w=0&k=20&c=UyxEiEddYEFQPAoopwYs-_8xJ5vp0vKE0Sl3GnrQpK8=" alt="New Arrivals 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1036&q=80" alt="New Arrivals 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=699&q=80" alt="New Arrivals 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://imageio.forbes.com/specials-images/imageserve/63ef8848df3e33323a36e6a9/Fast-Fashion--Woman-Shopping-In-Cloth-Store--Shopping-Trendy-Clothes-/960x0.jpg?height=473&width=711&fit=bounds" alt="New Arrivals 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://img.freepik.com/premium-photo/clothes-shopping-store-fashion-sale-shopping_926154-529.jpg" alt="New Arrivals 5">
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://cdn.mos.cms.futurecdn.net/zmuGuAsnoSQCPuxthUp64T.jpg" alt="Denim Jacket">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Classic Denim Jacket</h3>
+                        <p class="product-price">$79.99 <span class="original-price">$99.99</span></p>
+                        <p class="product-desc">Premium quality denim jacket with a modern fit and classic style. Perfect for layering in all seasons.</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="product-review">(128 reviews)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://www.apparelgroup.com/en/wp-content/uploads/2023/07/the-best-summer-dresses-for-a-stylish-wardrobe-img-1.webp" alt="Summer Dress">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Floral Summer Dress</h3>
+                        <p class="product-price">$59.99</p>
+                        <p class="product-desc">Lightweight and comfortable summer dress with beautiful floral pattern. Perfect for warm days and special occasions.</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="product-review">(96 reviews)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://3.imimg.com/data3/LR/VH/MY-12901659/men-printed-shirts-500x500.jpg" alt="Casual Shirt">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Casual Linen Shirt</h3>
+                        <p class="product-price">$49.99 <span class="original-price">$64.99</span></p>
+                        <p class="product-desc">Breathable linen shirt perfect for casual outings and summer days. Available in multiple colors.</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="product-review">(75 reviews)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://campussutra.com/cdn/shop/files/CSMSSRT9875_1_39b11df8-fc6a-4905-8403-f6148608a549.jpg?v=1755684710&width=1080" alt="New Arrivals 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://assets.ajio.com/medias/sys_master/root/20240813/wiWP/66bb4e8c1d763220fa769ab0/-473Wx593H-700284779-multi-MODEL2.jpg" alt="New Arrivals 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/a1g2yy_eaKA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDErmjH3DDmER148d_L4xtVUpc2dw" alt="New Arrivals 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/shirt/a/q/w/l-w2-chex-red-saadiwala-original-imah3zthydygqeyb.jpeg?q=90&crop=false" alt="New Arrivals 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="section offers" id="sale">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Special Offers">
+                <h2 class="section-title">Special Offers</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://static.independent.co.uk/2024/01/23/09/mens%20fashion%20week.png" alt="Special Offers 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://www.panaprium.com/cdn/shop/articles/different_fashion_styles_up.jpg?v=1712222301&width=1024" alt="Special Offers 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://static.fibre2fashion.com//articleresources/images/23/2287/SS988ebe_Small.jpg" alt="Special Offers 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Special Offers 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=930&q=80" alt="Special Offers 5">
+                </div>
+            </div>
+            
+            <div class="offer-container">
+                <div class="offer-card">
+                    <div class="offer-img">
+                        <img src="https://www.mcarthurglen.com/globalassets/global--page-specific/global-campaign-southern-europe/2025/2025-sale-ss25/sale-ss25/plu-duo-female-acc-hol-shop-blue-sky_whats-on-feature-card_1804x1354px.jpg?preset=contain-xl" alt="Sale Offer">
+                    </div>
+                    <div class="offer-content">
+                        <span class="offer-badge">50% OFF</span>
+                        <h3>Summer Sale</h3>
+                        <p>Get up to 50% off on selected summer items. Limited time offer! Don't miss out on our biggest sale of the season.</p>
+                        <div class="countdown">
+                            <div class="countdown-item">
+                                <div class="countdown-value">2</div>
+                                <div class="countdown-label">Days</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value">12</div>
+                                <div class="countdown-label">Hours</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value">45</div>
+                                <div class="countdown-label">Mins</div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-img">
+                        <img src="https://www.timeoutdubai.com/cloud/timeoutdubai/2025/05/21/Amazon-Mega-Summer-Sale.jpg" alt="New Arrivals">
+                    </div>
+                    <div class="offer-content">
+                        <span class="offer-badge">NEW</span>
+                        <h3>New Arrivals</h3>
+                        <p>Check out our latest collection of trendy outfits for the season. Fresh styles just arrived in store!</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://media.istockphoto.com/id/941377004/photo/brunette-female-customer-selecting-basic-garments-at-the-store.jpg?s=612x612&w=0&k=20&c=la0T90z2EOu5YPuT6QlspixSUM2ZsgWy76BVEpUn6xE=" alt="Special Offers 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://morning.lk/wp-content/uploads/2024/02/IMAGE-07.jpg" alt="Special Offers 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/5264917/pexels-photo-5264917.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Special Offers 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://amirabd.com/wp-content/uploads/2024/12/DSC04790-scaled.jpg" alt="Special Offers 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <div class="category-header">
+                <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Customer Testimonials">
+                <h2 class="section-title">What Our Customers Say</h2>
+            </div>
+            
+            <div class="header-gallery">
+                <div class="header-gallery-item">
+                    <img src="https://photoheads.co.uk/wp-content/uploads/2020/05/headshot-with-client-testimonial.jpg" alt="Testimonials 1">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://www.shutterstock.com/image-photo/advertising-testimonial-photo-portrait-young-260nw-2525018795.jpg" alt="Testimonials 2">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Testimonials 3">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Testimonials 4">
+                </div>
+                <div class="header-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=772&q=80" alt="Testimonials 5">
+                </div>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <div class="testimonial-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Customer">
+                    </div>
+                    <p class="testimonial-text">"The quality of the clothes is exceptional. I've been shopping here for years and never been disappointed! Their customer service is also top-notch."</p>
+                    <p class="testimonial-author">Michael Johnson</p>
+                    <p class="testimonial-role">Regular Customer</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-img">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=772&q=80" alt="Customer">
+                    </div>
+                    <p class="testimonial-text">"Fast shipping and perfect fit! I love their style and the clothes always look exactly like on the website. Highly recommend this store!"</p>
+                    <p class="testimonial-author">Sarah Williams</p>
+                    <p class="testimonial-role">Fashion Blogger</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-img">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=c crop&w=774&q=80" alt="Customer">
+                    </div>
+                    <p class="testimonial-text">"Great prices for such high-quality clothing. I always find what I'm looking for, and their seasonal sales are amazing!"</p>
+                    <p class="testimonial-author">James Wilson</p>
+                    <p class="testimonial-role">Frequent Shopper</p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://www.shutterstock.com/image-photo/happy-beautiful-head-shot-portrait-260nw-2595657701.jpg" alt="Testimonials 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://thumbs.dreamstime.com/b/head-shot-portrait-handsome-smiling-young-male-looking-camera-shiny-smile-head-shot-photography-portrait-handsome-smiling-young-357008454.jpg" alt="Testimonials 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://thumbs.dreamstime.com/b/happy-middle-aged-senior-man-standing-home-close-up-portrait-smiling-older-mature-years-old-handsome-man-looking-camera-388339807.jpg" alt="Testimonials 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://vocalvideo.com/resources/content/images/size/w1920/2021/06/video-testimonial-app.jpeg" alt="Testimonials 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get the latest updates on new products, special offers, and fashion tips. Be the first to know about our exclusive deals.</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>FashionHub</h3>
+                    <p>We offer the latest fashion trends for men, women, and kids. Quality and style guaranteed. Your one-stop shop for all clothing needs.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#men">Men's Clothing</a></li>
+                        <li><a href="#women">Women's Clothing</a></li>
+                        <li><a href="#kids">Kids' Clothing</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#new">New Arrivals</a></li>
+                        <li><a href="#sale">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, New York, NY 10001</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-envelope"></i> info@fashionhub.com</p>
+                    <p><极i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM, Sun: 10AM - 6PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FashionHub. All rights reserved. Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> for fashion lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add to Cart buttons
+        const addToCartButtons = document.querySelectorAll('.btn');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (e.target.textContent === 'Add to Cart') {
+                    e.preventDefault();
+                    const cartCount = document.querySelector('.cart-count');
+                    let count = parseInt(cartCount.textContent);
+                    cartCount.textContent = count + 1;
+                    
+                    // Show added to cart feedback
+                    const originalText = e.target.innerHTML;
+                    e.target.innerHTML = '<i class="fas fa-check"></i> Added to Cart';
+                    e.target.style.background = '#28a745';
+                    
+                    setTimeout(() => {
+                        e.target.innerHTML = originalText;
+                        e.target.style.background = '';
+                    }, 2000);
+                }
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            if (email) {
+                this.innerHTML = '<p style="color: white; font-size: 1.2rem;">Thank you for subscribing!</p>';
+                setTimeout(() => {
+                    this.reset();
+                    this.innerHTML = `
+                        <input type="email" placeholder="Enter your email address">
+                        <button type="submit">Subscribe</button>
+                    `;
+                }, 3000);
+            }
+        });
+        // Search functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Create search modal
+    const searchModal = document.createElement('div');
+    searchModal.id = 'search-modal';
+    searchModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.9);
+        display: none;
+        justify-content: center;
+        align-items: flex-start;
+        z-index: 2000;
+        padding-top: 100px;
+        overflow-y: auto;
+    `;
+    
+    // Create search container
+    const searchContainer = document.createElement('div');
+    searchContainer.style.cssText = `
+        width: 90%;
+        max-width: 800px;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        position: relative;
+    `;
+    
+    // Create close button
+    const closeBtn = document.createElement('button');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.style.cssText = `
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 30px;
+        cursor: pointer;
+        color: var(--dark);
+    `;
+    
+    // Create search input
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'Search for products, categories...';
+    searchInput.style.cssText = `
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        border: 2px solid #ddd;
+        border-radius: 30px;
+        margin-bottom: 20px;
+        outline: none;
+    `;
+    
+    // Create results container
+    const resultsContainer = document.createElement('div');
+    resultsContainer.id = 'search-results';
+    resultsContainer.style.cssText = `
+        max-height: 400px;
+        overflow-y: auto;
+    `;
+    
+    // Assemble the modal
+    searchContainer.appendChild(closeBtn);
+    searchContainer.appendChild(searchInput);
+    searchContainer.appendChild(resultsContainer);
+    searchModal.appendChild(searchContainer);
+    document.body.appendChild(searchModal);
+    
+    // Search data collection
+    function collectSearchData() {
+        const searchData = [];
+        
+        // Collect category data
+        document.querySelectorAll('.category-card').forEach(card => {
+            const title = card.querySelector('h3')?.textContent || '';
+            const description = card.querySelector('p')?.textContent || '';
+            const link = card.querySelector('a')?.href || '';
+            
+            searchData.push({
+                type: 'Category',
+                title,
+                description,
+                link
+            });
+        });
+        
+        // Collect product data
+        document.querySelectorAll('.product-card').forEach(card => {
+            const title = card.querySelector('.product-title')?.textContent || '';
+            const description = card.querySelector('.product-desc')?.textContent || '';
+            const price = card.querySelector('.product-price')?.textContent || '';
+            const link = card.querySelector('a')?.href || '';
+            
+            searchData.push({
+                type: 'Product',
+                title,
+                description,
+                price,
+                link
+            });
+        });
+        
+        return searchData;
+    }
+    
+    const searchData = collectSearchData();
+    
+    // Search function
+    function performSearch(query) {
+        if (!query.trim()) {
+            return [];
+        }
+        
+        const results = [];
+        const lowercaseQuery = query.toLowerCase();
+        
+        searchData.forEach(item => {
+            const titleMatch = item.title.toLowerCase().includes(lowercaseQuery);
+            const descMatch = item.description.toLowerCase().includes(lowercaseQuery);
+            
+            if (titleMatch || descMatch) {
+                results.push(item);
+            }
+        });
+        
+        return results;
+    }
+    
+    // Display search results
+    function displayResults(results) {
+        resultsContainer.innerHTML = '';
+        
+        if (results.length === 0) {
+            resultsContainer.innerHTML = '<p style="text-align: center; padding: 20px;">No results found</p>';
+            return;
+        }
+        
+        results.forEach(result => {
+            const resultElement = document.createElement('div');
+            resultElement.style.cssText = `
+                padding: 15px;
+                border-bottom: 1px solid #eee;
+                cursor: pointer;
+                transition: background 0.3s;
+            `;
+            
+            resultElement.innerHTML = `
+                <h4 style="margin: 0 0 5px 0; color: var(--dark);">${result.title}</h4>
+                <p style="margin: 0 0 5px 0; color: var(--gray); font-size: 14px;">${result.type}</p>
+                <p style="margin: 0; color: var(--gray); font-size: 14px;">${result.description}</p>
+                ${result.price ? `<p style="margin: 5px 0; color: var(--primary); font-weight: bold;">${result.price}</p>` : ''}
+            `;
+            
+            resultElement.addEventListener('click', () => {
+                window.location.href = result.link;
+            });
+            
+            resultElement.addEventListener('mouseover', () => {
+                resultElement.style.background = '#f9f9f9';
+            });
+            
+            resultElement.addEventListener('mouseout', () => {
+                resultElement.style.background = 'white';
+            });
+            
+            resultsContainer.appendChild(resultElement);
+        });
+    }
+    
+    // Event listeners
+    document.querySelector('.fa-search').addEventListener('click', () => {
+        searchModal.style.display = 'flex';
+        searchInput.focus();
+    });
+    
+    closeBtn.addEventListener('click', () => {
+        searchModal.style.display = 'none';
+        searchInput.value = '';
+        resultsContainer.innerHTML = '';
+    });
+    
+    searchInput.addEventListener('input', () => {
+        const results = performSearch(searchInput.value);
+        displayResults(results);
+    });
+    
+    searchModal.addEventListener('click', (e) => {
+        if (e.target === searchModal) {
+            searchModal.style.display = 'none';
+            searchInput.value = '';
+            resultsContainer.innerHTML = '';
+        }
+    });
+    
+    // Close with ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchModal.style.display === 'flex') {
+            searchModal.style.display = 'none';
+            searchInput.value = '';
+            resultsContainer.innerHTML = '';
+        }
+    });
+});
+// Social media links functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Find the social icons container
+    const socialIconsContainer = document.querySelector('.social-icons');
+    
+    // If the container exists, update the links
+    if (socialIconsContainer) {
+        // Clear the placeholder links
+        socialIconsContainer.innerHTML = '';
+        
+        // Define the social media links with actual URLs
+        const socialLinks = [
+            { 
+                platform: 'Facebook', 
+                icon: 'fab fa-facebook-f', 
+                url: 'https://www.facebook.com/FashionHubOfficial', 
+                color: '#3b5998' 
+            },
+            { 
+                platform: 'Twitter', 
+                icon: 'fab fa-twitter', 
+                url: 'https://twitter.com/FashionHub', 
+                color: '#1da1f2' 
+            },
+            { 
+                platform: 'Instagram', 
+                icon: 'fab fa-instagram', 
+                url: 'https://www.instagram.com/FashionHubOfficial', 
+                color: '#e1306c' 
+            },
+            { 
+                platform: 'Pinterest', 
+                icon: 'fab fa-pinterest', 
+                url: 'https://www.pinterest.com/FashionHub', 
+                color: '#bd081c' 
+            },
+            { 
+                platform: 'YouTube', 
+                icon: 'fab fa-youtube', 
+                url: 'https://www.youtube.com/c/FashionHub', 
+                color: '#ff0000' 
+            }
+        ];
+        
+        // Create and append the social media links
+        socialLinks.forEach(link => {
+            const anchor = document.createElement('a');
+            anchor.href = link.url;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+            anchor.title = `Follow us on ${link.platform}`;
+            anchor.style.cssText = `
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 45px;
+                height: 45px;
+                background: #2d2d42;
+                border-radius: 50%;
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-size: 1.2rem;
+                margin: 0 5px;
+            `;
+            
+            // Add hover effect
+            anchor.addEventListener('mouseover', function() {
+                this.style.background = link.color;
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            anchor.addEventListener('mouseout', function() {
+                this.style.background = '#2d2d42';
+                this.style.transform = 'translateY(0)';
+            });
+            
+            const icon = document.createElement('i');
+            icon.className = link.icon;
+            
+            anchor.appendChild(icon);
+            socialIconsContainer.appendChild(anchor);
+        });
+    }
+});
+// Contact information functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the footer contact section
+    const footerContact = document.querySelector('.footer-contact');
+    
+    if (footerContact) {
+        // Get all the contact paragraphs
+        const contactParagraphs = footerContact.querySelectorAll('p');
+        
+        // Add click functionality to each contact item
+        contactParagraphs.forEach(paragraph => {
+            // Make paragraph clickable
+            paragraph.style.cursor = 'pointer';
+            paragraph.style.transition = 'color 0.3s';
+            
+            // Add hover effect
+            paragraph.addEventListener('mouseover', function() {
+                this.style.color = '#e63946';
+            });
+            
+            paragraph.addEventListener('mouseout', function() {
+                this.style.color = '#bbb';
+            });
+            
+            // Add click functionality based on content
+            const text = paragraph.textContent;
+            const icon = paragraph.querySelector('i');
+            
+            if (icon) {
+                if (icon.classList.contains('fa-map-marker-alt')) {
+                    // Address - open in Google Maps
+                    paragraph.addEventListener('click', function() {
+                        window.open('https://maps.google.com/?q=123+Fashion+Street,+New+York,+NY+10001', '_blank');
+                    });
+                    paragraph.title = 'Open in Google Maps';
+                }
+                else if (icon.classList.contains('fa-phone')) {
+                    // Phone number - initiate call on mobile, copy to clipboard on desktop
+                    paragraph.addEventListener('click', function() {
+                        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+                            window.location.href = 'tel:+12345678900';
+                        } else {
+                            navigator.clipboard.writeText('+1 (234) 567-8900')
+                                .then(() => {
+                                    const originalText = paragraph.textContent;
+                                    paragraph.textContent = 'Phone number copied to clipboard!';
+                                    setTimeout(() => {
+                                        paragraph.textContent = originalText;
+                                    }, 2000);
+                                })
+                                .catch(err => {
+                                    console.error('Failed to copy: ', err);
+                                });
+                        }
+                    });
+                    paragraph.title = 'Click to call or copy phone number';
+                }
+                else if (icon.classList.contains('fa-envelope')) {
+                    // Email - open default email client
+                    paragraph.addEventListener('click', function() {
+                        window.location.href = 'mailto:info@fashionhub.com';
+                    });
+                    paragraph.title = 'Send us an email';
+                }
+                else if (icon.classList.contains('fa-clock')) {
+                    // Business hours - show detailed schedule on click
+                    paragraph.addEventListener('click', function() {
+                        alert('Our Business Hours:\n\nMonday - Saturday: 9:00 AM - 8:00 PM\nSunday: 10:00 AM - 6:00 PM\n\nWe are closed on major holidays.');
+                    });
+                    paragraph.title = 'View detailed business hours';
+                }
+            }
+        });
+        
+        // Add a clickable heading for contact form
+        const contactHeading = footerContact.querySelector('h3');
+        if (contactHeading) {
+            contactHeading.style.cursor = 'pointer';
+            contactHeading.addEventListener('click', function() {
+                // Scroll to the newsletter section or show a contact form
+                const newsletterSection = document.querySelector('.newsletter');
+                if (newsletterSection) {
+                    newsletterSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            contactHeading.title = 'Click to subscribe to our newsletter';
+        }
+    }
+});
+    </script>
+</body>
+</html>

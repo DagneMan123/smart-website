@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Designer Sunglasses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            padding: 40px 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #222;
+            font-weight: 300;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #555, transparent);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .sunglass-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+        
+        .sunglass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .image-container {
+            height: 280px;
+            overflow: hidden;
+            background: #f1f1f1;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            padding: 20px;
+        }
+        
+        .sunglass-card:hover .image-container img {
+            transform: scale(1.05);
+        }
+        
+        .info {
+            padding: 25px;
+            border-top: 1px solid #eee;
+        }
+        
+        .brand {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #111;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .model {
+            color: #777;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+        
+        .price {
+            font-weight: 600;
+            color: #b8860b;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #222;
+            color: white;
+            border-color: #222;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #b8860b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .filter-buttons {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Luxury Designer Sunglasses</h1>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Collections</button>
+            <button class="filter-btn" data-filter="ray-ban">Ray-Ban</button>
+            <button class="filter-btn" data-filter="oakley">Oakley</button>
+            <button class="filter-btn" data-filter="gucci">Gucci</button>
+            <button class="filter-btn" data-filter="prada">Prada</button>
+            <button class="filter-btn" data-filter="dior">Dior</button>
+        </div>
+        
+        <div class="gallery" id="sunglassesGallery">
+            <!-- Sunglasses will be added here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sunglasses data with professional images
+            const sunglasses = [
+                {
+                    id: 1,
+                    brand: "Ray-Ban",
+                    model: "Aviator Classic Gold",
+                    price: "$215",
+                    image: "https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "ray-ban",
+                    badge: "Bestseller"
+                },
+                {
+                    id: 2,
+                    brand: "Oakley",
+                    model: "Holbrook Matte Black",
+                    price: "$189",
+                    image: "https://images.pexels.com/photos/157888/fashion-glasses-go-pro-female-157888.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "oakley",
+                    badge: "New"
+                },
+                {
+                    id: 3,
+                    brand: "Gucci",
+                    model: "GG0397S Havana",
+                    price: "$420",
+                    image: "https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "gucci",
+                    badge: "Luxury"
+                },
+                {
+                    id: 4,
+                    brand: "Prada",
+                    model: "PR 16WS Black",
+                    price: "$375",
+                    image: "https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "prada",
+                    badge: "Exclusive"
+                },
+                {
+                    id: 5,
+                    brand: "Ray-Ban",
+                    model: "Wayfarer Classic Tortoise",
+                    price: "$165",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhlKeVJczkeRLQraXGxmRcOAHeLH-ZB3xYag&s",
+                    category: "ray-ban",
+                    badge: "Iconic"
+                },
+                {
+                    id: 6,
+                    brand: "Oakley",
+                    model: "Flak 2.0 XL Polarized",
+                    price: "$232",
+                    image: "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "oakley",
+                    badge: "Sport"
+                },
+                {
+                    id: 7,
+                    brand: "Gucci",
+                    model: "GG0061S Gold",
+                    price: "$480",
+                    image: "https://images.pexels.com/photos/1456705/pexels-photo-1456705.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "gucci",
+                    badge: "Premium"
+                },
+                {
+                    id: 8,
+                    brand: "Prada",
+                    model: "PR 17ZS Silver",
+                    price: "$395",
+                    image: "https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "prada",
+                    badge: "Elegant"
+                },
+                {
+                    id: 9,
+                    brand: "Dior",
+                    model: "Soreal Black",
+                    price: "$525",
+                    image: "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "dior",
+                    badge: "Haute"
+                },
+                {
+                    id: 10,
+                    brand: "Ray-Ban",
+                    model: "Clubmaster Havana",
+                    price: "$195",
+                    image: "https://images.pexels.com/photos/1081685/pexels-photo-1081685.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "ray-ban",
+                    badge: "Classic"
+                },
+                {
+                    id: 11,
+                    brand: "Dior",
+                    model: "So Stellaire 01",
+                    price: "$580",
+                    image: "https://images.pexels.com/photos/2531553/pexels-photo-2531553.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    category: "dior",
+                    badge: "Limited"
+                },
+                {
+                    id: 12,
+                    brand: "Oakley",
+                    model: "Frogskins Matte Rootbeer",
+                    price: "$175",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHceAxyQdofULDVq53x7XCRNobmHyb1t46Bw&s",
+                    category: "oakley",
+                    badge: "Retro"
+                }
+            ];
+
+            // Display all sunglasses initially
+            displaySunglasses(sunglasses);
+
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filter = button.dataset.filter;
+                    if (filter === 'all') {
+                        displaySunglasses(sunglasses);
+                    } else {
+                        const filteredSunglasses = sunglasses.filter(sunglass => 
+                            sunglass.category === filter
+                        );
+                        displaySunglasses(filteredSunglasses);
+                    }
+                });
+            });
+
+            // Function to display sunglasses
+            function displaySunglasses(sunglassesArray) {
+                const gallery = document.getElementById('sunglassesGallery');
+                gallery.innerHTML = '';
+
+                sunglassesArray.forEach(sunglass => {
+                    const card = document.createElement('div');
+                    card.className = 'sunglass-card';
+                    card.innerHTML = `
+                        <div class="image-container">
+                            <img src="${sunglass.image}" alt="${sunglass.brand} ${sunglass.model}" loading="lazy">
+                            ${sunglass.badge ? `<div class="badge">${sunglass.badge}</div>` : ''}
+                        </div>
+                        <div class="info">
+                            <div class="brand">${sunglass.brand}</div>
+                            <div class="model">${sunglass.model}</div>
+                            <div class="price">${sunglass.price}</div>
+                        </div>
+                    `;
+                    gallery.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

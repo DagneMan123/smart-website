@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --danger-color: #ff3333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            display: flex;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .search-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .store-locator {
+            display: flex;
+            gap: 20px;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .store-locator {
+                flex-direction: row;
+            }
+        }
+
+        .map-container {
+            flex: 2;
+            height: 500px;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        .store-list {
+            flex: 1;
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .store-card {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .store-card:hover {
+            background-color: #f8f9fa;
+        }
+
+        .store-card.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .store-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .store-distance {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .store-address, .store-hours, .store-phone {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .store-address i, .store-hours i, .store-phone i {
+            color: var(--primary-color);
+        }
+
+        .no-stores {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-store"></i> Find a Store</h1>
+            <p>Locate our stores near you</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Enter your city, zip code, or address">
+            <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+
+        <div class="filter-options">
+            <button class="filter-btn active" data-filter="all">All Stores</button>
+            <button class="filter-btn" data-filter="featured">Featured</button>
+            <button class="filter-btn" data-filter="open-now">Open Now</button>
+            <button class="filter-btn" data-filter="with-stock">With Stock</button>
+        </div>
+
+        <div class="store-locator">
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="spinner"></div>
+            </div>
+            <div class="store-list">
+                <div class="no-stores">
+                    <i class="fas fa-map-marker-alt" style="font-size: 24px; margin-bottom: 10px;"></i>
+                    <p>Search for stores near your location</p>
+                </div>
+                <!-- Store cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample store data (in a real app, this would come from an API)
+            const stores = [
+                {
+                    id: 1,
+                    name: "Downtown Flagship Store",
+                    address: "123 Main Street, New York, NY 10001",
+                    phone: "(212) 555-1234",
+                    hours: "Mon-Fri: 9AM-9PM, Sat-Sun: 10AM-8PM",
+                    latitude: 40.7128,
+                    longitude: -74.0060,
+                    distance: "0.5 miles",
+                    featured: true,
+                    openNow: true,
+                    hasStock: true
+                },
+                {
+                    id: 2,
+                    name: "Midtown Shopping Center",
+                    address: "456 Broadway, New York, NY 10003",
+                    phone: "(212) 555-5678",
+                    hours: "Mon-Sat: 10AM-8PM, Sun: 11AM-6PM",
+                    latitude: 40.7328,
+                    longitude: -73.9860,
+                    distance: "1.2 miles",
+                    featured: false,
+                    openNow: true,
+                    hasStock: true
+                },
+                {
+                    id: 3,
+                    name: "Uptown Boutique",
+                    address: "789 Central Park West, New York, NY 10024",
+                    phone: "(212) 555-9012",
+                    hours: "Mon-Fri: 11AM-7PM, Sat: 10AM-6PM, Sun: Closed",
+                    latitude: 40.7828,
+                    longitude: -73.9660,
+                    distance: "2.5 miles",
+                    featured: true,
+                    openNow: false,
+                    hasStock: false
+                },
+                {
+                    id: 4,
+                    name: "Brooklyn Outlet",
+                    address: "321 Atlantic Ave, Brooklyn, NY 11201",
+                    phone: "(718) 555-3456",
+                    hours: "Mon-Sun: 10AM-9PM",
+                    latitude: 40.6868,
+                    longitude: -73.9960,
+                    distance: "3.1 miles",
+                    featured: false,
+                    openNow: true,
+                    hasStock: true
+                },
+                {
+                    id: 5,
+                    name: "Queens Plaza",
+                    address: "654 Queens Blvd, Queens, NY 11377",
+                    phone: "(718) 555-7890",
+                    hours: "Mon-Fri: 9AM-8PM, Sat-Sun: 10AM-7PM",
+                    latitude: 40.7428,
+                    longitude: -73.9360,
+                    distance: "4.3 miles",
+                    featured: false,
+                    openNow: true,
+                    hasStock: false
+                }
+            ];
+
+            // DOM elements
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            const storeList = document.querySelector('.store-list');
+            const noStoresMsg = document.querySelector('.no-stores');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const spinner = document.querySelector('.spinner');
+
+            // Map variables
+            let map;
+            let markers = [];
+            let userLocation = { lat: 40.7128, lng: -74.0060 }; // Default to NYC
+            let activeFilter = 'all';
+
+            // Initialize the map
+            function initMap() {
+                // In a real app, you would use Google Maps API or similar
+                // This is a simplified version for demonstration
+                spinner.style.display = 'block';
+                
+                // Simulate map loading
+                setTimeout(() => {
+                    spinner.style.display = 'none';
+                    // In a real implementation, you would initialize the map here
+                    console.log('Map initialized at', userLocation.lat, userLocation.lng);
+                    displayStores(stores);
+                }, 1000);
+            }
+
+            // Display stores on the list and map
+            function displayStores(storesToDisplay) {
+                // Clear previous stores
+                storeList.innerHTML = '';
+                clearMarkers();
+
+                if (storesToDisplay.length === 0) {
+                    noStoresMsg.style.display = 'block';
+                    return;
+                }
+
+                noStoresMsg.style.display = 'none';
+
+                storesToDisplay.forEach(store => {
+                    // Create store card
+                    const storeCard = document.createElement('div');
+                    storeCard.className = 'store-card';
+                    storeCard.dataset.id = store.id;
+                    storeCard.innerHTML = `
+                        <h3>${store.name}</h3>
+                        <div class="store-distance">${store.distance} away</div>
+                        <div class="store-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${store.address}</span>
+                        </div>
+                        <div class="store-hours">
+                            <i class="far fa-clock"></i>
+                            <span>${store.hours}</span>
+                        </div>
+                        <div class="store-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>${store.phone}</span>
+                        </div>
+                    `;
+
+                    // Add click event to center map on this store
+                    storeCard.addEventListener('click', () => {
+                        centerMapOnStore(store);
+                        setActiveStoreCard(store.id);
+                    });
+
+                    storeList.appendChild(storeCard);
+
+                    // Add marker to map (simulated)
+                    addMarker(store);
+                });
+
+                // Activate the first store by default
+                if (storesToDisplay.length > 0) {
+                    setActiveStoreCard(storesToDisplay[0].id);
+                }
+            }
+
+            // Center map on a specific store
+            function centerMapOnStore(store) {
+                console.log('Centering map on:', store.name, 'at', store.latitude, store.longitude);
+                // In a real implementation, this would move the map
+                userLocation = { lat: store.latitude, lng: store.longitude };
+            }
+
+            // Set active store card
+            function setActiveStoreCard(storeId) {
+                document.querySelectorAll('.store-card').forEach(card => {
+                    card.classList.remove('active');
+                    if (card.dataset.id == storeId) {
+                        card.classList.add('active');
+                    }
+                });
+            }
+
+            // Add marker to map (simulated)
+            function addMarker(store) {
+                markers.push(store);
+                console.log('Added marker for:', store.name);
+            }
+
+            // Clear all markers
+            function clearMarkers() {
+                markers = [];
+                console.log('Cleared all markers');
+            }
+
+            // Filter stores based on active filter
+            function filterStores() {
+                let filteredStores = [...stores];
+                
+                switch (activeFilter) {
+                    case 'featured':
+                        filteredStores = filteredStores.filter(store => store.featured);
+                        break;
+                    case 'open-now':
+                        filteredStores = filteredStores.filter(store => store.openNow);
+                        break;
+                    case 'with-stock':
+                        filteredStores = filteredStores.filter(store => store.hasStock);
+                        break;
+                    // 'all' shows all stores
+                }
+
+                displayStores(filteredStores);
+            }
+
+            // Search for stores
+            function searchStores() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                if (!searchTerm) {
+                    displayStores(stores);
+                    return;
+                }
+
+                const filteredStores = stores.filter(store => 
+                    store.name.toLowerCase().includes(searchTerm) || 
+                    store.address.toLowerCase().includes(searchTerm)
+                );
+
+                displayStores(filteredStores);
+            }
+
+            // Get user's current location
+            function getUserLocation() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        position => {
+                            userLocation = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            console.log('User location:', userLocation);
+                            // In a real app, you would find nearest stores to this location
+                        },
+                        error => {
+                            console.error('Geolocation error:', error);
+                            // Use default location
+                        }
+                    );
+                }
+            }
+
+            // Event listeners
+            searchBtn.addEventListener('click', searchStores);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchStores();
+                }
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    filterStores();
+                });
+            });
+
+            // Initialize the app
+            getUserLocation();
+            initMap();
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+    // Store data
+    const stores = [
+        {
+            id: 1,
+            name: "Downtown Flagship Store",
+            address: "123 Main Street, New York, NY 10001",
+            phone: "(212) 555-1234",
+            hours: "Mon-Fri: 9AM-9PM, Sat-Sun: 10AM-8PM",
+            latitude: 40.7128,
+            longitude: -74.0060,
+            distance: "0.5 miles",
+            featured: true,
+            openNow: true,
+            hasStock: true
+        },
+        {
+            id: 2,
+            name: "Midtown Shopping Center",
+            address: "456 Broadway, New York, NY 10003",
+            phone: "(212) 555-5678",
+            hours: "Mon-Sat: 10AM-8PM, Sun: 11AM-6PM",
+            latitude: 40.7328,
+            longitude: -73.9860,
+            distance: "1.2 miles",
+            featured: false,
+            openNow: true,
+            hasStock: true
+        },
+        {
+            id: 3,
+            name: "Uptown Boutique",
+            address: "789 Central Park West, New York, NY 10024",
+            phone: "(212) 555-9012",
+            hours: "Mon-Fri: 11AM-7PM, Sat: 10AM-6PM, Sun: Closed",
+            latitude: 40.7828,
+            longitude: -73.9660,
+            distance: "2.5 miles",
+            featured: true,
+            openNow: false,
+            hasStock: false
+        },
+        {
+            id: 4,
+            name: "Brooklyn Outlet",
+            address: "321 Atlantic Ave, Brooklyn, NY 11201",
+            phone: "(718) 555-3456",
+            hours: "Mon-Sun: 10AM-9PM",
+            latitude: 40.6868,
+            longitude: -73.9960,
+            distance: "3.1 miles",
+            featured: false,
+            openNow: true,
+            hasStock: true
+        },
+        {
+            id: 5,
+            name: "Queens Plaza",
+            address: "654 Queens Blvd, Queens, NY 11377",
+            phone: "(718) 555-7890",
+            hours: "Mon-Fri: 9AM-8PM, Sat-Sun: 10AM-7PM",
+            latitude: 40.7428,
+            longitude: -73.9360,
+            distance: "4.3 miles",
+            featured: false,
+            openNow: true,
+            hasStock: false
+        }
+    ];
+
+    // DOM elements
+    const searchInput = document.querySelector('.search-input');
+    const searchBtn = document.querySelector('.search-btn');
+    const storeList = document.querySelector('.store-list');
+    const noStoresMsg = document.querySelector('.no-stores');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const spinner = document.querySelector('.spinner');
+    let activeFilter = 'all';
+    let userLocation = { lat: 40.7128, lng: -74.0060 }; // Default to NYC
+
+    // Initialize the application
+    function init() {
+        initMap();
+        displayStores(stores);
+        setupEventListeners();
+    }
+
+    // Simulated map initialization
+    function initMap() {
+        spinner.style.display = 'block';
+        setTimeout(() => {
+            spinner.style.display = 'none';
+            console.log('Map initialized at', userLocation.lat, userLocation.lng);
+        }, 1000);
+    }
+
+    // Display stores in the list
+    function displayStores(storesToDisplay) {
+        storeList.innerHTML = '';
+        
+        if (storesToDisplay.length === 0) {
+            noStoresMsg.style.display = 'block';
+            return;
+        }
+
+        noStoresMsg.style.display = 'none';
+
+        storesToDisplay.forEach(store => {
+            const storeCard = document.createElement('div');
+            storeCard.className = 'store-card';
+            storeCard.dataset.id = store.id;
+            storeCard.innerHTML = `
+                <h3>${store.name}</h3>
+                <div class="store-distance">${store.distance} away</div>
+                <div class="store-address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="address-text">${store.address}</span>
+                </div>
+                <div class="store-hours">
+                    <i class="far fa-clock"></i>
+                    <span>${store.hours}</span>
+                </div>
+                <div class="store-phone">
+                    <i class="fas fa-phone"></i>
+                    <span class="phone-text">${store.phone}</span>
+                </div>
+                <div class="store-actions">
+                    <button class="action-btn call-btn" data-phone="${store.phone}">
+                        <i class="fas fa-phone"></i> Call
+                    </button>
+                    <button class="action-btn directions-btn" data-address="${store.address}">
+                        <i class="fas fa-directions"></i> Directions
+                    </button>
+                </div>
+            `;
+
+            // Add click event to center map on this store
+            storeCard.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('action-btn')) {
+                    centerMapOnStore(store);
+                    setActiveStoreCard(store.id);
+                }
+            });
+
+            storeList.appendChild(storeCard);
+        });
+
+        // Make phone numbers and addresses clickable
+        makePhoneNumbersClickable();
+        makeAddressesClickable();
+        setupActionButtons();
+
+        // Activate the first store by default
+        if (storesToDisplay.length > 0) {
+            setActiveStoreCard(storesToDisplay[0].id);
+        }
+    }
+
+    // Make phone numbers clickable
+    function makePhoneNumbersClickable() {
+        document.querySelectorAll('.phone-text').forEach(span => {
+            const phone = span.textContent.trim();
+            span.innerHTML = `<a href="tel:${phone.replace(/[^\d+]/g, '')}">${phone}</a>`;
+        });
+    }
+
+    // Make addresses clickable for directions
+    function makeAddressesClickable() {
+        document.querySelectorAll('.address-text').forEach(span => {
+            const address = span.textContent.trim();
+            span.innerHTML = `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}" target="_blank">${address}</a>`;
+        });
+    }
+
+    // Setup action buttons
+    function setupActionButtons() {
+        document.querySelectorAll('.call-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const phone = this.getAttribute('data-phone');
+                window.location.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
+            });
+        });
+
+        document.querySelectorAll('.directions-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const address = encodeURIComponent(this.getAttribute('data-address'));
+                window.open(`https://www.google.com/maps/dir/?api=1&destination=${address}`, '_blank');
+            });
+        });
+    }
+
+    // Center map on store
+    function centerMapOnStore(store) {
+        console.log('Centering map on store:', store.name);
+        userLocation = { lat: store.latitude, lng: store.longitude };
+        // In real implementation: map.setCenter(userLocation);
+    }
+
+    // Set active store card
+    function setActiveStoreCard(storeId) {
+        document.querySelectorAll('.store-card').forEach(card => {
+            card.classList.remove('active');
+            if (card.dataset.id == storeId) {
+                card.classList.add('active');
+            }
+        });
+    }
+
+    // Filter stores
+    function filterStores() {
+        let filteredStores = [...stores];
+        
+        switch (activeFilter) {
+            case 'featured': 
+                filteredStores = filteredStores.filter(store => store.featured); 
+                break;
+            case 'open-now': 
+                filteredStores = filteredStores.filter(store => store.openNow); 
+                break;
+            case 'with-stock': 
+                filteredStores = filteredStores.filter(store => store.hasStock); 
+                break;
+        }
+
+        displayStores(filteredStores);
+    }
+
+    // Search stores
+    function searchStores() {
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        if (!searchTerm) {
+            displayStores(stores);
+            return;
+        }
+
+        const filteredStores = stores.filter(store => 
+            store.name.toLowerCase().includes(searchTerm) || 
+            store.address.toLowerCase().includes(searchTerm)
+        );
+
+        displayStores(filteredStores);
+    }
+
+    // Get user location
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                    console.log('User location found:', userLocation);
+                },
+                error => {
+                    console.error('Geolocation error:', error);
+                }
+            );
+        }
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+        // Search functionality
+        searchBtn.addEventListener('click', searchStores);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchStores();
+        });
+
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                activeFilter = this.dataset.filter;
+                filterStores();
+            });
+        });
+
+        // Handle all other links
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') === '#') {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Link clicked:', this.textContent.trim());
+                    // Add specific functionality if needed
+                });
+            }
+        });
+    }
+
+    // Initialize the app
+    getUserLocation();
+    init();
+});
+    </script>
+</body>
+</html>

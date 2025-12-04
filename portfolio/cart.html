@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Your Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .page-title {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 32px;
+            color: #2d3436;
+        }
+
+        .cart-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .cart-items {
+            flex: 1 1 65%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-summary {
+            flex: 1 1 30%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            align-self: flex-start;
+        }
+
+        .cart-item {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            align-items: center;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 20px;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #4a00e0;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            background: #f1f2f6;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 32px;
+            text-align: center;
+            margin: 0 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #ff4757;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .remove-btn i {
+            margin-right: 5px;
+        }
+
+        .summary-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 25px 0;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4a00e0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .empty-cart i {
+            font-size: 80px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #888;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #4a00e0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .shop-now-btn:hover {
+            background: #8e2de2;
+            transform: translateY(-2px);
+        }
+
+        .discount-code {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .discount-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+
+        .apply-btn {
+            padding: 0 20px;
+            background: #4a00e0;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .save-for-later {
+            background: none;
+            border: none;
+            color: #4a00e0;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .save-for-later i {
+            margin-right: 5px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #4a00e0;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 900px) {
+            .cart-container {
+                flex-direction: column;
+            }
+            
+            .cart-items, .cart-summary {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-image {
+                width: 100%;
+                height: 200px;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .item-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                ShopEasy
+            </div>
+            <nav>
+                <ul>
+                    
+                        <a href="#" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Your Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8c2hvZXN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Running Shoes">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name">UltraBoost Running Shoes</h3>
+                        <p class="item-price">$129.99</p>
+                        <p class="item-desc">Men's running shoes with boost technology. Size: 10</p>
+                        <div class="item-actions">
+                            <div class="quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <button class="remove-btn">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                            <button class="save-for-later">
+                                <i class="fas fa-bookmark"></i> Save for later
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NHx8dCUyMHNoaXJ0fGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="T-Shirt">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name">Cotton Crew Neck T-Shirt</h3>
+                        <p class="item-price">$24.99</p>
+                        <p class="item-desc">100% premium cotton, available in multiple colors. Size: M</p>
+                        <div class="item-actions">
+                            <div class="quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" class="quantity-input" value="2" min="1">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <button class="remove-btn">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                            <button class="save-for-later">
+                                <i class="fas fa-bookmark"></i> Save for later
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8YmFnfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Backpack">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name">Waterproof Travel Backpack</h3>
+                        <p class="item-price">$59.99</p>
+                        <p class="item-desc">30L capacity with laptop compartment. Color: Black</p>
+                        <div class="item-actions">
+                            <div class="quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <button class="remove-btn">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                            <button class="save-for-later">
+                                <i class="fas fa-bookmark"></i> Save for later
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h2 class="summary-title">Order Summary</h2>
+                
+                <div class="summary-item">
+                    <span>Subtotal (3 items)</span>
+                    <span>$214.97</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span>$9.99</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Tax</span>
+                    <span>$17.25</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Discount</span>
+                    <span style="color: #4a00e0;">-$15.00</span>
+                </div>
+                
+                <div class="discount-code">
+                    <input type="text" class="discount-input" placeholder="Discount code">
+                    <button class="apply-btn">Apply</button>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>$227.21</span>
+                </div>
+                
+                <button class="checkout-btn">Proceed to Checkout</button>
+                <a href="#" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        Item updated successfully!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+            const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+            const removeButtons = document.querySelectorAll('.remove-btn');
+            const saveButtons = document.querySelectorAll('.save-for-later');
+            const cartCount = document.querySelector('.cart-count');
+            const applyDiscountBtn = document.querySelector('.apply-btn');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const notification = document.getElementById('notification');
+            
+            // Product data
+            const products = [
+                { id: 1, name: "UltraBoost Running Shoes", price: 129.99, quantity: 1, image: "shoe.jpg" },
+                { id: 2, name: "Cotton Crew Neck T-Shirt", price: 24.99, quantity: 2, image: "tshirt.jpg" },
+                { id: 3, name: "Waterproof Travel Backpack", price: 59.99, quantity: 1, image: "backpack.jpg" }
+            ];
+            
+            // Discount codes
+            const discountCodes = {
+                "SAVE10": 10,
+                "WELCOME15": 15,
+                "SUMMER25": 25
+            };
+            
+            // Show notification
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Update cart totals
+            function updateTotals() {
+                let subtotal = 0;
+                let totalItems = 0;
+                const items = document.querySelectorAll('.cart-item');
+                
+                items.forEach((item, index) => {
+                    const priceText = item.querySelector('.item-price').textContent;
+                    const price = parseFloat(priceText.replace('$', ''));
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    
+                    // Update product quantity in data
+                    products[index].quantity = quantity;
+                    
+                    subtotal += price * quantity;
+                    totalItems += quantity;
+                });
+                
+                // Calculate other values
+                const shipping = 9.99;
+                const tax = subtotal * 0.08;
+                const discount = getDiscountValue();
+                const total = subtotal + shipping + tax - discount;
+                
+                // Update summary
+                document.querySelector('.summary-item:nth-child(2) span:first-child').textContent = `Subtotal (${totalItems} items)`;
+                document.querySelector('.summary-item:nth-child(2) span:last-child').textContent = `$${subtotal.toFixed(2)}`;
+                document.querySelector('.summary-item:nth-child(4) span:last-child').textContent = `$${tax.toFixed(2)}`;
+                document.querySelector('.summary-item:nth-child(5) span:last-child').textContent = `-$${discount.toFixed(2)}`;
+                document.querySelector('.summary-total span:last-child').textContent = `$${total.toFixed(2)}`;
+                
+                // Update cart count
+                cartCount.textContent = totalItems;
+            }
+            
+            // Get discount value
+            function getDiscountValue() {
+                const discountItem = document.querySelector('.summary-item:nth-child(5) span:last-child');
+                const discountText = discountItem.textContent.replace('-$', '');
+                return parseFloat(discountText) || 0;
+            }
+            
+            // Apply discount
+            function applyDiscount(code) {
+                const discountValue = discountCodes[code.toUpperCase()];
+                if (discountValue) {
+                    const subtotalElement = document.querySelector('.summary-item:nth-child(2) span:last-child');
+                    const subtotal = parseFloat(subtotalElement.textContent.replace('$', ''));
+                    const discountAmount = (subtotal * discountValue) / 100;
+                    
+                    document.querySelector('.summary-item:nth-child(5) span:last-child').textContent = `-$${discountAmount.toFixed(2)}`;
+                    document.querySelector('.summary-item:nth-child(5) span:last-child').style.color = '#4a00e0';
+                    
+                    updateTotals();
+                    showNotification(`Discount applied: ${discountValue}% off!`);
+                } else {
+                    showNotification('Invalid discount code');
+                }
+            }
+            
+            // Event Listeners
+            minusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.nextElementSibling;
+                    if (parseInt(input.value) > 1) {
+                        input.value = parseInt(input.value) - 1;
+                        updateTotals();
+                        showNotification('Quantity updated');
+                    }
+                });
+            });
+            
+            plusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    input.value = parseInt(input.value) + 1;
+                    updateTotals();
+                    showNotification('Quantity updated');
+                });
+            });
+            
+            quantityInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (parseInt(this.value) < 1) this.value = 1;
+                    updateTotals();
+                    showNotification('Quantity updated');
+                });
+            });
+            
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const item = this.closest('.cart-item');
+                    const productName = item.querySelector('.item-name').textContent;
+                    item.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        item.remove();
+                        updateTotals();
+                        showNotification(`${productName} removed from cart`);
+                        checkEmptyCart();
+                    }, 300);
+                });
+            });
+            
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const item = this.closest('.cart-item');
+                    const productName = item.querySelector('.item-name').textContent;
+                    showNotification(`${productName} saved for later`);
+                });
+            });
+            
+            applyDiscountBtn.addEventListener('click', function() {
+                const discountInput = document.querySelector('.discount-input');
+                applyDiscount(discountInput.value);
+                discountInput.value = '';
+            });
+            
+            checkoutBtn.addEventListener('click', function() {
+                const total = document.querySelector('.summary-total span:last-child').textContent;
+                showNotification(`Proceeding to checkout. Total: ${total}`);
+            });
+            
+            // Check if cart is empty
+            function checkEmptyCart() {
+                const items = document.querySelectorAll('.cart-item');
+                if (items.length === 0) {
+                    const cartItems = document.querySelector('.cart-items');
+                    cartItems.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                            <a href="#" class="shop-now-btn">Shop Now</a>
+                        </div>
+                    `;
+                    
+                    // Update summary for empty cart
+                    document.querySelector('.summary-item:nth-child(2) span:first-child').textContent = 'Subtotal (0 items)';
+                    document.querySelector('.summary-item:nth-child(2) span:last-child').textContent = '$0.00';
+                    document.querySelector('.summary-item:nth-child(4) span:last-child').textContent = '$0.00';
+                    document.querySelector('.summary-item:nth-child(5) span:last-child').textContent = '$0.00';
+                    document.querySelector('.summary-total span:last-child').textContent = '$0.00';
+                    cartCount.textContent = '0';
+                }
+            }
+            
+            // Initialize totals
+            updateTotals();
+        });
+    </script>
+</body>
+</html>

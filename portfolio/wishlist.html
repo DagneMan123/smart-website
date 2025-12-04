@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="ecommerce-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaShop - My Wishlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/wishlist.css">
+    <style>
+        /* Wishlist Page Styles */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-color: #f9f9f9;
+    --dark-color: #2c3e50;
+    --text-color: #333;
+    --text-light: #7f8c8d;
+    --border-color: #e1e1e1;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --gradient-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Background Animation */
+body.wishlist-page {
+    background: var(--gradient-bg);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Page Container */
+.wishlist-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.breadcrumbs {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.breadcrumbs a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    margin: 0 8px;
+    color: var(--text-light);
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 3px;
+}
+
+.item-count {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+.wishlist-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.share-wishlist, .clear-wishlist {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.clear-wishlist {
+    background-color: var(--accent-color);
+}
+
+.share-wishlist:hover {
+    background-color: var(--dark-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.clear-wishlist:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Wishlist Content */
+.wishlist-content {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 30px;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.wishlist-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    background-color: white;
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wishlist-item:nth-child(1) { animation-delay: 0.1s; }
+.wishlist-item:nth-child(2) { animation-delay: 0.2s; }
+.wishlist-item:nth-child(3) { animation-delay: 0.3s; }
+.wishlist-item:nth-child(4) { animation-delay: 0.4s; }
+
+.wishlist-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.item-image {
+    position: relative;
+    padding-top: 100%;
+    overflow: hidden;
+}
+
+.image-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.image-slider img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+}
+
+.image-slider img.active {
+    opacity: 1;
+}
+
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.slider-prev, .slider-next {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.8);
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.wishlist-item:hover .slider-prev,
+.wishlist-item:hover .slider-next {
+    opacity: 1;
+}
+
+.slider-prev:hover, .slider-next:hover {
+    background-color: white;
+}
+
+.item-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 1;
+}
+
+.item-badge.premium {
+    background-color: var(--primary-color);
+}
+
+.item-actions {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.wishlist-item:hover .item-actions {
+    opacity: 1;
+}
+
+.quick-view, .move-to-cart {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    color: var(--text-color);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-view:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.move-to-cart:hover {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.item-details {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-category {
+    font-size: 12px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.item-title {
+    font-size: 1rem;
+    margin: 0 0 5px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.item-brand {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.item-brand a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.item-brand a:hover {
+    text-decoration: underline;
+}
+
+.item-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #ffc107;
+    font-size: 14px;
+}
+
+.rating-count {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.item-specs {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.spec {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.spec i {
+    color: var(--secondary-color);
+    width: 16px;
+    text-align: center;
+}
+
+.item-price {
+    margin: 10px 0;
+}
+
+.current-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.original-price {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+.discount {
+    font-size: 0.8rem;
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+}
+
+.item-stock {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.in-stock {
+    color: var(--success-color);
+}
+
+.low-stock {
+    color: var(--warning-color);
+}
+
+.out-of-stock {
+    color: var(--accent-color);
+}
+
+.item-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.remove-item, .add-to-cart {
+    flex: 1;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.remove-item {
+    background-color: transparent;
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.remove-item:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.add-to-cart {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+.add-to-cart:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+/* Recently Viewed */
+.recently-viewed {
+    margin-top: 50px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+.product-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) #f1f1f1;
+}
+
+.product-carousel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.product-carousel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.product-carousel::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .wishlist-actions {
+        flex-direction: column;
+    }
+    
+    .share-wishlist, .clear-wishlist {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .wishlist-content {
+        padding: 20px 15px;
+    }
+    
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .item-footer {
+        flex-direction: column;
+    }
+}
+/* Animation for moving to cart */
+.wishlist-item.moving-to-cart {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+/* Visual feedback for counter updates */
+.wishlist-count.updated, 
+.cart-count.updated {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Quick View Modal (example structure) */
+.quick-view-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.quick-view-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+}
+    </style>
+</head>
+<body class="wishlist-page">
+    <!-- Header would be included here -->
+    
+    <main class="main-content" id="main-content">
+        <div class="wishlist-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumbs">
+                    <a href="home2.html">Home</a> 
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Wishlist</span>
+                </div>
+                <h1 class="page-title">My Wishlist <span class="item-count">(4 items)</span></h1>
+                <div class="wishlist-actions">
+                    <button class="share-wishlist">
+                        <i class="fas fa-share-alt"></i> Share Wishlist
+                    </button>
+                    <button class="clear-wishlist">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wishlist Content -->
+            <div class="wishlist-content">
+                <div class="wishlist-grid">
+                    <!-- Wishlist Item 1 - Electronics -->
+                    <div class="wishlist-item animate__animated">
+                        <div class="item-image">
+                            <div class="image-slider">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGVhZHBob25lc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Wireless Headphones" class="active">
+                                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aGVhZHBob25lc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Wireless Headphones Side View">
+                                <img src="https://images.unsplash.com/photo-1545127398-5aae47194b22?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGhlYWRwaG9uZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Wireless Headphones Case">
+                            </div>
+                            <div class="slider-controls">
+                                <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                                <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="item-badge">Best Seller</div>
+                            <div class="item-actions">
+                                <button class="quick-view" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="move-to-cart" title="Move to Cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">Electronics</div>
+                            <h3 class="item-title">Premium Wireless Headphones</h3>
+                            <div class="item-brand">by <a href="#">AudioMaster</a></div>
+                            <div class="item-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(142 reviews)</span>
+                            </div>
+                            <div class="item-specs">
+                                <div class="spec"><i class="fas fa-bluetooth-b"></i> Bluetooth 5.0</div>
+                                <div class="spec"><i class="fas fa-volume-up"></i> Active Noise Cancelling</div>
+                                <div class="spec"><i class="fas fa-battery-full"></i> 30h battery</div>
+                            </div>
+                            <div class="item-price">
+                                <span class="current-price">$129.99</span>
+                                <span class="original-price">$199.99</span>
+                                <span class="discount">35% OFF</span>
+                            </div>
+                            <div class="item-stock in-stock">
+                                <i class="fas fa-check-circle"></i> In Stock (45 available)
+                            </div>
+                            <div class="item-footer">
+                                <button class="remove-item">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </button>
+                                <button class="add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Item 2 - Fashion -->
+                    <div class="wishlist-item animate__animated">
+                        <div class="item-image">
+                            <div class="image-slider">
+                                <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d2F0Y2hlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Smart Watch" class="active">
+                                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8d2F0Y2hlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Smart Watch Side View">
+                                <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8d2F0Y2hlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Smart Watch Features">
+                            </div>
+                            <div class="slider-controls">
+                                <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                                <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="item-badge">New</div>
+                            <div class="item-actions">
+                                <button class="quick-view" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="move-to-cart" title="Move to Cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">Fashion</div>
+                            <h3 class="item-title">Smart Watch Pro Series</h3>
+                            <div class="item-brand">by <a href="#">TechWear</a></div>
+                            <div class="item-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(87 reviews)</span>
+                            </div>
+                            <div class="item-specs">
+                                <div class="spec"><i class="fas fa-heartbeat"></i> Heart Rate Monitor</div>
+                                <div class="spec"><i class="fas fa-water"></i> Water Resistant</div>
+                                <div class="spec"><i class="fas fa-mobile-alt"></i> Smart Notifications</div>
+                            </div>
+                            <div class="item-price">
+                                <span class="current-price">$199.99</span>
+                                <span class="original-price">$249.99</span>
+                                <span class="discount">20% OFF</span>
+                            </div>
+                            <div class="item-stock in-stock">
+                                <i class="fas fa-check-circle"></i> In Stock (32 available)
+                            </div>
+                            <div class="item-footer">
+                                <button class="remove-item">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </button>
+                                <button class="add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Item 3 - Home -->
+                    <div class="wishlist-item animate__animated">
+                        <div class="item-image">
+                            <div class="image-slider">
+                                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHNwZWFrZXJ8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Bluetooth Speaker" class="active">
+                                <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHNwZWFrZXJ8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Bluetooth Speaker Side View">
+                                <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c3BlYWtlcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Bluetooth Speaker Features">
+                            </div>
+                            <div class="slider-controls">
+                                <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                                <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="item-badge">Limited Edition</div>
+                            <div class="item-actions">
+                                <button class="quick-view" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="move-to-cart" title="Move to Cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">Home</div>
+                            <h3 class="item-title">Portable Bluetooth Speaker</h3>
+                            <div class="item-brand">by <a href="#">SoundWave</a></div>
+                            <div class="item-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(215 reviews)</span>
+                            </div>
+                            <div class="item-specs">
+                                <div class="spec"><i class="fas fa-volume-up"></i> 20W Stereo Sound</div>
+                                <div class="spec"><i class="fas fa-sun"></i> IP67 Waterproof</div>
+                                <div class="spec"><i class="fas fa-battery-full"></i> 24h Playtime</div>
+                            </div>
+                            <div class="item-price">
+                                <span class="current-price">$89.99</span>
+                                <span class="original-price">$129.99</span>
+                                <span class="discount">30% OFF</span>
+                            </div>
+                            <div class="item-stock low-stock">
+                                <i class="fas fa-exclamation-circle"></i> Only 3 left!
+                            </div>
+                            <div class="item-footer">
+                                <button class="remove-item">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </button>
+                                <button class="add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Item 4 - Fashion -->
+                    <div class="wishlist-item animate__animated">
+                        <div class="item-image">
+                            <div class="image-slider">
+                                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGphY2tldHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Leather Jacket" class="active">
+                                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxlYXRoZXIlMjBqYWNrZXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Leather Jacket Back View">
+                                <img src="https://images.unsplash.com/photo-1604644401898-2d7ae2e8f2f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGxlYXRoZXIlMjBqYWNrZXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Leather Jacket Details">
+                            </div>
+                            <div class="slider-controls">
+                                <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                                <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="item-badge">Premium</div>
+                            <div class="item-actions">
+                                <button class="quick-view" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="move-to-cart" title="Move to Cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">Fashion</div>
+                            <h3 class="item-title">Genuine Leather Jacket</h3>
+                            <div class="item-brand">by <a href="#">UrbanStyle</a></div>
+                            <div class="item-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(178 reviews)</span>
+                            </div>
+                            <div class="item-specs">
+                                <div class="spec"><i class="fas fa-certificate"></i> 100% Genuine Leather</div>
+                                <div class="spec"><i class="fas fa-tshirt"></i> Available in 5 Colors</div>
+                                <div class="spec"><i class="fas fa-ruler-combined"></i> Multiple Sizes</div>
+                            </div>
+                            <div class="item-price">
+                                <span class="current-price">$149.99</span>
+                                <span class="original-price">$199.99</span>
+                                <span class="discount">25% OFF</span>
+                            </div>
+                            <div class="item-stock in-stock">
+                                <i class="fas fa-check-circle"></i> In Stock (12 available)
+                            </div>
+                            <div class="item-footer">
+                                <button class="remove-item">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </button>
+                                <button class="add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed -->
+                <section class="recently-viewed">
+                    <h2 class="section-title">Recently Viewed</h2>
+                    <div class="product-carousel">
+                        <!-- Carousel items would be loaded here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer would be included here -->
+
+    <script src="wishlist.js"></script>
+</body>
+</html>

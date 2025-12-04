@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeStyle | Decor & Furnishings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #faf7f2;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .decor-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #8e7d5b 0%, #c4b282 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .decor-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .decor-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Filters */
+        .filters-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group h3 {
+            margin-bottom: 12px;
+            color: #5c4c3e;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: #f5f2eb;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #5c4c3e;
+        }
+        
+        .filter-btn:hover {
+            background: #e8e1d4;
+        }
+        
+        .filter-btn.active {
+            background: #8e7d5b;
+            color: white;
+        }
+        
+        .price-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .price-range {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            outline: none;
+            border-radius: 5px;
+        }
+        
+        .price-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #8e7d5b;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        
+        .price-value {
+            font-weight: 600;
+            color: #8e7d5b;
+            font-size: 1.1rem;
+        }
+        
+        /* Products Grid */
+        .decor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .decor-item {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .decor-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .decor-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: #f9f7f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .decor-image img {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            transition: transform 0.7s;
+        }
+        
+        .decor-item:hover .decor-image img {
+            transform: scale(1.08);
+        }
+        
+        .decor-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #c1774b;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .decor-info {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .decor-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #5c4c3e;
+        }
+        
+        .decor-info .description {
+            color: #7a6d5c;
+            font-size: 0.92rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+        
+        .decor-info .price {
+            color: #8e7d5b;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        
+        .decor-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #a99e8b;
+        }
+        
+        .decor-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .decor-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-details {
+            flex-grow: 1;
+            background: #8e7d5b;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .view-details:hover {
+            background: #7a6b4d;
+        }
+        
+        .wishlist-btn {
+            width: 45px;
+            background: #f5f2eb;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5c4c3e;
+        }
+        
+        .wishlist-btn:hover {
+            background: #e8e1d4;
+            color: #c1774b;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            max-width: 1000px;
+            margin: 50px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            animation: modalOpen 0.5s;
+        }
+        
+        @keyframes modalOpen {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #fff;
+            background-color: #c1774b;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        
+        .close-modal:hover {
+            background: #a8663a;
+        }
+        
+        .decor-details {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .decor-gallery {
+            flex: 1;
+            min-width: 350px;
+            background: #f9f7f2;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .decor-gallery img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        
+        .gallery-thumbs {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        
+        .gallery-thumbs img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            padding: 4px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-thumbs img.active {
+            border-color: #8e7d5b;
+        }
+        
+        .decor-info-details {
+            flex: 1;
+            min-width: 350px;
+            padding: 35px;
+        }
+        
+        .decor-info-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #5c4c3e;
+        }
+        
+        .decor-info-details .price {
+            font-size: 1.7rem;
+            color: #8e7d5b;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .decor-info-details .description {
+            margin-bottom: 25px;
+            color: #7a6d5c;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .product-specs {
+            margin-bottom: 25px;
+            background: #f9f7f2;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8e1d4;
+        }
+        
+        .spec-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .spec-label {
+            width: 140px;
+            font-weight: 600;
+            color: #5c4c3e;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #7a6d5c;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+        
+        .quantity-selector h4 {
+            margin-right: 15px;
+            color: #5c4c3e;
+            font-size: 1.1rem;
+        }
+        
+        .quantity-btn {
+            width: 38px;
+            height: 38px;
+            background: #f5f2eb;
+            border: 1px solid #e8e1d4;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            color: #5c4c3e;
+        }
+        
+        .quantity-btn:hover {
+            background: #e8e1d4;
+        }
+        
+        .quantity-input {
+            width: 55px;
+            height: 38px;
+            text-align: center;
+            border: 1px solid #e8e1d4;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .add-to-cart {
+            background-color: #8e7d5b;
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #7a6b4d;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .decor-details {
+                flex-direction: column;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .decor-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .decor-actions {
+                flex-direction: column;
+            }
+            
+            .view-details, .wishlist-btn {
+                width: 100%;
+            }
+            
+            .decor-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .decor-header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="decor-header">
+            <h1>HomeStyle Decor Collection</h1>
+            <p>Transform your living space with our curated selection of home decor and furnishings</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-container">
+            <div class="filters">
+                <div class="filter-group">
+                    <h3>Categories</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All</button>
+                        <button class="filter-btn" data-filter="furniture"><i class="fas fa-couch"></i> Furniture</button>
+                        <button class="filter-btn" data-filter="decor"><i class="fas fa-palette"></i> Decor</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Rooms</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-filter="living"><i class="fas fa-tv"></i> Living Room</button>
+                        <button class="filter-btn" data-filter="bedroom"><i class="fas fa-bed"></i> Bedroom</button>
+                        <button class="filter-btn" data-filter="dining"><i class="fas fa-utensils"></i> Dining</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="price-filter">
+                        <input type="range" min="0" max="1000" value="500" class="price-range" id="price-range">
+                        <div class="price-value">Up to: $<span id="price-value">500</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="decor-grid">
+            <!-- Product 1 -->
+            <div class="decor-item" data-category="furniture living" data-price="299">
+                <div class="decor-image">
+                    <img src="https://images.pexels.com/photos/4352247/pexels-photo-4352247.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern Accent Chair">
+                    <div class="decor-tag">Bestseller</div>
+                </div>
+                <div class="decor-info">
+                    <h3>Modern Accent Chair</h3>
+                    <div class="description">Elegant velvet accent chair with solid wood legs. Perfect for living rooms and reading nooks.</div>
+                    <div class="price">$299.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-ruler-combined"></i> 28"W x 32"D x 31"H</span>
+                        <span><i class="fas fa-star"></i> 4.8 (142)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="1"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="decor-item" data-category="decor bedroom" data-price="89">
+                <div class="decor-image">
+                    <img src="https://images.pexels.com/photos/6633018/pexels-photo-6633018.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ceramic Table Lamp">
+                </div>
+                <div class="decor-info">
+                    <h3>Ceramic Table Lamp</h3>
+                    <div class="description">Handcrafted ceramic lamp with linen shade. Provides warm ambient lighting for bedrooms.</div>
+                    <div class="price">$89.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-weight-hanging"></i> 5.5 lbs</span>
+                        <span><i class="fas fa-star"></i> 4.6 (87)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="2"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="decor-item" data-category="furniture dining" data-price="450">
+                <div class="decor-image">
+                    <img src="https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dining Table">
+                    <div class="decor-tag">Premium</div>
+                </div>
+                <div class="decor-info">
+                    <h3>Farmhouse Dining Table</h3>
+                    <div class="description">Solid wood dining table with rustic finish. Seats up to 6 people comfortably.</div>
+                    <div class="price">$450.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-ruler-combined"></i> 72"L x 38"W x 30"H</span>
+                        <span><i class="fas fa-star"></i> 4.9 (205)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="3"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="decor-item" data-category="decor living" data-price="125">
+                <div class="decor-image">
+                    <img src="https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Decorative Mirror">
+                </div>
+                <div class="decor-info">
+                    <h3>Sunburst Decorative Mirror</h3>
+                    <div class="description">Gold-finish sunburst mirror that adds glamour to any living space. 24-inch diameter.</div>
+                    <div class="price">$125.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-weight-hanging"></i> 8.2 lbs</span>
+                        <span><i class="fas fa-star"></i> 4.7 (113)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="4"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="decor-item" data-category="furniture bedroom" data-price="350">
+                <div class="decor-image">
+                    <img src="https://scandinaviandesigns.com/cdn/shop/products/B38_Blake_Bed_07_CreamWalls_1200x1000_b43cdb57-7fdb-4387-8577-7060f1b88994.jpg?v=1671214182" alt="Storage Bed">
+                    <div class="decor-tag">Sale</div>
+                </div>
+                <div class="decor-info">
+                    <h3>Upholstered Storage Bed</h3>
+                    <div class="description">Queen-sized bed with built-in storage and luxurious fabric headboard.</div>
+                    <div class="price">$350.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-ruler-combined"></i> 65"W x 85"L x 45"H</span>
+                        <span><i class="fas fa-star"></i> 4.5 (78)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="5"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="decor-item" data-category="decor dining" data-price="65">
+                <div class="decor-image">
+                    <img src="https://www.iferi.com/cdn/shop/files/122_df810a7e-890d-4f60-b33b-1be3578d6904.jpg?v=1723096237" alt="Dinnerware Set">
+                    <div class="decor-tag">New</div>
+                </div>
+                <div class="decor-info">
+                    <h3>Ceramic Dinnerware Set</h3>
+                    <div class="description">16-piece ceramic dinnerware set in matte finish. Includes plates, bowls, and mugs.</div>
+                    <div class="price">$65.00</div>
+                    <div class="decor-meta">
+                        <span><i class="fas fa-box-open"></i> 16 pieces</span>
+                        <span><i class="fas fa-star"></i> 4.8 (94)</span>
+                    </div>
+                    <div class="decor-actions">
+                        <button class="view-details" data-id="6"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="decor-details">
+                <div class="decor-gallery">
+                    <img src="" alt="" id="modal-image">
+                    <div class="gallery-thumbs">
+                        <img src="" alt="Thumb 1" class="active">
+                        <img src="" alt="Thumb 2">
+                        <img src="" alt="Thumb 3">
+                    </div>
+                </div>
+                <div class="decor-info-details">
+                    <h2 id="modal-title"></h2>
+                    <div class="price" id="modal-price"></div>
+                    <div class="description" id="modal-description"></div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Material:</div>
+                            <div class="spec-value" id="modal-material"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Dimensions:</div>
+                            <div class="spec-value" id="modal-dimensions"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Weight:</div>
+                            <div class="spec-value" id="modal-weight"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Care:</div>
+                            <div class="spec-value" id="modal-care"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Assembly:</div>
+                            <div class="spec-value" id="modal-assembly"></div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Availability:</div>
+                            <div class="spec-value" id="modal-availability"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <h4>Quantity:</h4>
+                        <button class="quantity-btn" id="quantity-minus">-</button>
+                        <input type="text" class="quantity-input" value="1" id="quantity">
+                        <button class="quantity-btn" id="quantity-plus">+</button>
+                    </div>
+                    
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = {
+            1: {
+                title: "Modern Accent Chair",
+                price: "$299.00",
+                image: "https://images.pexels.com/photos/4352247/pexels-photo-4352247.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "Elevate your living space with this elegant velvet accent chair featuring solid wood legs. Designed for both comfort and style, this chair is perfect for living rooms, reading nooks, or bedroom seating. The deep seating and high back provide excellent support, while the premium velvet upholstery adds a touch of luxury.",
+                material: "Velvet upholstery, Solid oak legs",
+                dimensions: "28\"W x 32\"D x 31\"H, Seat height: 18\"",
+                weight: "25 lbs",
+                care: "Spot clean with mild detergent, Avoid direct sunlight",
+                assembly: "Required (tools included)",
+                availability: "In stock, ready to ship",
+                images: [
+                    "https://images.pexels.com/photos/4352247/pexels-photo-4352247.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    "https://designartusa.com/cdn/shop/files/CH19166-ACD.jpg?v=1742507883",
+                    "https://www.sobefurniture.com/wp-content/uploads/2018/06/products-tov-s6151.media.05.jpg"
+                ]
+            },
+            2: {
+                title: "Ceramic Table Lamp",
+                price: "$89.00",
+                image: "https://images.pexels.com/photos/6633018/pexels-photo-6633018.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "This handcrafted ceramic table lamp features a beautiful matte finish and comes with a neutral linen shade that diffuses light softly. Perfect for bedside tables, desks, or console tables. The lamp uses a standard bulb (not included) and includes an on/off switch on the base.",
+                material: "Ceramic base, Linen shade",
+                dimensions: "12\"W x 12\"D x 24\"H",
+                weight: "5.5 lbs",
+                care: "Wipe with dry cloth, Do not immerse in water",
+                assembly: "No assembly required",
+                availability: "In stock (45 units)",
+                images: [
+                    "https://i5.walmartimages.com/asr/fe074e7a-f401-4daa-9004-814968156e13.6b464b88b1f71b17c5919aa09295ecbd.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
+                    "https://ae01.alicdn.com/kf/Sf760c085990a4f3095a5143b7a8a3a69E.jpg",
+                    "https://m.media-amazon.com/images/I/71QIkgT40qL._UF350,350_QL80_.jpg"
+                ]
+            },
+            3: {
+                title: "Farmhouse Dining Table",
+                price: "$450.00",
+                image: "https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "Crafted from solid reclaimed wood, this farmhouse dining table brings rustic charm and character to your dining space. The natural wood grain and subtle variations in color make each table unique. With its sturdy construction and generous size, this table can comfortably seat up to 6 people.",
+                material: "Reclaimed pine, Metal hardware",
+                dimensions: "72\"L x 38\"W x 30\"H",
+                weight: "120 lbs",
+                care: "Wipe with damp cloth, Use coasters for hot items",
+                assembly: "Partial assembly required",
+                availability: "In stock (12 units)",
+                images: [
+                    "https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    "https://rusticfurnituredepot.com/cdn/shop/products/FarmhouseDining_2048x.jpg?v=1622609873",
+                    "https://m.media-amazon.com/images/I/91GwBsabqhL._UF894,1000_QL80_.jpg"
+                ]
+            },
+            4: {
+                title: "Sunburst Decorative Mirror",
+                price: "$125.00",
+                image: "https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "Make a dramatic statement with this stunning gold-finish sunburst mirror. The intricate metalwork reflects light beautifully, creating a focal point in any room. Perfect for entryways, living rooms, or above a console table, this mirror adds glamour and visual interest while making spaces appear larger.",
+                material: "Metal frame with gold finish, Glass mirror",
+                dimensions: "24\" diameter, 2\" depth",
+                weight: "8.2 lbs",
+                care: "Wipe with soft dry cloth, Avoid abrasive cleaners",
+                assembly: "Ready to hang",
+                availability: "In stock (28 units)",
+                images: [
+                    "https://i.ebayimg.com/images/g/KjsAAeSw~4JoEmGh/s-l1200.jpg",
+                    "https://writingsonthewall.in/cdn/shop/products/Sunburst-Mirror-Writings-On-The-Wall-Wall-Mirror_40432939139351.jpg?v=1753288000&width=1100",
+                    "https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=600"
+                ]
+            },
+            5: {
+                title: "Upholstered Storage Bed",
+                price: "$350.00",
+                image: "https://images.pexels.com/photos/9553056/pexels-photo-9553056.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "This queen-sized upholstered bed combines style with functionality. The luxurious fabric headboard provides comfortable back support for reading or watching TV, while the built-in storage drawers offer ample space for bedding, clothing, or other items. A perfect solution for bedrooms with limited storage space.",
+                material: "Fabric upholstery, Wood frame, Metal hardware",
+                dimensions: "65\"W x 85\"L x 45\"H",
+                weight: "150 lbs",
+                care: "Vacuum fabric, Spot clean with mild detergent",
+                assembly: "Required (tools included)",
+                availability: "In stock (8 units)",
+                images: [
+                    "https://ak1.ostkcdn.com/images/products/is/images/direct/6e844c7ea3b37e81fb1f1dbb4a583b33eb8ecd49/Full-Queen-Lift-Up-Storage-Bed%2C-Upholstered-Platform-Bed-Frame.jpg",
+                    "https://www.juliettesinteriors.co.uk/wp-content/uploads/2019/11/High-End-Classic-Italian-Cream-Upholstered-Storage-Bed-3.jpg",
+                    "https://cdn.rencdn.com/ashley/high/B794-182-197-CLSD.jpg"
+                ]
+            },
+            6: {
+                title: "Ceramic Dinnerware Set",
+                price: "$65.00",
+                image: "https://images.pexels.com/photos/4846431/pexels-photo-4846431.jpeg?auto=compress&cs=tinysrgb&w=600",
+                description: "This 16-piece ceramic dinnerware set features a beautiful matte finish in an elegant neutral tone. The set includes everything you need for a family of four: dinner plates, salad plates, bowls, and mugs. The durable ceramic is chip-resistant and microwave and dishwasher safe for everyday use.",
+                material: "High-fired ceramic",
+                dimensions: "Dinner plate: 10.5\", Salad plate: 8.5\", Bowl: 6\"",
+                weight: "15 lbs (total set)",
+                care: "Dishwasher and microwave safe",
+                assembly: "No assembly required",
+                availability: "In stock (62 units)",
+                images: [
+                    "https://venettodesign.com/cdn/shop/files/1_c5b8e8f1-5f75-4956-82c1-73457ef3227a.jpg?v=1691593296",
+                    "https://www.adornia.pk/images/product_gallery/adornia-new-img-85.jpg",
+                    "https://wishingchair.in/cdn/shop/files/Herman_Handpainted_dinner_plate_set_of_4_-_The_Wishing_Chair-8263947_1080x.jpg?v=1747035592"
+                ]
+            }
+        };
+
+        // DOM Elements
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const decorItems = document.querySelectorAll('.decor-item');
+        const modal = document.getElementById('product-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const viewDetailsButtons = document.querySelectorAll('.view-details');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDescription = document.getElementById('modal-description');
+        const modalMaterial = document.getElementById('modal-material');
+        const modalDimensions = document.getElementById('modal-dimensions');
+        const modalWeight = document.getElementById('modal-weight');
+        const modalCare = document.getElementById('modal-care');
+        const modalAssembly = document.getElementById('modal-assembly');
+        const modalAvailability = document.getElementById('modal-availability');
+        const quantityInput = document.getElementById('quantity');
+        const quantityMinus = document.getElementById('quantity-minus');
+        const quantityPlus = document.getElementById('quantity-plus');
+        const addToCartButton = document.querySelector('.add-to-cart');
+        const thumbImages = document.querySelectorAll('.gallery-thumbs img');
+        const priceRange = document.getElementById('price-range');
+        const priceValue = document.getElementById('price-value');
+
+        // Price range filter
+        priceRange.addEventListener('input', function() {
+            priceValue.textContent = this.value;
+            filterProducts();
+        });
+
+        // Filter functionality
+        function filterProducts() {
+            const activeFilters = {
+                category: document.querySelector('.filter-group:nth-child(1) .filter-btn.active')?.dataset.filter,
+                room: document.querySelector('.filter-group:nth-child(2) .filter-btn.active')?.dataset.filter,
+                price: parseInt(priceRange.value)
+            };
+            
+            decorItems.forEach(item => {
+                const category = item.dataset.category;
+                const price = parseInt(item.dataset.price);
+                
+                const categoryMatch = !activeFilters.category || activeFilters.category === 'all' || category.includes(activeFilters.category);
+                const roomMatch = !activeFilters.room || category.includes(activeFilters.room);
+                const priceMatch = price <= activeFilters.price;
+                
+                if (categoryMatch && roomMatch && priceMatch) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons in the same group
+                const parent = this.closest('.filter-options');
+                parent.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                filterProducts();
+            });
+        });
+
+        // Modal functionality
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const product = products[productId];
+                
+                // Set main product image
+                modalImage.src = product.images[0];
+                modalImage.alt = product.title;
+                
+                // Set thumbnails
+                thumbImages.forEach((thumb, index) => {
+                    if (product.images[index]) {
+                        thumb.src = product.images[index];
+                        thumb.style.display = 'block';
+                    } else {
+                        thumb.style.display = 'none';
+                    }
+                });
+                
+                // Reset first thumbnail as active
+                thumbImages.forEach(thumb => thumb.classList.remove('active'));
+                thumbImages[0].classList.add('active');
+                
+                // Set product info
+                modalTitle.textContent = product.title;
+                modalPrice.textContent = product.price;
+                modalDescription.textContent = product.description;
+                modalMaterial.textContent = product.material;
+                modalDimensions.textContent = product.dimensions;
+                modalWeight.textContent = product.weight;
+                modalCare.textContent = product.care;
+                modalAssembly.textContent = product.assembly;
+                modalAvailability.textContent = product.availability;
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Thumbnail click functionality
+        thumbImages.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbs
+                thumbImages.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked thumb
+                this.classList.add('active');
+                
+                // Update main image
+                modalImage.src = this.src;
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Quantity adjustment
+        quantityMinus.addEventListener('click', () => {
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        quantityPlus.addEventListener('click', () => {
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        // Add to cart functionality
+        addToCartButton.addEventListener('click', () => {
+            const quantity = quantityInput.value;
+            const productName = modalTitle.textContent;
+            
+            alert(`Added to cart: ${productName} (Quantity: ${quantity})`);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Wishlist button functionality
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.innerHTML = this.innerHTML.includes('far') ? 
+                    '<i class="fas fa-heart" style="color: #c1774b;"></i>' : 
+                    '<i class="far fa-heart"></i>';
+                    
+                // Show a quick confirmation
+                const originalHtml = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalHtml;
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

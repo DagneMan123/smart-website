@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width,initial-scale=1">
+       <title>my best webisite</title>
+    </head>
+    <body>
+      
+       <script>
+        //inheritance
+        class Animal{
+          alive = true;
+          eat(){
+            console.log('this $(this.name) is eating');
+          }
+          sleep(){
+            console.log('this $(this.name) is sleeping');
+          }
+        }
+        class Rabbit extends Animals{
+          name ="rabbit";
+          eat(){
+            console.log('this $(this.name) is eating');
+          }
+          sleep(){
+            console.log('this $(this.name) is sleeping');
+          }
+        }
+        class Fish extends Animals{
+          name ="fish";
+          eat(){
+            console.log('this $(this.name) is eating');
+          }
+          sleep(){
+            console.log('this $(this.name) is sleeping');
+          }
+        }
+        class Hawk extends Animals{
+          name ="hawk";
+          eat(){
+            console.log('this $(this.name) is eating');
+          }
+          sleep(){
+            console.log('this $(this.name) is sleeping');
+          }
+        }
+        const rabbit = new Rabbit();
+        const fish= new Fish();
+        const hawk = new Hawk();
+
+        console.log(hawk.alive);
+        hawk.eat();
+        hawk.sleep();
+       </script> 
+    </body>

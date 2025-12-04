@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHaven | Toys & Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --secondary: #ffa000;
+            --light: #f1f8e9;
+            --dark: #1b5e20;
+            --accent: #7cb342;
+            --gray: #e8f5e9;
+            --toys-primary: #3f51b5;
+            --toys-secondary: #ff4081;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background-color: var(--toys-primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .header-main {
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--toys-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--toys-secondary);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .header-icons a {
+            color: var(--toys-primary);
+            margin-left: 15px;
+            font-size: 18px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--toys-secondary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--toys-primary);
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--toys-secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--toys-secondary);
+        }
+
+        /* Section Header Styles */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px;
+            padding: 0 20px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--toys-primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--toys-secondary);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Info Section Styles */
+        .info-section {
+            padding: 60px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-section:nth-child(even) {
+            background-color: var(--gray);
+        }
+
+        .info-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--toys-primary);
+            margin-bottom: 20px;
+        }
+
+        .info-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .info-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: var(--toys-secondary);
+            margin-bottom: 15px;
+        }
+
+        .feature h4 {
+            color: var(--toys-primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--toys-secondary);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid var(--toys-secondary);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--toys-secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--toys-secondary);
+            border: 2px solid var(--toys-secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--toys-secondary);
+            color: white;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 20px 0 60px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            margin-bottom: 15px;
+            color: var(--toys-primary);
+            font-size: 20px;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 60px 0;
+            background-color: var(--gray);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--toys-secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .educational-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--toys-primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--toys-primary);
+            font-size: 18px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--toys-secondary);
+            font-size: 18px;
+        }
+
+        .add-to-cart {
+            background-color: var(--toys-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--toys-secondary);
+        }
+
+        /* Special Offers */
+        .special-offers {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .offer-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1516211881377-44ce5c997084?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .offer-banner h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .offer-banner p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .timer-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-item span {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* Age Group Filter */
+        .age-group-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .age-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid var(--toys-secondary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .age-btn.active, .age-btn:hover {
+            background-color: var(--toys-secondary);
+            color: white;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .testimonial-text:before {
+            content: "";
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: var(--toys-secondary);
+            position: absolute;
+            left: 0;
+            top: -10px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--toys-primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--toys-secondary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--toys-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--toys-primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--toys-secondary);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--toys-secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--toys-secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f1f8e9;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-category {
+            font-weight: 600;
+            color: var(--toys-primary);
+            margin-bottom: 5px;
+        }
+        
+        .search-result-text {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                margin: 15px 0;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+            
+            .info-content {
+                flex-direction: column;
+            }
+            
+            .info-text, .info-image {
+                min-width: 100%;
+            }
+
+            .age-group-filter {
+                gap: 10px;
+            }
+            
+            .age-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div>Free shipping on orders over $50</div>
+                <div>
+                    <a href="#" style="color: white; text-decoration: none; margin-right: 15px;">Contact Us</a>
+                    <a href="#" style="color: white; text-decoration: none;">Track Order</a>
+                </div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    GreenHaven Toys
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for toys & games...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                    <div class="search-results"></div>
+                </div>
+                <div class="header-icons">
+                    <a href="#"><i class="fas fa-user"></i></a>
+                    <a href="#"><i class="fas fa-heart"></i></a>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#educational">Educational</a></li>
+                    <li><a href="#outdoor">Outdoor Toys</a></li>
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#creative">Creative</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                    <li><a href="#offers">Special Offers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Where Play Meets Imagination</h1>
+            <p>Discover educational toys and fun games that inspire creativity and development</p>
+            <a href="#featured" class="btn">Explore Toys</a>
+        </div>
+    </section>
+
+    <!-- About Toys Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose GreenHaven Toys?</h2>
+                <p>We're committed to providing toys that educate, inspire, and last</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>About GreenHaven Toys</h3>
+                    <p>GreenHaven Toys was founded with a mission to bring meaningful play into every home. We believe that children learn best through play, and every toy should inspire creativity, develop skills, and stand the test of time.</p>
+                    <p>Our team of educators and parents carefully selects each product in our collection, ensuring that everything we offer meets our strict standards for safety, educational value, and fun. We're passionate about helping children learn and grow through play.</p>
+                    <a href="#featured" class="btn">Explore Our Collection</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="About GreenHaven Toys">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h4>Fast Shipping</h4>
+                    <p>Free shipping on orders over $50</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Educational Value</h4>
+                    <p>Toys that promote learning</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Eco-Friendly</h4>
+                    <p>Sustainable and non-toxic materials</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-medal"></i>
+                    <h4>Quality Guarantee</h4>
+                    <p>Durable toys that last</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Age Group Filter -->
+    <section class="container">
+        <div class="section-header">
+            <h2>Shop By Age Group</h2>
+            <p>Find the perfect toys for every stage of development</p>
+        </div>
+        <div class="age-group-filter">
+            <div class="age-btn active">All Ages</div>
+            <div class="age-btn">0-2 Years</div>
+            <div class="age-btn">3-5 Years</div>
+            <div class="age-btn">6-8 Years</div>
+            <div class="age-btn">9-12 Years</div>
+            <div class="age-btn">Family Games</div>
+        </div>
+    </section>
+
+    <!-- Educational Toys Section -->
+    <section id="educational" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Educational Toys</h2>
+                <p>Learning made fun with our educational collection</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Educational Toys">
+                </div>
+                <div class="info-text">
+                    <h3>Learn Through Play</h3>
+                    <p>Our educational toys collection is designed to make learning an adventure. From STEM kits that introduce scientific concepts to puzzles that develop problem-solving skills, we have toys that engage young minds while keeping them entertained.</p>
+                    <p>Each educational toy is selected by our team of educators to ensure it aligns with developmental milestones and learning objectives. We believe that the best learning happens when children are having too much fun to realize they're learning.</p>
+                    <a href="#" class="btn">Shop Educational Toys</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-atom"></i>
+                    <h4>STEM Toys</h4>
+                    <p>Science, technology, engineering & math</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h4>Puzzles</h4>
+                    <p>Problem-solving and spatial awareness</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-book"></i>
+                    <h4>Language Development</h4>
+                    <p>Reading and communication skills</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-calculator"></i>
+                    <h4>Math Skills</h4>
+                    <p>Counting and early math concepts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outdoor Toys Section -->
+    <section id="outdoor" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Outdoor Toys</h2>
+                <p>Active play for healthy development</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Active Outdoor Fun</h3>
+                    <p>Our outdoor toys collection encourages children to get outside, get active, and connect with nature. From classic games to innovative playsets, we have everything needed to turn any backyard into an adventure zone.</p>
+                    <p>We prioritize durable, weather-resistant materials that can withstand active play while ensuring all outdoor toys meet the highest safety standards. Because the best childhood memories are often made outdoors.</p>
+                    <a href="#" class="btn">Shop Outdoor Toys</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1573907502678-02f21df2bb92?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Outdoor Toys">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-basketball-ball"></i>
+                    <h4>Sports Equipment</h4>
+                    <p>Balls, goals, and active play sets</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-water"></i>
+                    <h4>Water Play</h4>
+                    <p>Summer toys for splashing fun</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-swing"></i>
+                    <h4>Playsets</h4>
+                    <p>Swings, slides, and climbing structures</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bicycle"></i>
+                    <h4>Ride-Ons</h4>
+                    <p>Bikes, scooters, and ride-on toys</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Games</h2>
+                <p>Family fun for all ages</p>
+            </div>
+            <div class="info-content">
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Games">
+                </div>
+                <div class="info-text">
+                    <h3>Family Game Night</h3>
+                    <p>Our games collection brings families together for fun, laughter, and friendly competition. From classic board games to exciting new strategy games, we have options for all ages and interests.</p>
+                    <p>Each game is selected for its ability to encourage social interaction, develop critical thinking, and most importantly—create lasting memories. Because some of the best family moments happen around a game table.</p>
+                    <a href="#" class="btn">Shop Games</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-chess"></i>
+                    <h4>Strategy Games</h4>
+                    <p>Critical thinking and planning</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-dice"></i>
+                    <h4>Classic Games</h4>
+                    <p>Timeless favorites for all ages</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h4>Quick Games</h4>
+                    <p>Fast-paced fun for busy families</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h4>Party Games</h4>
+                    <p>Entertainment for groups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Toys Section -->
+    <section id="creative" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Creative Toys</h2>
+                <p>Inspire imagination and self-expression</p>
+            </div>
+            <div class="info-content">
+                <div class="info-text">
+                    <h3>Unleash Creativity</h3>
+                    <p>Our creative toys collection encourages children to express themselves, explore their artistic side, and think outside the box. From art supplies to building sets, we have everything needed to spark imagination.</p>
+                    <p>We prioritize non-toxic, high-quality materials that are safe for children and produce beautiful results. Because every child is an artist, and our job is to give them the tools to create.</p>
+                    <a href="#" class="btn">Shop Creative Toys</a>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.unsplash.com/photo-1596808719466-19453ad44512?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Creative Toys">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-paint-brush"></i>
+                    <h4>Art Supplies</h4>
+                    <p>Paints, markers, and crafting materials</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-cubes"></i>
+                    <h4>Building Sets</h4>
+                    <p>Construction toys for all ages</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-music"></i>
+                    <h4>Musical Toys</h4>
+                    <p>Instruments and music makers</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-theater-masks"></i>
+                    <h4>Role Play</h4>
+                    <p>Costumes and pretend play sets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories container">
+        <div class="section-header">
+            <h2>Shop By Category</h2>
+            <p>Browse our carefully curated categories to find the perfect toys and games</p>
+        </div>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Educational Toys">
+                </div>
+                <div class="category-info">
+                    <h3>Educational</h3>
+                    <a href="#educational" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1573907502678-02f21df2bb92?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Outdoor Toys">
+                </div>
+                <div class="category-info">
+                    <h3>Outdoor</h3>
+                    <a href="#outdoor" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Games">
+                </div>
+                <div class="category-info">
+                    <h3>Games</h3>
+                    <a href="#games" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1596808719466-19453ad44512?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Creative Toys">
+                </div>
+                <div class="category-info">
+                    <h3>Creative</h3>
+                    <a href="#creative" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1594787319143-6547516eb9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Puzzles">
+                </div>
+                <div class="category-info">
+                    <h3>Puzzles</h3>
+                    <a href="#educational" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured" class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Toys & Games</h2>
+                <p>Discover our most popular educational and fun play products</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1596466596120-2a8e4b5d1a51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Wooden Block Set">
+                        <span class="educational-badge">Educational</span>
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Eco-Friendly Building Blocks</h3>
+                        <p>100-piece sustainable wooden block set</p>
+                        <div class="product-price">
+                            <span class="price">$39.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Science Kit">
+                        <span class="educational-badge">STEM</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Junior Explorer Science Kit</h3>
+                        <p>15+ experiments for curious minds</p>
+                        <div class="product-price">
+                            <span class="price">$29.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Board Game">
+                        <span class="product-tag">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nature's Adventure Board Game</h3>
+                        <p>Family strategy game with environmental theme</p>
+                        <div class="product-price">
+                            <span class="price">$34.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594787319143-6547516eb9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Puzzle">
+                        <span class="educational-badge">Educational</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>World Animals Puzzle Set</h3>
+                        <p>4x 48-piece puzzles with animal facts</p>
+                        <div class="product-price">
+                            <span class="price">$24.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1596808719466-19453ad44512?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Art Set">
+                        <span class="educational-badge">Creative</span>
+                        <span class="product-tag">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Eco-Creator Art Supplies</h3>
+                        <p>Non-toxic art materials for young creators</p>
+                        <div class="product-price">
+                            <span class="price">$27.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1570481662006-a3a137469ae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Outdoor Play">
+                        <span class="educational-badge">Active Play</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nature Explorer Kit</h3>
+                        <p>Binoculars, magnifier and adventure journal</p>
+                        <div class="product-price">
+                            <span class="price">$42.99</span>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="special-offers container">
+        <div class="section-header">
+            <h2>Special Offers</h2>
+            <p>Limited-time deals on our most popular toys and games</p>
+        </div>
+        <div class="offer-banner">
+            <h2>Play & Learn Sale: Up to 30% Off</h2>
+            <p>Stock up on educational toys and family games. Limited time offer on selected items.</p>
+            <div class="timer">
+                <div class="timer-item">
+                    <span id="days">03</span>
+                    Days
+                </div>
+                <div class="timer-item">
+                    <span id="hours">08</span>
+                    Hours
+                </div>
+                <div class="timer-item">
+                    <span id="minutes">22</span>
+                    Minutes
+                </div>
+                <div class="timer-item">
+                    <span id="seconds">15</span>
+                    Seconds
+                </div>
+            </div>
+            <a href="#" class="btn">Shop Sale Items</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Parents Say</h2>
+                <p>Hear from families who love our educational toys and games</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The science kit kept my 7-year-old engaged for hours! She didn't even realize she was learning about chemistry. The materials are high quality and the instructions were easy to follow."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Jennifer Lee">
+                        </div>
+                        <div class="author-info">
+                            <h4>Jennifer Lee</h4>
+                            <p>Parent of a 7-year-old</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "We love the Nature's Adventure game! It's become our family's Friday night tradition. It teaches strategy and environmental awareness in such a fun way."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="David Miller">
+                        </div>
+                        <div class="author-info">
+                            <h4>David Miller</h4>
+                            <p>Parent of two</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As an early childhood educator, I appreciate the thought put into these toys. The building blocks are perfectly sized for little hands and made from sustainable materials."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Preschool Teacher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-header">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay updated with new toys, educational resources, and exclusive offers</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GreenHaven Toys</h3>
+                    <p>Bringing meaningful play to children with educational, sustainable toys and games.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Shop Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#educational">Educational Toys</a></li>
+                        <li><a href="#outdoor">Outdoor Toys</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#creative">Creative Toys</a></li>
+                        <li><a href="#featured">Featured Products</a></li>
+                        <li><a href="#offers">Special Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Toy Safety Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Play Street, Funville</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-TOYS</p>
+                    <p><i class="fas fa-envelope"></i> support@greenhaventoys.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GreenHaven Toys. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple countdown timer
+        function updateTimer() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            let sec = parseInt(seconds.innerText);
+            let min = parseInt(minutes.innerText);
+            let hr = parseInt(hours.innerText);
+            let d = parseInt(days.innerText);
+            
+            sec--;
+            
+            if (sec < 0) {
+                sec = 59;
+                min--;
+                
+                if (min < 0) {
+                    min = 59;
+                    hr--;
+                    
+                    if (hr < 0) {
+                        hr = 23;
+                        d--;
+                        
+                        if (d < 0) {
+                            d = 0;
+                            hr = 0;
+                            min = 0;
+                            sec = 0;
+                        }
+                    }
+                }
+            }
+            
+            seconds.innerText = sec.toString().padStart(2, '0');
+            minutes.innerText = min.toString().padStart(2, '0');
+            hours.innerText = hr.toString().padStart(2, '0');
+            days.innerText = d.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.innerText);
+                count++;
+                cartCount.innerText = count;
+                
+                // Animation effect
+                this.style.backgroundColor = '#ff4081';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#3f51b5';
+                }, 500);
+                
+                alert('Item added to cart!');
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+        
+        // Age filter functionality
+        const ageButtons = document.querySelectorAll('.age-btn');
+        
+        ageButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                ageButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // In a real implementation, this would filter the products
+                const ageGroup = this.textContent;
+                alert(`Filtering products for: ${ageGroup}`);
+            });
+        });
+        
+        // Search functionality
+        const searchForm = document.querySelector('.search-bar');
+        const searchInput = searchForm.querySelector('input');
+        const searchResults = document.querySelector('.search-results');
+        
+        // Sample search data
+        const searchData = [
+            { category: "Educational Toys", text: "STEM kits, learning games, and educational materials" },
+            { category: "Outdoor Toys", text: "Play equipment, sports gear, and backyard fun" },
+            { category: "Board Games", text: "Family games, strategy games, and classic favorites" },
+            { category: "Creative Toys", text: "Art supplies, building sets, and musical instruments" },
+            { category: "Puzzles", text: "Jigsaw puzzles, brain teasers, and problem-solving games" }
+        ];
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            searchResults.innerHTML = '';
+            
+            if (searchTerm === '') {
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const filteredResults = searchData.filter(item => 
+                item.category.toLowerCase().includes(searchTerm) || 
+                item.text.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredResults.length > 0) {
+                filteredResults.forEach(item => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    
+                    const category = document.createElement('div');
+                    category.className = 'search-result-category';
+                    category.textContent = item.category;
+                    
+                    const text = document.createElement('div');
+                    text.className = 'search-result-text';
+                    text.textContent = item.text;
+                    
+                    resultItem.appendChild(category);
+                    resultItem.appendChild(text);
+                    
+                    resultItem.addEventListener('click', function() {
+                        searchInput.value = item.category;
+                        searchResults.classList.remove('active');
+                        alert(`Showing results for: ${item.category}`);
+                    });
+                    
+                    searchResults.appendChild(resultItem);
+                });
+                
+                searchResults.classList.add('active');
+            } else {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.textContent = 'No matching products found';
+                searchResults.appendChild(noResults);
+                searchResults.classList.add('active');
+            }
+        });
+        
+        // Close search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-bar')) {
+                searchResults.classList.remove('active');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-links a, .btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                
+                if (targetId.startsWith('#')) {
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        // Calculate the position to scroll to
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        // Smooth scroll to the section
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    // For non-section links, show alert
+                    alert(`Navigating to: ${this.textContent}`);
+                }
+            });
+        });
+        
+        // Make category cards clickable
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const link = this.querySelector('a');
+                if (link) {
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Social media links functionality
+        const socialLinks = document.querySelectorAll('.social-icons a');
+        
+        socialLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get the platform name from the class
+                const iconClass = this.querySelector('i').className;
+                let platform;
+                
+                if (iconClass.includes('facebook')) {
+                    platform = 'Facebook';
+                } else if (iconClass.includes('instagram')) {
+                    platform = 'Instagram';
+                } else if (iconClass.includes('pinterest')) {
+                    platform = 'Pinterest';
+                } else if (iconClass.includes('twitter')) {
+                    platform = 'Twitter';
+                }
+                
+                alert(`Following us on ${platform}! (This would open ${platform} in a real implementation)`);
+            });
+        });
+    </script>
+</body>
+</html>

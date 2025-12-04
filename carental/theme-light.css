@@ -1,0 +1,314 @@
+/* Light Theme Color Variables */
+:root {
+    /* Primary Colors */
+    --primary-color: #2c3e50;
+    --primary-light: #3d566e;
+    --primary-dark: #1a252f;
+    
+    /* Secondary Colors */
+    --secondary-color: #e74c3c;
+    --secondary-light: #ff6b5b;
+    --secondary-dark: #c0392b;
+    
+    /* Accent Colors */
+    --accent-color: #3498db;
+    --accent-light: #5dade2;
+    --accent-dark: #2980b9;
+    
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    
+    /* Text Colors */
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-tertiary: #6c757d;
+    --text-light: #ffffff;
+    --text-dark: #212529;
+    
+    /* Border Colors */
+    --border-color: #dee2e6;
+    --border-light: #e9ecef;
+    --border-dark: #ced4da;
+    
+    /* Status Colors */
+    --success-color: #28a745;
+    --success-light: #34ce57;
+    --success-dark: #218838;
+    
+    --warning-color: #ffc107;
+    --warning-light: #ffd351;
+    --warning-dark: #e0a800;
+    
+    --danger-color: #dc3545;
+    --danger-light: #e4606d;
+    --danger-dark: #c82333;
+    
+    --info-color: #17a2b8;
+    --info-light: #39b8cc;
+    --info-dark: #138496;
+    
+    /* Shadow Colors */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-dark: rgba(0, 0, 0, 0.15);
+    
+    /* Overlay Colors */
+    --overlay-color: rgba(0, 0, 0, 0.5);
+    --overlay-light: rgba(0, 0, 0, 0.3);
+    --overlay-dark: rgba(0, 0, 0, 0.7);
+}
+
+/* Base Light Theme Styles */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Header Styles */
+.main-header {
+    background-color: var(--bg-primary);
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+/* Navigation Styles */
+.main-navigation {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.nav-link:hover {
+    background-color: var(--primary-light);
+}
+
+.mega-menu {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Card Styles */
+.product-card, .category-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+/* Form Elements */
+input, select, textarea {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Alert Styles */
+.alert-success {
+    background-color: var(--success-light);
+    color: var(--success-dark);
+    border-color: var(--success-color);
+}
+
+.alert-warning {
+    background-color: var(--warning-light);
+    color: var(--warning-dark);
+    border-color: var(--warning-color);
+}
+
+.alert-danger {
+    background-color: var(--danger-light);
+    color: var(--danger-dark);
+    border-color: var(--danger-color);
+}
+
+.alert-info {
+    background-color: var(--info-light);
+    color: var(--info-dark);
+    border-color: var(--info-color);
+}
+
+/* Badge Styles */
+.badge-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.badge-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.badge-success {
+    background-color: var(--success-color);
+    color: var(--text-light);
+}
+
+/* Price Styles */
+.price {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.original-price {
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+/* Footer Styles */
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.footer-title::after {
+    background-color: var(--secondary-color);
+}
+
+.footer-link:hover {
+    color: var(--secondary-color);
+}
+
+/* Utility Classes */
+.bg-light {
+    background-color: var(--bg-secondary) !important;
+}
+
+.bg-lighter {
+    background-color: var(--bg-tertiary) !important;
+}
+
+.text-muted {
+    color: var(--text-tertiary) !important;
+}
+
+.border-light {
+    border-color: var(--border-light) !important;
+}
+
+/* Special Components */
+.deal-of-the-day {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.countdown-segment {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.newsletter-input {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Rating Stars */
+.star-filled {
+    color: #f1c40f;
+}
+
+/* Tab Navigation */
+.tab-button {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+.tab-button-active {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Mobile Navigation */
+.mobile-navigation {
+    background-color: var(--bg-primary);
+}
+
+/* Back to Top Button */
+.back-to-top {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+/* Modal Styles */
+.modal-container {
+    background-color: var(--bg-primary);
+}
+
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+}
+
+/* Accessibility Focus Styles */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Dark Mode Toggle Switch */
+.theme-toggle {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.theme-toggle-slider {
+    background-color: var(--primary-color);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .mobile-nav-menu {
+        background-color: var(--bg-primary);
+    }
+    
+    .mobile-nav-link {
+        color: var(--text-primary);
+        border-bottom: 1px solid var(--border-light);
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
